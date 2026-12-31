@@ -70,3 +70,5 @@ export const GRIS_ASSORTI = {
 };
 
 export const RESULTATS_MAX = 8;
+
+export const FEUTRES_PAR_PALETTE = 6;

@@ -5,7 +5,6 @@
 </script>
 
 <Input
-  class="max-w-[280px] flex-[1_1_116px]"
   aria-label="Chercher un feutre par code ou par nom"
   placeholder="Code ou nom"
   autocomplete="off"

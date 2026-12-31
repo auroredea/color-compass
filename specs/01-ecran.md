@@ -1,24 +1,28 @@
 # Écran
 
-Une seule page. Les valeurs de style exactes (couleurs, tailles, espacements) sont dans `maquette/ecran.html`.
+Une seule page, à deux onglets : **Roue** et **Palettes (n)**, dans une barre qui reste en bas de l'écran. Les valeurs de style exactes (couleurs, tailles, espacements) sont dans `maquette/ecran.html`.
 
 ## Disposition
 
-- **Moins de 900 px**, dans cet ordre : en-tête, roue, choix de l'harmonie, fiche de la couleur, couleurs associées, note.
-- **À partir de 900 px** : roue à gauche (560 px au plus), fiche à droite sur le reste de la largeur. Dessous, sur toute la largeur de l'écran : choix de l'harmonie, puis couleurs associées, puis note.
+- **Moins de 900 px**, dans cet ordre : en-tête, roue, recherche, choix de l'harmonie, fiche de la couleur, couleurs associées, note.
+- **À partir de 900 px** : roue puis recherche à gauche (560 px au plus), fiche à droite sur le reste de la largeur. Dessous, sur toute la largeur de l'écran : choix de l'harmonie, puis couleurs associées, puis note.
 
 Aucun défilement horizontal de la page à partir de 320 px de large.
 
 ## État initial
 
-Base : Ohuhu B111. Harmonie : Opposée. Recherche vide.
+Onglet Roue. Base : Ohuhu B111. Harmonie : Opposée. Recherche vide. Une couleur est donc toujours choisie.
 
 ## En-tête
 
-Icône (roue aux 12 teintes et aiguille de boussole), titre « Color Compass » et champ de recherche (« Code ou nom »).
+Icône (roue aux 12 teintes et aiguille de boussole), titre « Color Compass » et, sur l'onglet Roue, bouton « Créer une palette ».
+
+## Recherche
+
+Champ « Code ou nom », juste sous la roue.
 
 - La recherche porte sur le début du code, ou sur une partie du nom du feutre ou du nom HTML, sans tenir compte de la casse. Les espaces autour sont ignorés, et le nom HTML se trouve avec ou sans espaces (« steel blue » ou « steelblue »).
-- Sous l'en-tête, au plus 8 résultats : pastille, nom HTML, puis chaque gamme avec son code et son nom.
+- Sous le champ, au plus 8 résultats : pastille, nom HTML, puis chaque gamme avec son code et son nom.
 - Sans résultat : « Aucun feutre de couleur ne correspond. » Les neutres n'apparaissent jamais.
 - Toucher un résultat en fait la base et vide la recherche.
 
@@ -51,11 +55,43 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 ## Couleurs associées
 
 - Un groupe par couleur de l'harmonie, avec sa teinte cible en toutes lettres (« orange »), et trois vignettes : Lumière, Base, Ombre.
+- Partout où une couleur a un rôle (Lumière, Base, Ombre), il s'écrit dans une **pastille** posée sur le cadre de couleur : police condensée, petite, fond gris très clair.
 - Titres : « Opposée » ; « Analogue, un cran avant » et « Analogue, un cran après » ; « Triade, deuxième couleur » et « Triade, troisième couleur ».
 - Un dernier groupe « Gris assorti » (« gris chauds, pour ombrer sans salir » ou « gris froids… »), trois vignettes **en lecture seule**.
 - Chaque vignette liste les gammes où la couleur existe, avec le code. Pas de nom ni d'approchant ici.
 - Toucher une vignette de couleur en fait la base. Si le haut de la roue est sorti de l'écran, la page y remonte en douceur.
 - Vignette sans feutre : cadre en pointillés et « Aucun feutre ».
+
+## Feuille de palette
+
+« Créer une palette » et « Modifier la palette » ouvrent une feuille modale : en bas sur téléphone, à droite (440 px) à partir de 900 px. La page reste visible derrière un voile léger. Elle n'a pas de croix.
+
+- **En haut, toujours visibles** : titre (« Nouvelle palette » ou « Modifier la palette »), champ « Nom de la palette », compte (« 3 sur 6 feutres ») et six emplacements. Un emplacement rempli montre la couleur, le code, la gamme et une croix dans un rond ; le toucher retire le feutre.
+- À la création, le champ contient déjà « Palette *N* » ; le toucher sélectionne le texte.
+- **Les options de feutre**, une par gamme : le feutre exact ; l'approchant, en italique avec « ≈ » ; ou « absente », désactivée. On choisit un feutre, pas une couleur. L'option choisie est sur fond foncé.
+- Palette pleine : un septième feutre est refusé, avec « Palette pleine : retirer un feutre pour en ajouter un autre. »
+- **En bas** : « Fermer » (secondaire) et « Sauvegarder » (principal), de même largeur. « Sauvegarder » est désactivé sans feutre. « Fermer » et la touche Échap abandonnent les changements.
+- À l'ouverture, le focus va à la feuille et non au champ du nom, pour ne pas faire surgir le clavier.
+
+### À la création
+
+Des propositions, qui défilent : « Couleur choisie », les couleurs de l'harmonie affichée sur la page, puis « Gris assorti ». Chaque groupe a trois colonnes : Lumière, Base, Ombre, avec sous chaque cadre de couleur (non cliquable) ses options de feutre. La feuille ne permet pas de changer d'harmonie.
+
+### À la modification
+
+Aucune proposition : on ajoute **n'importe quelle couleur, depuis la roue**, sans harmonie ni recherche.
+
+- En haut de la zone qui défile, et qui y reste : la couleur montrée (pastille et nom HTML) et ses options de feutre.
+- Dessous : la roue, puis les nuances de la case, pour atteindre toutes les couleurs.
+- La roue s'ouvre sur la couleur de la page ; la parcourir ne change pas la page.
+
+## Onglet Palettes
+
+- **Liste**, la plus récente en premier : nom, nombre de feutres, bande de six cases (les libres en gris clair), code et gamme de chaque feutre. Deux colonnes à partir de 900 px. Sous la liste : « Palettes enregistrées sur cet appareil seulement. »
+- **Vide** : « Aucune palette pour l'instant. », la marche à suivre et « Aller à la roue ».
+- **Palette ouverte**, après sauvegarde ou en touchant une carte : « ‹ Mes palettes », nom modifiable sur place, une vignette par feutre (couleur, gamme, code, nom, sans rôle), puis « Modifier la palette » et « Supprimer la palette ». Les vignettes ne sont pas cliquables.
+- La suppression est immédiate ; « Palette supprimée » et « Annuler » restent affichés jusqu'à l'action suivante.
+- Si l'appareil refuse d'enregistrer : « Impossible d'enregistrer sur cet appareil. » La palette reste utilisable jusqu'à la fermeture de la page.
 
 ## Note de bas de page
 

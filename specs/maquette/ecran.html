@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Color Compass</title>
+<title>Color Compass, palettes</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,31 +11,33 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <style>
 body{margin:0}
-.plan{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"roue" "choix" "fiche" "accords";gap:12px 24px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"roue" "recherche" "choix" "fiche" "accords";gap:12px 24px}
 .bande{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .bande::-webkit-scrollbar{display:none}
+.voile{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(21,24,27,.35)}
+.feuille{display:flex;flex-direction:column;width:100%;height:calc(100% - 56px);border-radius:16px 16px 0 0;background:#FFFFFF;overflow:hidden}
+.page{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;max-width:960px;margin:0 auto;padding:16px 12px 88px}
+.cartes{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.six{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media (min-width:900px){
-.plan{grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-areas:"roue fiche" "choix choix" "accords accords"}
+.voile{align-items:stretch;justify-content:flex-end}
+.feuille{width:440px;height:100%;border-radius:16px 0 0 16px}
+.cartes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.plan{grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-areas:"roue fiche" "recherche fiche" "choix choix" "accords accords"}
 .bande{flex-wrap:wrap;overflow:visible}
 }
 </style>
 </helmet>
-<div style="box-sizing: border-box; min-height: 100%; padding: 12px clamp(12px, 3vw, 40px) 40px; background: #E8EAEB; color: #15181B; font-family: Barlow, system-ui, sans-serif; font-size: 16px; line-height: 1.35">
+<div style="position: relative; display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: #E8EAEB; color: #15181B; font-family: Barlow, system-ui, sans-serif; font-size: 16px; line-height: 1.35">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<sc-if value="{{onWheel}}" hint-placeholder-val="{{true}}"><div style="box-sizing: border-box; padding: 12px clamp(12px, 3vw, 40px) 24px; background: #E8EAEB; color: #15181B; font-family: Barlow, system-ui, sans-serif; font-size: 16px; line-height: 1.35">
 <div style="display: flex; flex-direction: column; gap: 12px">
 
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<h1 style="flex: 0 0 auto; margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 26px; line-height: 1">Color Compass</h1>
-<input type="text" value="{{q}}" onChange="{{onQ}}" aria-label="Chercher un feutre par code ou par nom" placeholder="Code ou nom" style="flex: 0 1 280px; min-width: 0; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1.5px solid #15181B; border-radius: 8px; background: #FFFFFF; color: #15181B; font: 400 16px Barlow, sans-serif">
+<h1 style="flex: 0 0 auto; margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 26px; line-height: 1; display: flex; align-items: center; gap: 8px"><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">  <circle cx="32" cy="32" r="32" fill="#fff"/>  <path fill="#EE2A5D" d="M19.17 43.91A17.5 17.5 0 0 1 15.28 37.15L2.71 40.52A30.5 30.5 0 0 0 9.98 53.10Z"/>  <path fill="#F15B2A" d="M14.94 35.90A17.5 17.5 0 0 1 14.94 28.10L2.38 24.74A30.5 30.5 0 0 0 2.38 39.26Z"/>  <path fill="#E5833D" d="M15.28 26.85A17.5 17.5 0 0 1 19.17 20.09L9.98 10.90A30.5 30.5 0 0 0 2.71 23.48Z"/>  <path fill="#FCB742" d="M20.09 19.17A17.5 17.5 0 0 1 26.85 15.28L23.48 2.71A30.5 30.5 0 0 0 10.90 9.98Z"/>  <path fill="#F2C525" d="M28.10 14.94A17.5 17.5 0 0 1 35.90 14.94L39.26 2.38A30.5 30.5 0 0 0 24.74 2.38Z"/>  <path fill="#BAD53B" d="M37.15 15.28A17.5 17.5 0 0 1 43.91 19.17L53.10 9.98A30.5 30.5 0 0 0 40.52 2.71Z"/>  <path fill="#09AE5A" d="M44.83 20.09A17.5 17.5 0 0 1 48.72 26.85L61.29 23.48A30.5 30.5 0 0 0 54.02 10.90Z"/>  <path fill="#09B592" d="M49.06 28.10A17.5 17.5 0 0 1 49.06 35.90L61.62 39.26A30.5 30.5 0 0 0 61.62 24.74Z"/>  <path fill="#2D7AE2" d="M48.72 37.15A17.5 17.5 0 0 1 44.83 43.91L54.02 53.10A30.5 30.5 0 0 0 61.29 40.52Z"/>  <path fill="#6271B6" d="M43.91 44.83A17.5 17.5 0 0 1 37.15 48.72L40.52 61.29A30.5 30.5 0 0 0 53.10 54.02Z"/>  <path fill="#C77DD5" d="M35.90 49.06A17.5 17.5 0 0 1 28.10 49.06L24.74 61.62A30.5 30.5 0 0 0 39.26 61.62Z"/>  <path fill="#BA4E9E" d="M26.85 48.72A17.5 17.5 0 0 1 20.09 44.83L10.90 54.02A30.5 30.5 0 0 0 23.48 61.29Z"/>  <g transform="rotate(35 32 32)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke">    <path fill="#15181B" d="M32 12L37.6 32H26.4Z"/>    <path fill="#B9C0C5" d="M32 52L37.6 32H26.4Z"/>  </g>  <circle cx="32" cy="32" r="2.2" fill="#fff"/></svg>Color Compass</h1>
+<button type="button" onClick="{{openSheet}}" disabled="{{noColor}}" style="flex: 0 0 auto; box-sizing: border-box; min-height: 48px; padding: 0 16px; border-radius: 10px; font: 600 16px Barlow, sans-serif; cursor: pointer; min-height: 44px; padding: 0 14px; border: 1.5px solid {{createLine}}; background: {{createBg}}; color: {{createFg}}">{{createLabel}}</button>
 </header>
-
-<sc-if value="{{searching}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{hits}}" as="c" hint-placeholder-count="0">
-<button type="button" onClick="{{c.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px 6px 6px; border: 0; border-radius: 8px; background: #FFFFFF; color: #15181B; text-align: left; font: 600 16px/1.25 Barlow, sans-serif; cursor: pointer"><span style="flex: 0 0 40px; height: 40px; border-radius: 4px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"></span><span>{{c.nom}}<span style="display: block; font-size: 14px; font-weight: 400">{{c.codes}}</span></span></button>
-</sc-for>
-<sc-if value="{{noHit}}" hint-placeholder-val="{{false}}"><p style="margin: 0">Aucun feutre de couleur ne correspond.</p></sc-if>
-</div>
-</sc-if>
 
 <main class="plan">
 <section aria-label="Roue des couleurs" style="grid-area: roue; min-width: 0">
@@ -59,12 +61,25 @@ body{margin:0}
 </svg>
 </div>
 </section>
+<div style="grid-area: recherche; min-width: 0; display: flex; flex-direction: column; gap: 6px"><input type="text" value="{{q}}" onChange="{{onQ}}" aria-label="Chercher un feutre par code ou par nom" placeholder="Code ou nom" style="width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1.5px solid #15181B; border-radius: 8px; background: #FFFFFF; color: #15181B; font: 400 16px Barlow, sans-serif">
+<sc-if value="{{searching}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{hits}}" as="c" hint-placeholder-count="0">
+<button type="button" onClick="{{c.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px 6px 6px; border: 0; border-radius: 8px; background: #FFFFFF; color: #15181B; text-align: left; font: 600 16px/1.25 Barlow, sans-serif; cursor: pointer"><span style="flex: 0 0 40px; height: 40px; border-radius: 4px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"></span><span>{{c.nom}}<span style="display: block; font-size: 14px; font-weight: 400">{{c.codes}}</span></span></button>
+</sc-for>
+<sc-if value="{{noHit}}" hint-placeholder-val="{{false}}"><p style="margin: 0">Aucun feutre de couleur ne correspond.</p></sc-if>
+</div>
+</sc-if>
+
+</div>
 <div role="group" aria-label="Harmonie" style="grid-area: choix; display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #D2D6D9">
 <sc-for list="{{harmonies}}" as="m" hint-placeholder-count="3">
 <button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 9px; box-shadow: {{m.relief}}; background: {{m.bg}}; color: {{m.fg}}; font: 600 16px Barlow, sans-serif; cursor: pointer">{{m.nom}}</button>
 </sc-for>
 </div>
-<section aria-label="Couleur choisie" style="grid-area: fiche; min-width: 0; box-sizing: border-box; padding: 16px; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{noColor}}" hint-placeholder-val="{{false}}"><p style="grid-area: fiche; margin: 0; align-self: start; padding: 24px 16px; border-radius: 12px; background: #FFFFFF; color: #41474C">Toucher une case de la roue ou chercher un feutre.</p></sc-if>
+
+<sc-if value="{{hasColor}}" hint-placeholder-val="{{true}}"><section aria-label="Couleur choisie" style="grid-area: fiche; min-width: 0; box-sizing: border-box; padding: 16px; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
 <div style="flex: 1 0 auto; display: flex; gap: 16px">
 <div style="flex: 0 0 30%; min-height: 132px; border-radius: 8px; background: {{base.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"></div>
 <div style="flex: 1 1 0; min-width: 0">
@@ -77,8 +92,8 @@ body{margin:0}
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{nuances}}" as="c" hint-placeholder-count="2">
 <div style="min-width: 0">
-<sc-if value="{{c.has}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; color: #15181B; text-align: left; font: 400 14px/1.35 Barlow, sans-serif; cursor: pointer"><span style="display: block; height: 56px; margin-bottom: 5px; border-radius: 6px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"></span><span style="display: block; color: #41474C">{{c.role}}</span><sc-for list="{{c.refs}}" as="r" hint-placeholder-count="1"><span style="display: block">{{r.gamme}} <strong style="font-weight: 600">{{r.code}}</strong></span></sc-for></button></sc-if>
-<sc-if value="{{c.none}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; line-height: 1.35; color: #41474C"><div style="box-sizing: border-box; height: 56px; margin-bottom: 5px; border: 1.5px dashed #7A8187; border-radius: 6px"></div>{{c.role}}<br>Aucun feutre</div></sc-if>
+<sc-if value="{{c.has}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; color: #15181B; text-align: left; font: 400 14px/1.35 Barlow, sans-serif; cursor: pointer"><span style="display: block; box-sizing: border-box; height: 56px; padding: 4px; margin-bottom: 5px; border-radius: 6px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #F4F5F6; color: #15181B; font: 600 11px/1.45 'Barlow Condensed', sans-serif; letter-spacing: .04em; box-shadow: 0 0 0 1px rgba(21,24,27,.18)">{{c.role}}</span></span><sc-for list="{{c.refs}}" as="r" hint-placeholder-count="1"><span style="display: block">{{r.gamme}} <strong style="font-weight: 600">{{r.code}}</strong></span></sc-for></button></sc-if>
+<sc-if value="{{c.none}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; line-height: 1.35; color: #41474C"><div style="box-sizing: border-box; height: 56px; padding: 3px; margin-bottom: 5px; border: 1.5px dashed #7A8187; border-radius: 6px"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #F4F5F6; color: #15181B; font: 600 11px/1.45 'Barlow Condensed', sans-serif; letter-spacing: .04em; box-shadow: 0 0 0 1px rgba(21,24,27,.18)">{{c.role}}</span></div>Aucun feutre</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -100,17 +115,17 @@ body{margin:0}
 </div>
 </div>
 </sc-if>
-</section>
+</section></sc-if>
 
-<section aria-label="Couleurs associées" style="grid-area: accords; min-width: 0; padding: 16px; border-radius: 12px; background: #FFFFFF; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 32px">
+<sc-if value="{{hasColor}}" hint-placeholder-val="{{true}}"><section aria-label="Couleurs associées" style="grid-area: accords; min-width: 0; padding: 16px; border-radius: 12px; background: #FFFFFF; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 32px">
 <sc-for list="{{rows}}" as="w" hint-placeholder-count="1">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px"><h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2">{{w.titre}}</h2><span style="font-size: 14px; color: #41474C">{{w.note}}</span></div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{w.cells}}" as="c" hint-placeholder-count="3">
 <div style="min-width: 0">
-<sc-if value="{{c.has}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; color: #15181B; text-align: left; font: 400 14px/1.35 Barlow, sans-serif; cursor: pointer"><span style="display: block; height: 56px; margin-bottom: 5px; border-radius: 6px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"></span><span style="display: block; color: #41474C">{{c.role}}</span><sc-for list="{{c.refs}}" as="r" hint-placeholder-count="1"><span style="display: block">{{r.gamme}} <strong style="font-weight: 600">{{r.code}}</strong></span></sc-for></button></sc-if>
-<sc-if value="{{c.none}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; line-height: 1.35; color: #41474C"><div style="box-sizing: border-box; height: 56px; margin-bottom: 5px; border: 1.5px dashed #7A8187; border-radius: 6px"></div>{{c.role}}<br>Aucun feutre</div></sc-if>
+<sc-if value="{{c.has}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; color: #15181B; text-align: left; font: 400 14px/1.35 Barlow, sans-serif; cursor: pointer"><span style="display: block; box-sizing: border-box; height: 56px; padding: 4px; margin-bottom: 5px; border-radius: 6px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #F4F5F6; color: #15181B; font: 600 11px/1.45 'Barlow Condensed', sans-serif; letter-spacing: .04em; box-shadow: 0 0 0 1px rgba(21,24,27,.18)">{{c.role}}</span></span><sc-for list="{{c.refs}}" as="r" hint-placeholder-count="1"><span style="display: block">{{r.gamme}} <strong style="font-weight: 600">{{r.code}}</strong></span></sc-for></button></sc-if>
+<sc-if value="{{c.none}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; line-height: 1.35; color: #41474C"><div style="box-sizing: border-box; height: 56px; padding: 3px; margin-bottom: 5px; border: 1.5px dashed #7A8187; border-radius: 6px"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #F4F5F6; color: #15181B; font: 600 11px/1.45 'Barlow Condensed', sans-serif; letter-spacing: .04em; box-shadow: 0 0 0 1px rgba(21,24,27,.18)">{{c.role}}</span></div>Aucun feutre</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -121,19 +136,82 @@ body{margin:0}
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{gris}}" as="c" hint-placeholder-count="3">
 <div style="min-width: 0">
-<sc-if value="{{c.has}}" hint-placeholder-val="{{true}}"><div style="width: 100%; padding: 0; border: 0; background: transparent; color: #15181B; text-align: left; font: 400 14px/1.35 Barlow, sans-serif"><span style="display: block; height: 56px; margin-bottom: 5px; border-radius: 6px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"></span><span style="display: block; color: #41474C">{{c.role}}</span><sc-for list="{{c.refs}}" as="r" hint-placeholder-count="1"><span style="display: block">{{r.gamme}} <strong style="font-weight: 600">{{r.code}}</strong></span></sc-for></div></sc-if>
-<sc-if value="{{c.none}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; line-height: 1.35; color: #41474C"><div style="box-sizing: border-box; height: 56px; margin-bottom: 5px; border: 1.5px dashed #7A8187; border-radius: 6px"></div>{{c.role}}<br>Aucun feutre</div></sc-if>
+<sc-if value="{{c.has}}" hint-placeholder-val="{{true}}"><div style="width: 100%; padding: 0; border: 0; background: transparent; color: #15181B; text-align: left; font: 400 14px/1.35 Barlow, sans-serif"><span style="display: block; box-sizing: border-box; height: 56px; padding: 4px; margin-bottom: 5px; border-radius: 6px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #F4F5F6; color: #15181B; font: 600 11px/1.45 'Barlow Condensed', sans-serif; letter-spacing: .04em; box-shadow: 0 0 0 1px rgba(21,24,27,.18)">{{c.role}}</span></span><sc-for list="{{c.refs}}" as="r" hint-placeholder-count="1"><span style="display: block">{{r.gamme}} <strong style="font-weight: 600">{{r.code}}</strong></span></sc-for></div></sc-if>
+<sc-if value="{{c.none}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; line-height: 1.35; color: #41474C"><div style="box-sizing: border-box; height: 56px; padding: 3px; margin-bottom: 5px; border: 1.5px dashed #7A8187; border-radius: 6px"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #F4F5F6; color: #15181B; font: 600 11px/1.45 'Barlow Condensed', sans-serif; letter-spacing: .04em; box-shadow: 0 0 0 1px rgba(21,24,27,.18)">{{c.role}}</span></div>Aucun feutre</div></sc-if>
 </div>
 </sc-for>
 </div>
 </div>
-</section>
+</section></sc-if>
 </main>
 <p style="margin: 0; font-size: 14px; color: #41474C">Correspondances entre gammes estimées d'après les nuanciers, et d'après une photo pour Crafty Co.</p>
 </div>
 </div>
+</sc-if>
+<sc-if value="{{onList}}" hint-placeholder-val="{{false}}"><div class="page">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; font-size: 26px">Mes palettes</h1>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 16px; border-radius: 12px; background: #FFFFFF"><strong style="font-weight: 600">Aucune palette pour l'instant.</strong><span style="color: #41474C">Choisir une couleur sur la roue, puis « Créer une palette ».</span><button type="button" onClick="{{goWheel}}" style="box-sizing: border-box; min-height: 48px; padding: 0 16px; border-radius: 10px; font: 600 16px Barlow, sans-serif; cursor: pointer; border: 1.5px solid #15181B; background: #15181B; color: #FFFFFF">Aller à la roue</button></div></sc-if>
+<div class="cartes"><sc-for list="{{cards}}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{p.open}}" aria-label="{{p.aria}}" style="display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: #FFFFFF; color: #15181B; text-align: left; font: 400 14px/1.3 Barlow, sans-serif; cursor: pointer"><span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="min-width: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2">{{p.nom}}</span><span style="flex: 0 0 auto; color: #41474C">{{p.count}}</span></span><span style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: 64px; border-radius: 8px; overflow: hidden"><sc-for list="{{p.sw}}" as="s" hint-placeholder-count="6"><span style="background: {{s.hex}}; box-shadow: {{s.edge}}"></span></sc-for></span><span style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center"><sc-for list="{{p.sw}}" as="s" hint-placeholder-count="6"><span style="min-width: 0; overflow: hidden; white-space: nowrap; font-size: 11px"><strong style="display: block; font-size: 14px; font-weight: 600">{{s.code}}</strong>{{s.gamme}}</span></sc-for></span></button></sc-for></div>
+<sc-if value="{{hasCards}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 14px; color: #41474C">Palettes enregistrées sur cet appareil seulement.</p></sc-if>
+</div></sc-if>
+<sc-if value="{{onDetail}}" hint-placeholder-val="{{false}}"><div class="page">
+<button type="button" onClick="{{back}}" style="align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #15181B; font: 600 16px Barlow, sans-serif; cursor: pointer">‹ Mes palettes</button>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #41474C">Nom de la palette<input type="text" value="{{cur.nom}}" onChange="{{rename}}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; border: 1.5px solid #15181B; border-radius: 8px; background: #FFFFFF; color: #15181B; font: 600 22px 'Barlow Condensed', sans-serif"></label>
+<div class="six"><sc-for list="{{cur.sw}}" as="s" hint-placeholder-count="6"><div style="min-width: 0; padding-bottom: 8px; border-radius: 12px; overflow: hidden; background: #FFFFFF; font-size: 14px; line-height: 1.25"><div style="box-sizing: border-box; height: 104px; padding: 8px; margin-bottom: 6px; background: {{s.hex}}"></div><div style="padding: 0 10px; color: #41474C">{{s.gamme}}</div><div style="padding: 0 10px; font: 600 24px/1.2 'Barlow Condensed', sans-serif">{{s.code}}</div><div style="padding: 0 10px; min-height: 18px; color: #41474C">{{s.nom}}</div></div></sc-for></div>
+<button type="button" onClick="{{edit}}" style="box-sizing: border-box; min-height: 48px; padding: 0 16px; border-radius: 10px; font: 600 16px Barlow, sans-serif; cursor: pointer; border: 1.5px solid #15181B; background: #15181B; color: #FFFFFF">Modifier la palette</button>
+<button type="button" onClick="{{remove}}" style="box-sizing: border-box; min-height: 48px; padding: 0 16px; border-radius: 10px; font: 600 16px Barlow, sans-serif; cursor: pointer; border: 1.5px solid #15181B; background: #FFFFFF; color: #15181B">Supprimer la palette</button>
+</div></sc-if>
+</div>
+<nav aria-label="Onglets" style="flex: 0 0 auto; display: flex; background: #FFFFFF; border-top: 1px solid #D5D9DB"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.pick}}" aria-current="{{t.cur}}" style="flex: 1 1 0; min-height: 60px; border: 0; border-top: 3px solid {{t.line}}; background: transparent; color: {{t.fg}}; font: 600 16px Barlow, sans-serif; cursor: pointer">{{t.nom}}</button></sc-for></nav>
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; left: 12px; right: 12px; bottom: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 6px 4px 14px; border-radius: 10px; background: #15181B; color: #FFFFFF"><span>{{toast}}</span><sc-if value="{{canUndo}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{undo}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #FFFFFF; font: 600 16px Barlow, sans-serif; text-decoration: underline; cursor: pointer">Annuler</button></sc-if></div></sc-if>
+<sc-if value="{{sheet}}" hint-placeholder-val="{{false}}">
+<div class="voile"><div class="feuille" role="dialog" aria-modal="true" aria-label="{{sheetTitle}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 8px"><h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; font-size: 24px">{{sheetTitle}}</h2></div>
+<div style="padding: 0 16px 10px; border-bottom: 1px solid #D5D9DB; display: flex; flex-direction: column; gap: 8px">
+<input type="text" value="{{name}}" onChange="{{onName}}" aria-label="Nom de la palette" placeholder="Nom de la palette" style="box-sizing: border-box; width: 100%; height: 44px; padding: 0 12px; border: 1.5px solid #15181B; border-radius: 8px; background: #FFFFFF; color: #15181B; font: 400 16px Barlow, sans-serif">
+<span role="status" style="font-size: 14px; color: #41474C">{{count}}</span>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px"><sc-for list="{{slots}}" as="s" hint-placeholder-count="6"><button type="button" onClick="{{s.remove}}" aria-label="{{s.aria}}" style="min-width: 0; padding: 0; border: 0; background: transparent; color: #15181B; font: 400 11px/1.25 Barlow, sans-serif; cursor: pointer"><span style="position: relative; display: block; box-sizing: border-box; height: 44px; border: {{s.border}}; border-radius: 8px; background: {{s.hex}}"><sc-if value="{{s.filled}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 3px; right: 3px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 18px; height: 18px; border: 1px solid rgba(21,24,27,.35); border-radius: 50%; background: #FFFFFF"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" style="display: block"><path d="M1 1L7 7M7 1L1 7" stroke="#15181B" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg></span></sc-if></span><strong style="display: block; min-height: 15px; font-size: 13px; font-weight: 600">{{s.code}}</strong><span style="display: block; min-height: 14px; overflow: hidden; white-space: nowrap">{{s.gamme}}</span></button></sc-for></div>
+</div>
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{editingSheet}}" hint-placeholder-val="{{false}}">
+<div style="position: sticky; top: -12px; z-index: 2; margin: -12px 0; padding: 12px 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2"><span style="flex: 0 0 24px; height: 24px; border-radius: 4px; background: {{ecur.hex}}"></span>{{ecur.nom}}</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ecur.options}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" aria-label="{{o.aria}}" disabled="{{o.off}}" style="display: flex; align-items: center; gap: 6px; width: 100%; min-height: 48px; padding: 4px; border: 1.5px solid {{o.line}}; border-radius: 8px; background: {{o.bg}}; color: {{o.fg}}; text-align: left; font: 400 12px/1.2 Barlow, sans-serif; cursor: pointer"><span style="flex: 0 0 14px; align-self: stretch; border-radius: 4px; background: {{o.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"></span><span style="min-width: 0; font-style: {{o.style}}">{{o.gamme}}<strong style="display: block; font-size: 15px; font-weight: 600">{{o.code}}</strong></span></button></sc-for></div>
+</div>
+<div style="flex: 0 0 auto"><div style="position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; margin: 0 auto">
+<svg viewBox="0 0 600 600" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<circle cx="300" cy="300" r="296" fill="#FFFFFF"></circle>
+<path d="{{ticks}}" stroke="#15181B" stroke-width="1.5" fill="none"></path>
+<path d="{{holes}}" fill="#F1F2F3" stroke="#C9CDD0" stroke-width="1"></path>
+</svg>
+<sc-for list="{{ecells}}" as="c" hint-placeholder-count="0">
+<button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="position: absolute; left: {{c.x}}; top: {{c.y}}; width: {{c.w}}; height: {{c.ht}}; padding: 0; border: 0; border-radius: 0; background: {{c.hex}}; clip-path: {{c.clip}}; cursor: pointer"></button>
+</sc-for>
+<svg viewBox="0 0 600 600" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<path d="{{eoutline}}" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"></path>
+<path d="{{eoutline}}" fill="none" stroke="#15181B" stroke-width="3" stroke-linejoin="round"></path>
+<path d="{{eoutline}}" fill="none" stroke="#15181B" stroke-width="7" stroke-linejoin="round"></path>
+<path d="{{edots}}" fill="#FFFFFF" stroke="#15181B" stroke-width="2.5"></path>
+<path d="{{eneedles}}" fill="none" stroke="#15181B" stroke-width="4" stroke-linecap="round"></path>
+<path d="{{ehead}}" fill="#15181B"></path>
+<circle cx="300" cy="300" r="22" fill="{{ecur.hex}}" stroke="#15181B" stroke-width="3"></circle>
+</svg>
+</div>
+</div>
+<div style="flex: 0 0 auto; min-width: 0"><div style="margin-bottom: 6px; font-size: 14px; color: #41474C">{{evoisinsTitre}}</div><div class="bande"><sc-for list="{{evoisins}}" as="c" hint-placeholder-count="8"><button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="flex: 0 0 46px; height: 46px; padding: 0; border: 0; border-radius: 6px; background: {{c.hex}}; box-shadow: {{c.ring}}; cursor: pointer"></button></sc-for></div></div>
+</sc-if>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px"><h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2">{{g.titre}}</h3><span style="font-size: 14px; color: #41474C">{{g.note}}</span></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: start"><sc-for list="{{g.cells}}" as="c" hint-placeholder-count="3"><div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<sc-if value="{{c.has}}" hint-placeholder-val="{{true}}"><div style="box-sizing: border-box; height: 52px; padding: 4px; border-radius: 8px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #F4F5F6; color: #15181B; font: 600 11px/1.45 'Barlow Condensed', sans-serif; letter-spacing: .04em; box-shadow: 0 0 0 1px rgba(21,24,27,.18)">{{c.role}}</span></div>
+<sc-for list="{{c.options}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" aria-label="{{o.aria}}" disabled="{{o.off}}" style="display: flex; align-items: center; gap: 6px; width: 100%; min-height: 48px; padding: 4px; border: 1.5px solid {{o.line}}; border-radius: 8px; background: {{o.bg}}; color: {{o.fg}}; text-align: left; font: 400 12px/1.2 Barlow, sans-serif; cursor: pointer"><span style="flex: 0 0 14px; align-self: stretch; border-radius: 4px; background: {{o.hex}}; box-shadow: inset 0 0 0 1px rgba(21,24,27,.18)"></span><span style="min-width: 0; font-style: {{o.style}}">{{o.gamme}}<strong style="display: block; font-size: 15px; font-weight: 600">{{o.code}}</strong></span></button></sc-for></sc-if>
+<sc-if value="{{c.none}}" hint-placeholder-val="{{false}}"><div style="box-sizing: border-box; height: 52px; padding: 3px; border: 1.5px dashed #7A8187; border-radius: 8px"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #F4F5F6; color: #15181B; font: 600 11px/1.45 'Barlow Condensed', sans-serif; letter-spacing: .04em; box-shadow: 0 0 0 1px rgba(21,24,27,.18)">{{c.role}}</span></div><span style="font-size: 14px; color: #41474C">Aucun feutre</span></sc-if>
+</div></sc-for></div></div></sc-for>
+</div>
+<div style="display: flex; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid #D5D9DB"><button type="button" onClick="{{closeSheet}}" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; min-height: 48px; padding: 0 16px; border: 1.5px solid #15181B; border-radius: 10px; background: #FFFFFF; color: #15181B; font: 600 16px Barlow, sans-serif; cursor: pointer">Fermer</button><button type="button" onClick="{{save}}" disabled="{{incomplete}}" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; min-height: 48px; padding: 0 16px; border-radius: 10px; font: 600 16px Barlow, sans-serif; cursor: pointer; border: 0; background: {{saveBg}}; color: {{saveFg}}">Sauvegarder</button></div>
+</div></div>
+</sc-if>
+</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"harmonie":{"editor":"enum","options":["opposee","analogues","triade"],"default":"opposee"},"depart":{"editor":null},"$preview":{"width":390,"height":__H__}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ecran": {"editor": "enum", "options": ["roue",  "choisir", "liste", "detail", "modifier", "vide"], "default": "roue"}, "harmonie": {"editor": "enum", "options": ["opposee", "analogues", "triade"], "default": "opposee"}, "$preview": {"width": 390, "height": __H__}}'>
 __LOGIC__
 </script>
 </body>

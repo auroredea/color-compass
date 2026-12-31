@@ -1,4 +1,4 @@
-import { CASES, cleCase, COULEURS, FEUTRES_DE_COULEUR } from './catalogue';
+import { CASES, cleCase, COULEURS, FEUTRES, FEUTRES_DE_COULEUR } from './catalogue';
 import { ANALOGUE, ECART_APPROCHANT, SCORE, TON } from './constantes';
 import { differenceAngle, ecart, meilleur } from './outils';
 import type { Couleur, Feutre, Gamme } from './types';
@@ -86,10 +86,17 @@ export function ton(couleur: Couleur, sens: -1 | 1): Couleur | null {
   );
 }
 
-/** Feutre le plus proche dans une gamme où la couleur n'existe pas, s'il n'est pas trop loin. */
+/**
+ * Feutre le plus proche dans une gamme où la couleur n'existe pas, s'il n'est pas trop loin.
+ * Un gris n'est remplacé que par un gris de la même température.
+ */
 export function approchant(couleur: Couleur, gamme: Gamme): Feutre | null {
+  const [{ temperature }] = couleur.feutres;
+  const candidats = temperature
+    ? FEUTRES.filter((f) => f.temperature === temperature)
+    : FEUTRES_DE_COULEUR;
   const feutre = meilleur(
-    FEUTRES_DE_COULEUR.filter((f) => f.gamme === gamme),
+    candidats.filter((f) => f.gamme === gamme),
     (f) => ecart(f, couleur),
   );
   return feutre && ecart(feutre, couleur) < ECART_APPROCHANT ? feutre : null;

@@ -1,13 +1,24 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App.svelte';
 import { couleurDuFeutre, COULEURS } from '$lib/couleur/catalogue';
 import { composer, libelle } from '$lib/couleur/fiche';
+import { CLE } from '$lib/stockage';
 
 const region = (name: string) => within(screen.getByRole('region', { name }));
 const titreFiche = () => region('Couleur choisie').getByRole('heading', { level: 2 }).textContent;
+
+// jsdom ne sait pas ouvrir une fenêtre modale
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+});
 
 describe('application', () => {
   it('part de Ohuhu B111, en opposée, recherche vide', () => {
@@ -135,5 +146,145 @@ describe('application', () => {
     await fireEvent.click(region('Couleurs associées').getAllByRole('button')[1]);
     expect(remonter).toHaveBeenCalledTimes(fois);
     vi.unstubAllGlobals();
+  });
+});
+
+describe('palettes', () => {
+  const bouton = (name: string | RegExp) => screen.getByRole('button', { name });
+  const feuille = () => within(screen.getByRole('dialog'));
+  const choisirFeutre = (groupe: string, name: string) =>
+    fireEvent.click(
+      within(feuille().getByRole('group', { name: groupe })).getByRole('button', { name }),
+    );
+
+  beforeEach(() => localStorage.clear());
+
+  async function creer(nom = '') {
+    await fireEvent.click(bouton('Créer une palette'));
+    if (nom) await fireEvent.input(feuille().getByRole('textbox'), { target: { value: nom } });
+    await choisirFeutre('Couleur choisie', 'Base, Ohuhu B111');
+    await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
+  }
+
+  it('ne sauvegarde pas une palette sans feutre, et « Fermer » l’abandonne', async () => {
+    render(App);
+    await fireEvent.click(bouton('Créer une palette'));
+    expect(feuille().getByRole('button', { name: 'Sauvegarder' })).toHaveProperty('disabled', true);
+    await choisirFeutre('Couleur choisie', 'Base, Ohuhu B111');
+    await fireEvent.click(feuille().getByRole('button', { name: 'Fermer' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(bouton('Palettes (0)')).toBeTruthy();
+  });
+
+  it('propose la couleur choisie, son harmonie et le gris, avec l’approchant signalé', async () => {
+    render(App);
+    await fireEvent.click(bouton('Créer une palette'));
+    expect(
+      feuille()
+        .getAllByRole('group')
+        .map((g) => g.getAttribute('aria-label')),
+    ).toEqual(['Couleur choisie', 'Opposée', 'Gris assorti']);
+    expect(
+      feuille().getAllByRole('button', { name: /^Base, Crafty Co 63 .*, approchant$/ }),
+    ).not.toHaveLength(0);
+  });
+
+  it('refuse un septième feutre et permet d’en retirer un', async () => {
+    render(App);
+    await fireEvent.click(bouton('Créer une palette'));
+    const libres = () =>
+      feuille()
+        .getAllByRole('button', { pressed: false })
+        .filter((b) => !(b as HTMLButtonElement).disabled);
+    for (let i = 0; i < 6; i++) await fireEvent.click(libres()[0]);
+    expect(feuille().getByRole('status').textContent).toContain('6 sur 6 feutres');
+    await fireEvent.click(libres()[0]);
+    expect(feuille().getByRole('status').textContent).toContain('Palette pleine');
+    await fireEvent.click(feuille().getAllByRole('button', { name: /^Retirer / })[0]);
+    expect(feuille().getByRole('status').textContent).toContain('5 sur 6 feutres');
+  });
+
+  it('sauvegarde, ouvre et retrouve la palette au rechargement', async () => {
+    const premiere = render(App);
+    await creer('Ciel');
+    expect(screen.getByRole('textbox', { name: 'Nom de la palette' })).toHaveProperty(
+      'value',
+      'Ciel',
+    );
+    const feutres = screen.getByRole('list', { name: 'Feutres de la palette' });
+    expect(feutres.textContent).toContain('B111');
+    expect(within(feutres).queryAllByRole('button')).toEqual([]);
+    premiere.unmount();
+
+    render(App);
+    await fireEvent.click(bouton('Palettes (1)'));
+    expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
+  });
+
+  it('renomme, et rend le nom par défaut à un nom vidé', async () => {
+    render(App);
+    await creer();
+    const champ = screen.getByRole('textbox', { name: 'Nom de la palette' });
+    expect(champ).toHaveProperty('value', 'Palette 1');
+    await fireEvent.change(champ, { target: { value: '  ' } });
+    expect(champ).toHaveProperty('value', 'Palette 1');
+    await fireEvent.change(champ, { target: { value: 'Ciel' } });
+    await fireEvent.click(bouton('‹ Mes palettes'));
+    expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
+  });
+
+  it('supprime, puis annule', async () => {
+    render(App);
+    await creer('Ciel');
+    await fireEvent.click(bouton('Supprimer la palette'));
+    expect(screen.getByText('Aucune palette pour l’instant.')).toBeTruthy();
+    await fireEvent.click(bouton('Annuler'));
+    expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
+    expect(localStorage.getItem(CLE)).toContain('Ciel');
+  });
+
+  it('propose « Palette N » comme nom dès la création', async () => {
+    render(App);
+    await fireEvent.click(bouton('Créer une palette'));
+    expect(feuille().getByRole('textbox')).toHaveProperty('value', 'Palette 1');
+  });
+
+  it('modifie en ajoutant n’importe quelle couleur de la roue, sans propositions', async () => {
+    render(App);
+    await creer('Ciel');
+    await fireEvent.click(bouton('Modifier la palette'));
+    expect(feuille().queryByRole('group', { name: 'Couleur choisie' })).toBeNull();
+    const roue = within(feuille().getByRole('region', { name: 'Roue des couleurs' }));
+    const autre = roue.getAllByRole('button').find((c) => !c.hasAttribute('aria-current'))!;
+    await fireEvent.click(autre);
+    const feutres = within(feuille().getByRole('group', { name: 'Feutres de la couleur' }));
+    const libre = feutres
+      .getAllByRole('button', { pressed: false })
+      .find((b) => !(b as HTMLButtonElement).disabled)!;
+    await fireEvent.click(libre);
+    await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
+    const liste = screen.getByRole('list', { name: 'Feutres de la palette' });
+    expect(within(liste).getAllByRole('listitem')).toHaveLength(2);
+    expect(liste.textContent).not.toMatch(/Base|Lumière|Ombre/);
+  });
+
+  it('« Fermer » laisse la palette modifiée telle qu’elle était', async () => {
+    render(App);
+    await creer('Ciel');
+    await fireEvent.click(bouton('Modifier la palette'));
+    await fireEvent.input(feuille().getByRole('textbox'), { target: { value: 'Mer' } });
+    await fireEvent.click(feuille().getByRole('button', { name: 'Fermer' }));
+    await fireEvent.click(bouton('‹ Mes palettes'));
+    expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
+  });
+
+  it('prévient si l’appareil refuse d’enregistrer', async () => {
+    const refus = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota');
+    });
+    render(App);
+    await creer('Ciel');
+    expect(screen.getByText('Impossible d’enregistrer sur cet appareil.')).toBeTruthy();
+    refus.mockRestore();
   });
 });

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Pastille from '$lib/components/Pastille.svelte';
   import { NOMS_GAMMES } from '$lib/couleur/constantes';
   import { libelle, type Vignette } from '$lib/couleur/fiche';
   import type { Couleur } from '$lib/couleur/types';
@@ -12,8 +13,9 @@
 </script>
 
 {#snippet contenu(c: Couleur)}
-  <span class="lisere mb-[5px] block h-14 rounded-md" style:background={c.hex}></span>
-  <span class="text-discret block">{role}</span>
+  <span class="lisere mb-[5px] box-border block h-14 rounded-md p-1" style:background={c.hex}>
+    <Pastille {role} />
+  </span>
   {#each c.feutres as f (f.id)}
     <span class="block">
       {NOMS_GAMMES[f.gamme]} <strong class="font-semibold">{f.code}</strong>
@@ -25,9 +27,11 @@
   {#if !couleur}
     <div class="text-discret">
       <div
-        class="mb-[5px] box-border h-14 rounded-md border-[1.5px] border-dashed border-[#7A8187]"
-      ></div>
-      {role}<br />Aucun feutre
+        class="mb-[5px] box-border h-14 rounded-md border-[1.5px] border-dashed border-[#7A8187] p-[3px]"
+      >
+        <Pastille {role} />
+      </div>
+      Aucun feutre
     </div>
   {:else if choisir}
     <button

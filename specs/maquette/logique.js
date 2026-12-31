@@ -102,7 +102,7 @@ const HARM = {
   triade: [['Triade, deuxième couleur', 120], ['Triade, troisième couleur', 240]]
 };
 class Component extends DCLogic {
-  state = { id: null, h: null, q: '', avant: false, apres: false };
+  state = { id: null, h: null, q: '', avant: false, apres: false, view: null, palettes: null, cur: null, draft: null, sheet: null, look: null, notice: '', toast: '', trash: null };
   bande = (el) => { this.el = el; };
   // estompe le bord seulement s'il reste des nuances de ce côté
   mesurer = () => {
@@ -116,12 +116,38 @@ class Component extends DCLogic {
     if (on) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
   }
   componentDidMount() { window.addEventListener('resize', this.mesurer); this.centrer(); this.mesurer(); }
-  componentDidUpdate(_, avant) { if (avant && avant.id !== this.state.id) this.centrer(); this.mesurer(); }
+  componentDidUpdate(_, avant) { if (avant && (avant.id !== this.state.id || avant.view !== this.state.view)) this.centrer(); this.mesurer(); }
   componentWillUnmount() { window.removeEventListener('resize', this.mesurer); }
+  // feutre d'une couleur dans la gamme de la palette : exact, sinon approchant
+  inBrand(o, g) {
+    if (!o) return null;
+    const r = o.refs.find((x) => x.g === g);
+    if (r) return { f: r, near: false };
+    const p = approchant(o, g);
+    return p ? { f: p, near: true } : null;
+  }
+  feutre(id) { return TOUS.find((x) => x.id === id) || GRIS.flatMap((c) => c.refs).find((x) => x.id === id); }
+  find(k) { return HUES.find((o) => o.refs.some((r) => r.id === k)); }
+  groupsFor(base, h) {
+    const trio = (o) => [['Lumière', o && tone(o, 1)], ['Base', o], ['Ombre', o && tone(o, -1)]];
+    const ton = base.a < 150 || base.a > 315 ? 'chaud' : 'froid', pool = GRIS.filter((o) => o.gris === ton);
+    return [{ titre: 'Couleur choisie', note: base.nom, list: trio(base) }]
+      .concat(HARM[h].map(([titre, d]) => ({ titre, note: SECT[Math.round(mod(base.a + d) / 30) % 12], list: trio(h === 'analogues' ? voisine(base, Math.sign(d)) : near(HUES, base.a + d, base.L, base.C)) })))
+      .concat([{ titre: 'Gris assorti', note: 'gris ' + ton + 's', list: [['Lumière', 0.82], ['Base', 0.65], ['Ombre', 0.48]].map(([role, L]) => [role, best(pool, (o) => Math.abs(o.L - L))]) }]);
+  }
+  seed() {
+    const P = (id) => ({ id });
+    return [
+      { n: 1, nom: 'Ciel et abricot', picks: [P('ohuhu:B111'), P('decotime:144'), P('ohuhu:B015'), P('ohuhu:YR015'), P('decotime:103'), P('crafty:CG2')] },
+      { n: 2, nom: 'Sous-bois', picks: [P('decotime:60'), P('crafty:55'), P('ohuhu:BV28')] }
+    ];
+  }
   renderVals() {
     const h = this.state.h ?? this.props.harmonie ?? 'opposee';
-    const id = this.state.id ?? this.props.depart ?? 'ohuhu:B111';
-    const find = (k) => HUES.find((o) => o.refs.some((r) => r.id === k));
+    const chosen = this.state.id ?? (this.props.ecran === 'sansCouleur' || this.props.ecran === 'vide' ? null : 'ohuhu:B111');
+    const hasColor = !!chosen;
+    const id = chosen ?? 'ohuhu:B111';
+    const find = (k) => this.find(k);
     const base = find(id) || find('ohuhu:B111');
     const pick = (o) => () => this.setState({ id: o.id, q: '' });
     const refs = (o) => o.refs.map((r) => ({ gamme: LABEL[r.g], code: r.code, nom: r.nom || '' }));
@@ -141,7 +167,7 @@ class Component extends DCLogic {
     const gris = [['Lumière', 0.82], ['Base', 0.65], ['Ombre', 0.48]].map(([role, L]) => slot(role, best(pool, (o) => Math.abs(o.L - L))));
 
     const cells = Object.values(CASES).map((list) => {
-      const o = marks.find((x) => list.includes(x)) || best(list, (x) => -x.C);
+      const o = (hasColor && marks.find((x) => list.includes(x))) || best(list, (x) => -x.C);
       const p = cellPts(o.sec, o.ring), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
       const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, ht = Math.max(...ys) - y;
       return { ...chip(o), x: f(x / 6) + '%', y: f(y / 6) + '%', w: (w / 6).toFixed(2) + '%', ht: (ht / 6).toFixed(2) + '%',
@@ -150,11 +176,106 @@ class Component extends DCLogic {
     const voisins = CASES[base.sec + '-' + base.ring].slice().sort((a, b) => b.L - a.L);
     const q = this.state.q.trim().toLowerCase();
     const hits = q ? HUES.filter((o) => o.nom.toLowerCase().includes(q) || o.nom.toLowerCase().replace(/ /g, '').includes(q) || o.refs.some((r) => r.code.toLowerCase().startsWith(q) || (r.nom || '').toLowerCase().includes(q))).slice(0, 8) : [];
+    // ---- palettes ----
+    const S = this.state, start = this.props.ecran || 'roue';
+    const palettes = S.palettes ?? (start === 'vide' ? [] : this.seed());
+    const view = S.view ?? (start === 'liste' || start === 'vide' ? 'list' : start === 'detail' ? 'detail' : 'wheel');
+    let sheet = S.sheet;
+    if (sheet === null && start === 'modifier') sheet = { ...palettes[1] };
+    if (sheet === null && start === 'choisir') sheet = { n: null, nom: 'Palette 3', picks: [{ id: 'ohuhu:B111', role: 'Base' }, { id: 'decotime:144', role: 'Lumière' }, { id: 'ohuhu:YR015', role: 'Base' }] };
+    const set = (x) => this.setState(x);
+    const label = (x) => (LABEL[x.g] + ' ' + x.code + ' ' + x.nom).trim();
+    let groups = [], slots = [];
+    if (sheet) {
+      const has = (fid) => sheet.picks.some((p) => p.id === fid);
+      const toggle = (fid, role) => () => {
+        if (!has(fid) && sheet.picks.length >= 6) return set({ sheet, notice: 'Palette pleine : retirer un feutre pour en ajouter un autre.' });
+        set({ sheet: { ...sheet, picks: has(fid) ? sheet.picks.filter((p) => p.id !== fid) : sheet.picks.concat({ id: fid, role }) }, notice: '' });
+      };
+      const option = (o, g, role) => {
+        const m = this.inBrand(o, g);
+        if (!m) return { gamme: LABEL[g], code: 'absente', hex: 'transparent', off: true, on: false, style: 'italic', line: '#D5D9DB', bg: '#FFFFFF', fg: '#50575D', pick: () => {}, aria: LABEL[g] + ', absente' };
+        const on = has(m.f.id);
+        return { gamme: LABEL[g] + (m.near ? ' ≈' : ''), code: m.f.code, hex: m.f.hex, off: false, on, style: m.near ? 'italic' : 'normal', line: on ? '#15181B' : '#D5D9DB', bg: on ? '#15181B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#15181B', pick: toggle(m.f.id, role), aria: role + ', ' + label(m.f) + (m.near ? ', approchant' : '') };
+      };
+      groups = sheet.n !== null ? [] : this.groupsFor(base, h).map((gr) => ({ titre: gr.titre, note: gr.note, cells: gr.list.map(([role, o]) => (o ? { role, has: true, none: false, hex: o.hex, options: GAMMES.map((g) => option(o, g, role)) } : { role, has: false, none: true, options: [] })) }));
+      slots = [0, 1, 2, 3, 4, 5].map((i) => {
+        const p = sheet.picks[i], x = p && this.feutre(p.id);
+        return x ? { hex: x.hex, border: '1px solid rgba(21,24,27,.25)', filled: true, code: x.code, gamme: LABEL[x.g], aria: 'Retirer ' + label(x), remove: toggle(x.id) }
+          : { hex: 'transparent', border: '1.5px dashed #7A8187', filled: false, code: '', gamme: '', aria: 'Emplacement ' + (i + 1) + ' libre', remove: () => {} };
+      });
+    }
+    const n6 = sheet ? sheet.picks.length : 0;
+    const sw = (p) => p.picks.map((q) => { const x = this.feutre(q.id); return { hex: x.hex, code: x.code, nom: x.nom, gamme: LABEL[x.g], role: q.role, edge: 'none' }; });
+    const stripes = (p) => sw(p).concat(Array.from({ length: 6 - p.picks.length }, () => ({ hex: '#F1F2F3', code: '', gamme: '', edge: 'inset 0 0 0 1px #C9CDD0' })));
+    const count = (p) => p.picks.length + (p.picks.length > 1 ? ' feutres' : ' feutre');
+    const curP = palettes.find((p) => p.n === S.cur) || palettes[0];
+    const tab = (nom, on, go) => ({ nom, cur: on ? 'page' : 'false', line: on ? '#15181B' : 'transparent', fg: on ? '#15181B' : '#41474C', pick: go });
+    const openSheet = () => { if (!hasColor) return; set({ sheet: { n: null, nom: 'Palette ' + (Math.max(0, ...palettes.map((p) => p.n)) + 1), picks: [] }, notice: '', toast: '' }); };
+    // roue de la modification : toute couleur, sans harmonie
+    let edit = {};
+    if (sheet && sheet.n !== null) {
+      const c = this.find(S.look) || base;
+      const has = (fid) => sheet.picks.some((p) => p.id === fid);
+      const look = (o) => () => set({ look: o.id, sheet });
+      const options = GAMMES.map((g) => {
+        const m = this.inBrand(c, g);
+        if (!m) return { gamme: LABEL[g], code: 'absente', hex: 'transparent', off: true, on: false, style: 'italic', line: '#D5D9DB', bg: '#FFFFFF', fg: '#50575D', pick: () => {}, aria: LABEL[g] + ', absente' };
+        const on = has(m.f.id);
+        return { gamme: LABEL[g] + (m.near ? ' ≈' : ''), code: m.f.code, hex: m.f.hex, off: false, on, style: m.near ? 'italic' : 'normal', line: on ? '#15181B' : '#D5D9DB', bg: on ? '#15181B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#15181B', aria: label(m.f) + (m.near ? ', approchant' : ''),
+          pick: () => {
+            if (!on && sheet.picks.length >= 6) return set({ sheet, notice: 'Palette pleine : retirer un feutre pour en ajouter un autre.' });
+            set({ sheet: { ...sheet, picks: on ? sheet.picks.filter((p) => p.id !== m.f.id) : sheet.picks.concat({ id: m.f.id }) }, notice: '' });
+          } };
+      });
+      const list = CASES[c.sec + '-' + c.ring].slice().sort((a, b) => b.L - a.L);
+      edit = {
+        ecur: { hex: c.hex, nom: c.nom, options },
+        ecells: Object.values(CASES).map((l) => {
+          const o = l.includes(c) ? c : best(l, (x) => -x.C);
+          const p = cellPts(o.sec, o.ring), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+          const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, ht = Math.max(...ys) - y;
+          return { ...chip(o), pick: look(o), x: f(x / 6) + '%', y: f(y / 6) + '%', w: (w / 6).toFixed(2) + '%', ht: (ht / 6).toFixed(2) + '%',
+            clip: 'polygon(' + p.map((q) => f((q[0] - x) / w * 100) + '% ' + f((q[1] - y) / ht * 100) + '%').join(',') + ')' };
+        }),
+        eoutline: poly(c), edots: '', eneedles: line([pt(26, c.a), pt(46, c.a)]),
+        ehead: line([pt(61, c.a), pt(43, c.a - 13), pt(43, c.a + 13)]) + 'Z',
+        evoisinsTitre: list.length + ' nuances dans cette zone de la roue',
+        evoisins: list.map((o) => ({ ...chip(o), pick: look(o), on: o === c, ring: o === c ? 'inset 0 0 0 3px #15181B, inset 0 0 0 6px #FFFFFF' : 'inset 0 0 0 1px rgba(21,24,27,.18)' }))
+      };
+    }
+    const vals = {
+      ...edit,
+      onWheel: view === 'wheel', onList: view === 'list', onDetail: view === 'detail' && !!curP,
+      tabs: [tab('Roue', view === 'wheel', () => set({ view: 'wheel', sheet: false, toast: '' })), tab('Palettes (' + palettes.length + ')', view !== 'wheel', () => set({ view: 'list', sheet: false, toast: '' }))],
+hasColor, noColor: !hasColor, createLabel: 'Créer une palette', openSheet,
+      createBg: hasColor ? '#15181B' : '#D2D6D9', createFg: hasColor ? '#FFFFFF' : '#41474C', createLine: hasColor ? '#15181B' : '#D2D6D9',
+      sheet: !!sheet, editingSheet: !!sheet && sheet.n !== null,
+      sheetTitle: sheet && sheet.n !== null ? 'Modifier la palette' : 'Nouvelle palette', closeSheet: () => set({ sheet: false, notice: '' }),
+      name: sheet ? sheet.nom : '', onName: (e) => set({ sheet: { ...sheet, nom: e.target.value } }),
+      groups, slots, count: S.notice || n6 + ' sur 6 feutres', incomplete: n6 === 0,
+      saveBg: n6 === 0 ? '#E8EAEB' : '#15181B', saveFg: n6 === 0 ? '#41474C' : '#FFFFFF',
+      save: () => {
+        if (!n6) return;
+        const isNew = sheet.n === null, n = isNew ? Math.max(0, ...palettes.map((p) => p.n)) + 1 : sheet.n;
+        const p = { n, nom: sheet.nom.trim() || 'Palette ' + n, picks: sheet.picks };
+        set({ palettes: isNew ? [p].concat(palettes) : palettes.map((x) => (x.n === n ? p : x)), sheet: false, view: 'detail', cur: n, toast: '', notice: '' });
+      },
+      cards: palettes.map((p) => ({ nom: p.nom, count: count(p), sw: stripes(p), aria: p.nom + ', ' + count(p), open: () => set({ view: 'detail', cur: p.n, palettes, toast: '' }) })),
+      empty: palettes.length === 0, hasCards: palettes.length > 0, goWheel: () => set({ view: 'wheel' }),
+      cur: curP ? { nom: curP.nom, sw: sw(curP) } : {},
+      back: () => set({ view: 'list', toast: '' }),
+      rename: (e) => set({ palettes: palettes.map((x) => (x.n === curP.n ? { ...x, nom: e.target.value } : x)) }),
+      edit: () => set({ sheet: { ...curP }, look: null, palettes, notice: '', toast: '' }),
+      remove: () => set({ palettes: palettes.filter((x) => x.n !== curP.n), trash: palettes, view: 'list', toast: 'Palette supprimée' }),
+      toast: S.toast, canUndo: !!S.trash, undo: () => set({ palettes: S.trash, trash: null, toast: '' })
+    };
     return {
+      ...vals,
       q: this.state.q, onQ: (e) => this.setState({ q: e.target.value }), searching: q.length > 0, noHit: q.length > 0 && !hits.length,
       hits: hits.map((o) => ({ ...chip(o), codes: refs(o).map((r) => (r.gamme + ' ' + r.code + ' ' + r.nom).trim()).join(' · ') })),
-      harmonies: [['opposee', 'Opposée'], ['analogues', 'Analogues'], ['triade', 'Triade']].map(([k, nom]) => ({ nom, on: k === h, bg: k === h ? '#FFFFFF' : 'transparent', fg: k === h ? '#15181B' : '#41474C', relief: k === h ? '0 1px 3px rgba(21,24,27,.28)' : 'none', pick: () => this.setState({ h: k }) })),
-      base: chip(base),
+      harmonies: [['opposee', 'Opposée'], ['analogues', 'Analogues'], ['triade', 'Triade']].map(([k, nom]) => ({ nom, on: k === h, bg: k === h ? '#FFFFFF' : 'transparent', fg: k === h ? '#15181B' : '#41474C', relief: k === h ? '0 1px 3px rgba(21,24,27,.28)' : 'none', pick: () => this.setState({ h: k, sheet: sheet || false }) })),
+      base: hasColor ? chip(base) : { hex: '#FFFFFF', nom: '' },
       dispo: GAMMES.map((g) => {
         const r = base.refs.find((x) => x.g === g), p = r ? null : approchant(base, g);
         return { gamme: LABEL[g], mot: p ? 'approchant' : '', code: r ? r.code : p ? p.code : 'absente', nom: (r || p || {}).nom || '', style: r ? 'normal' : 'italic', fg: r ? '#15181B' : '#50575D', size: r || p ? '24px' : '16px' };
@@ -163,10 +284,10 @@ class Component extends DCLogic {
       nuances, rows, gris, grisNote: 'gris ' + ton + 's, pour ombrer sans salir',
       voisins: voisins.map((o) => ({ ...chip(o), on: o === base, ring: o === base ? 'inset 0 0 0 3px #15181B, inset 0 0 0 6px #FFFFFF' : 'inset 0 0 0 1px rgba(21,24,27,.18)' })),
       hasVoisins: voisins.length > 1, voisinsTitre: voisins.length + ' nuances dans cette zone de la roue',
-      cells, holes: HOLES, ticks: TICKS, outline: marks.map(poly).join(''), baseOutline: poly(base),
-      dots: tones.filter(Boolean).map((o) => disc(pt(R0 + (o.ring + 0.5) * DR, o.sec * 30), 6)).join(''),
-      needles: marks.map((o) => line([pt(26, o.a), pt(o === base ? 46 : 57, o.a)])).join(''),
-      head: line([pt(61, base.a), pt(43, base.a - 13), pt(43, base.a + 13)]) + 'Z'
+      cells, holes: HOLES, ticks: TICKS, outline: hasColor ? marks.map(poly).join('') : '', baseOutline: hasColor ? poly(base) : '',
+      dots: (hasColor ? tones : []).filter(Boolean).map((o) => disc(pt(R0 + (o.ring + 0.5) * DR, o.sec * 30), 6)).join(''),
+      needles: (hasColor ? marks : []).map((o) => line([pt(26, o.a), pt(o === base ? 46 : 57, o.a)])).join(''),
+      head: hasColor ? line([pt(61, base.a), pt(43, base.a - 13), pt(43, base.a + 13)]) + 'Z' : ''
     };
   }
 }

@@ -5,13 +5,13 @@
 | [01-ecran.md](01-ecran.md) | Ce que voit et fait l'utilisateur |
 | [02-regles-metier.md](02-regles-metier.md) | Calculs, fusion des gammes, harmonies |
 | [03-technique.md](03-technique.md) | Architecture, tests, déploiement |
-| [maquette/](maquette/) | Source de la maquette validée : `ecran.html` (gabarit et styles) et `logique.js` (calculs) |
+| [maquette/](maquette/) | Source de la maquette validée ([Claude Design](https://claude.ai/artifact/21cZYmqfwUPmwVFkVvkJeh)) : `ecran.html` (gabarit et styles) et `logique.js` (calculs) |
 
 En cas de contradiction, les specs l'emportent sur la maquette. `maquette/` est une référence de lecture : elle utilise un moteur de gabarit propre à l'outil de maquettage et n'est ni compilée ni importée.
 
 ## But
 
-Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : opposée, analogues ou triade, chacune avec sa lumière et son ombre, et un gris assorti.
+Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : opposée, analogues ou triade, chacune avec sa lumière et son ombre, et un gris assorti. Garder les feutres retenus dans des palettes.
 
 ## Glossaire
 
@@ -22,9 +22,11 @@ Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : opp
 - **Case** : une zone de la roue (secteur × anneau) qui regroupe plusieurs couleurs.
 - **Secteur** : une des 12 teintes. **Anneau** : un des 5 niveaux de clarté.
 - **Base** : la couleur choisie.
+- **Palette** : jusqu'à six feutres nommés ensemble, gardés sur l'appareil.
+- **Rôle** : Lumière, Base ou Ombre. Il guide le choix, la palette ne le garde pas.
 - **Lumière / Ombre** : même teinte que la couleur, plus claire / plus foncée.
 - **Approchant** : dans une gamme où la couleur n'existe pas, le feutre le plus proche.
 
 ## Hors périmètre
 
-Choix d'une gamme, sélection des neutres, affichage des degrés, thème sombre, favoris, sauvegarde, partage par URL, mode hors ligne.
+Choix d'une gamme (y compris par palette), neutres comme base, affichage des degrés, thème sombre, favoris, synchronisation ou export des palettes, partage par URL, mode hors ligne.
