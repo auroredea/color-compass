@@ -70,5 +70,7 @@ export const GRIS_ASSORTI = {
 };
 
 export const RESULTATS_MAX = 8;
+/** Recherche d’un feutre à ajouter à une palette. */
+export const RESULTATS_FEUTRES_MAX = 20;
 
 export const FEUTRES_PAR_PALETTE = 6;

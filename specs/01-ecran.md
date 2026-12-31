@@ -67,26 +67,27 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 
 ## Feuille de palette
 
-« Créer une palette » et « Modifier la palette » ouvrent une feuille modale : en bas sur téléphone, à droite (440 px) à partir de 900 px. La page reste visible derrière un voile léger. Elle n'a pas de croix.
+« Créer une palette » et « Modifier la palette » ouvrent une feuille modale : en bas sur téléphone, à droite (440 px) à partir de 900 px. La page reste visible derrière un voile léger ; sur un écran de moins de 700 px de haut, la feuille prend toute la hauteur. Elle n'a pas de croix.
 
 - **En haut, toujours visibles** : titre (« Nouvelle palette » ou « Modifier la palette »), champ « Nom de la palette », compte (« 3 sur 6 feutres ») et six emplacements. Un emplacement rempli montre la couleur, le code, la gamme et une croix dans un rond ; le toucher retire le feutre.
 - À la création, le champ contient déjà « Palette *N* » ; le toucher sélectionne le texte.
-- **Les options de feutre**, une par gamme : le feutre exact ; l'approchant, en italique avec « ≈ » ; ou « absente », désactivée. On choisit un feutre, pas une couleur. L'option choisie est sur fond foncé.
+- Toucher un emplacement vide ouvre l'onglet « Code ou nom ».
+- Sous les emplacements, toujours visibles : deux façons d'ajouter, **Roue** (à l'ouverture) et **Code ou nom**, comme le choix de l'harmonie. La création et la modification se font de la même manière ; la feuille ne propose pas d'accords. Passer d'un onglet à l'autre garde la couleur parcourue et la saisie.
 - Palette pleine : un septième feutre est refusé, avec « Palette pleine : retirer un feutre pour en ajouter un autre. »
 - **En bas** : « Fermer » (secondaire) et « Sauvegarder » (principal), de même largeur. « Sauvegarder » est désactivé sans feutre. « Fermer » et la touche Échap abandonnent les changements.
 - À l'ouverture, le focus va à la feuille et non au champ du nom, pour ne pas faire surgir le clavier.
 
-### À la création
+### Onglet Roue
 
-Des propositions, qui défilent : « Couleur choisie », les couleurs de l'harmonie affichée sur la page, puis « Gris assorti ». Chaque groupe a trois colonnes : Lumière, Base, Ombre, avec sous chaque cadre de couleur (non cliquable) ses options de feutre. La feuille ne permet pas de changer d'harmonie.
-
-### À la modification
-
-Aucune proposition : on ajoute **n'importe quelle couleur, depuis la roue**, sans harmonie ni recherche.
-
-- En haut de la zone qui défile, et qui y reste : la couleur montrée (pastille et nom HTML) et ses options de feutre.
+- En haut de la zone qui défile, et qui y reste : la couleur montrée (pastille et nom HTML) et ses **options de feutre**, une par gamme : le feutre exact ; l'approchant, en italique avec « ≈ » ; ou « absente », désactivée. On choisit un feutre, pas une couleur. L'option choisie est sur fond foncé.
 - Dessous : la roue, puis les nuances de la case, pour atteindre toutes les couleurs.
 - La roue s'ouvre sur la couleur de la page ; la parcourir ne change pas la page.
+
+### Onglet Code ou nom
+
+- Champ « Numéro ou nom », puis le choix de la gamme cherchée : Toutes, Ohuhu, Decotime, Crafty Co.
+- Un résultat par **feutre**, gris et neutres compris : pastille, code, gamme, nom (à défaut, nom HTML, ou « Gris ou neutre »). Le toucher l'ajoute, le retoucher le retire ; un feutre choisi est sur fond foncé, avec « ✓ ».
+- Au plus 20 résultats, avec leur nombre ; les codes exacts en tête.
 
 ## Onglet Palettes
 

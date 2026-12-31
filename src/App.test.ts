@@ -152,17 +152,22 @@ describe('application', () => {
 describe('palettes', () => {
   const bouton = (name: string | RegExp) => screen.getByRole('button', { name });
   const feuille = () => within(screen.getByRole('dialog'));
-  const choisirFeutre = (groupe: string, name: string) =>
-    fireEvent.click(
-      within(feuille().getByRole('group', { name: groupe })).getByRole('button', { name }),
-    );
+  const options = () => within(feuille().getByRole('group', { name: 'Feutres de la couleur' }));
+  const choisirFeutre = (name: string) => fireEvent.click(options().getByRole('button', { name }));
+  const parCode = async (saisie: string) => {
+    await fireEvent.click(feuille().getByRole('radio', { name: 'Code ou nom' }));
+    await fireEvent.input(feuille().getByRole('textbox', { name: 'Numéro ou nom du feutre' }), {
+      target: { value: saisie },
+    });
+  };
+  const nom = () => feuille().getByRole('textbox', { name: 'Nom de la palette' });
 
   beforeEach(() => localStorage.clear());
 
-  async function creer(nom = '') {
+  async function creer(saisi = '') {
     await fireEvent.click(bouton('Créer une palette'));
-    if (nom) await fireEvent.input(feuille().getByRole('textbox'), { target: { value: nom } });
-    await choisirFeutre('Couleur choisie', 'Base, Ohuhu B111');
+    if (saisi) await fireEvent.input(nom(), { target: { value: saisi } });
+    await choisirFeutre('Ohuhu B111');
     await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
   }
 
@@ -170,38 +175,56 @@ describe('palettes', () => {
     render(App);
     await fireEvent.click(bouton('Créer une palette'));
     expect(feuille().getByRole('button', { name: 'Sauvegarder' })).toHaveProperty('disabled', true);
-    await choisirFeutre('Couleur choisie', 'Base, Ohuhu B111');
+    await choisirFeutre('Ohuhu B111');
     await fireEvent.click(feuille().getByRole('button', { name: 'Fermer' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(bouton('Palettes (0)')).toBeTruthy();
   });
 
-  it('propose la couleur choisie, son harmonie et le gris, avec l’approchant signalé', async () => {
+  it('s’ouvre sur la roue, à la couleur de la page, sans accords', async () => {
     render(App);
     await fireEvent.click(bouton('Créer une palette'));
-    expect(
-      feuille()
-        .getAllByRole('group')
-        .map((g) => g.getAttribute('aria-label')),
-    ).toEqual(['Couleur choisie', 'Opposée', 'Gris assorti']);
-    expect(
-      feuille().getAllByRole('button', { name: /^Base, Crafty Co 63 .*, approchant$/ }),
-    ).not.toHaveLength(0);
+    expect(feuille().getByRole('radio', { name: 'Roue' }).getAttribute('aria-checked')).toBe(
+      'true',
+    );
+    expect(options().getByRole('button', { name: /^Crafty Co 63 .*, approchant$/ })).toBeTruthy();
+    expect(feuille().queryByRole('group', { name: 'Opposée' })).toBeNull();
+    expect(feuille().queryByRole('group', { name: 'Gris assorti' })).toBeNull();
+  });
+
+  it('ajoute un feutre par son numéro, gris compris', async () => {
+    render(App);
+    await fireEvent.click(bouton('Créer une palette'));
+    await parCode('CG4');
+    await fireEvent.click(feuille().getByRole('button', { name: /^Decotime CG4, / }));
+    expect(feuille().getByRole('button', { name: 'Retirer Decotime CG4' })).toBeTruthy();
+
+    // la saisie reste quand on passe par la roue
+    await fireEvent.click(feuille().getByRole('radio', { name: 'Roue' }));
+    await fireEvent.click(
+      feuille().getAllByRole('button', { name: 'Chercher un feutre par numéro ou nom' })[0],
+    );
+    expect(feuille().getByRole('textbox', { name: 'Numéro ou nom du feutre' })).toHaveProperty(
+      'value',
+      'CG4',
+    );
   });
 
   it('refuse un septième feutre et permet d’en retirer un', async () => {
     render(App);
     await fireEvent.click(bouton('Créer une palette'));
+    await parCode('b');
     const libres = () =>
-      feuille()
-        .getAllByRole('button', { pressed: false })
-        .filter((b) => !(b as HTMLButtonElement).disabled);
+      within(feuille().getByRole('list', { name: 'Feutres trouvés' })).getAllByRole('button', {
+        pressed: false,
+      });
     for (let i = 0; i < 6; i++) await fireEvent.click(libres()[0]);
-    expect(feuille().getByRole('status').textContent).toContain('6 sur 6 feutres');
+    const compte = () => feuille().getByRole('status').textContent;
+    expect(compte()).toContain('6 sur 6 feutres');
     await fireEvent.click(libres()[0]);
-    expect(feuille().getByRole('status').textContent).toContain('Palette pleine');
+    expect(compte()).toContain('Palette pleine');
     await fireEvent.click(feuille().getAllByRole('button', { name: /^Retirer / })[0]);
-    expect(feuille().getByRole('status').textContent).toContain('5 sur 6 feutres');
+    expect(compte()).toContain('5 sur 6 feutres');
   });
 
   it('sauvegarde, ouvre et retrouve la palette au rechargement', async () => {
@@ -246,14 +269,13 @@ describe('palettes', () => {
   it('propose « Palette N » comme nom dès la création', async () => {
     render(App);
     await fireEvent.click(bouton('Créer une palette'));
-    expect(feuille().getByRole('textbox')).toHaveProperty('value', 'Palette 1');
+    expect(nom()).toHaveProperty('value', 'Palette 1');
   });
 
-  it('modifie en ajoutant n’importe quelle couleur de la roue, sans propositions', async () => {
+  it('modifie en ajoutant n’importe quelle couleur de la roue', async () => {
     render(App);
     await creer('Ciel');
     await fireEvent.click(bouton('Modifier la palette'));
-    expect(feuille().queryByRole('group', { name: 'Couleur choisie' })).toBeNull();
     const roue = within(feuille().getByRole('region', { name: 'Roue des couleurs' }));
     const autre = roue.getAllByRole('button').find((c) => !c.hasAttribute('aria-current'))!;
     await fireEvent.click(autre);
@@ -272,7 +294,7 @@ describe('palettes', () => {
     render(App);
     await creer('Ciel');
     await fireEvent.click(bouton('Modifier la palette'));
-    await fireEvent.input(feuille().getByRole('textbox'), { target: { value: 'Mer' } });
+    await fireEvent.input(nom(), { target: { value: 'Mer' } });
     await fireEvent.click(feuille().getByRole('button', { name: 'Fermer' }));
     await fireEvent.click(bouton('‹ Mes palettes'));
     expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();

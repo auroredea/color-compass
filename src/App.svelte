@@ -1,6 +1,5 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import AjoutParRoue from '$lib/components/AjoutParRoue.svelte';
   import Associees from '$lib/components/Associees.svelte';
   import Bouton from '$lib/components/Bouton.svelte';
   import ChoixHarmonie from '$lib/components/ChoixHarmonie.svelte';
@@ -11,7 +10,6 @@
   import Nuances from '$lib/components/Nuances.svelte';
   import Onglets, { type Vue } from '$lib/components/Onglets.svelte';
   import PaletteOuverte from '$lib/components/PaletteOuverte.svelte';
-  import Propositions from '$lib/components/Propositions.svelte';
   import Recherche from '$lib/components/Recherche.svelte';
   import Resultats from '$lib/components/Resultats.svelte';
   import Roue from '$lib/components/Roue.svelte';
@@ -111,9 +109,9 @@
 
 <div class="flex min-h-dvh flex-col">
   <div class="flex flex-1 flex-col gap-3 px-[clamp(12px,3vw,40px)] pt-3 pb-6">
-    <header class="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-2">
+    <header class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <h1
-        class="font-titre flex flex-none items-center gap-2 text-[26px] leading-none font-semibold"
+        class="font-titre flex min-h-12 flex-none items-center gap-2 text-[26px] leading-none font-semibold"
       >
         <img src="./icone.svg" alt="" width="36" height="36" />
         Color Compass
@@ -220,17 +218,9 @@
   {#if brouillon}
     <Feuille
       bind:brouillon={() => brouillon!, (b) => (brouillon = b)}
+      depart={base}
       {sauver}
       fermer={() => (brouillon = null)}
-    >
-      {#snippet children(choisis, toucher)}
-        <!-- à la création, les feutres qui vont avec la page ; ensuite, toute la roue -->
-        {#if brouillon?.numero === null}
-          <Propositions {base} {harmonie} {choisis} {toucher} />
-        {:else}
-          <AjoutParRoue depart={base} {choisis} {toucher} />
-        {/if}
-      {/snippet}
-    </Feuille>
+    />
   {/if}
 </div>
