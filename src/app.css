@@ -1,0 +1,36 @@
+@import 'tailwindcss' source('./');
+
+@theme {
+  --color-fond: #e8eaeb;
+  --color-encre: #15181b;
+  --color-discret: #41474c;
+  --color-estompe: #50575d;
+  --color-filet: #d5d9db;
+  --color-rail: #d2d6d9;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-titre: 'Barlow Condensed', sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-fond);
+    color: var(--color-encre);
+    line-height: 1.35;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* liseré d'une pastille, pour détacher les teintes pâles du fond blanc */
+@utility lisere {
+  box-shadow: inset 0 0 0 1px rgba(21, 24, 27, 0.18);
+}
+
+@utility titre {
+  font-family: var(--font-titre);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.2;
+}

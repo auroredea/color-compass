@@ -1,0 +1,6 @@
+dist/
+legacy/
+specs/
+src/lib/data/
+package-lock.json
+CLAUDE.md
