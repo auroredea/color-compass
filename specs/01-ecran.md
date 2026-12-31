@@ -4,8 +4,8 @@ Une seule page, à trois onglets : **Roue**, **Feutres** et **Palettes (n)**, da
 
 ## Disposition
 
-- **Moins de 900 px**, dans cet ordre : en-tête, roue, recherche, choix de l'harmonie, fiche de la couleur, couleurs associées, note.
-- **À partir de 900 px** : roue puis recherche à gauche (560 px au plus), fiche à droite sur le reste de la largeur. Dessous, sur toute la largeur de l'écran : choix de l'harmonie, puis couleurs associées, puis note.
+- **Moins de 900 px**, dans cet ordre : en-tête, roue, nuances, recherche, fiche de la couleur, choix de l'harmonie, couleurs associées, note.
+- **À partir de 900 px** : roue, nuances et recherche à gauche (560 px au plus) ; à droite, sur le reste de la largeur, fiche de la couleur, choix de l'harmonie, couleurs associées et note.
 
 Aucun défilement horizontal de la page à partir de 320 px de large.
 
@@ -17,9 +17,16 @@ Onglet Roue. Base : Ohuhu B111. Harmonie : Opposée. Recherche vide. Une couleur
 
 Icône (roue aux 12 teintes et aiguille de boussole), titre « Color Compass » et, sur l'onglet Roue, bouton « Créer une palette ». Sa hauteur et sa largeur sont les mêmes sur les trois onglets : le titre ne bouge pas quand on en change.
 
+## Nuances
+
+Juste sous la roue, dont elles précisent la sélection : toutes les couleurs de la case de la base, base comprise et marquée, de la plus claire à la plus foncée. Titre « 18 nuances dans cette zone de la roue ». Masquées s'il n'y en a qu'une.
+
+- Moins de 900 px : une ligne qui défile horizontalement. Le bord s'estompe du côté où il reste des nuances, et seulement de ce côté. Pas de flèche. Quand la base change, elle est ramenée au centre de la bande.
+- À partir de 900 px : plusieurs lignes, sans défilement ni estompage.
+
 ## Recherche
 
-Champ « Code ou nom », juste sous la roue.
+Champ « Code ou nom », sous les nuances.
 
 - La recherche porte sur le début du code, ou sur une partie du nom du feutre ou du nom HTML, sans tenir compte de la casse. Les espaces autour sont ignorés, et le nom HTML se trouve avec ou sans espaces (« steel blue » ou « steelblue »).
 - Sous le champ, au plus 8 résultats : pastille, nom HTML, puis chaque gamme avec son code et son nom.
@@ -48,10 +55,6 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
    - sinon : *approchant*, code et nom du feutre le plus proche, **en italique** ;
    - sinon, si même le plus proche est trop éloigné : *absente*, en italique.
 3. Lumière et Ombre de la base.
-4. **Nuances** : toutes les couleurs de la case de la base, base comprise et marquée, de la plus claire à la plus foncée. Titre « 18 nuances dans cette zone de la roue ». Masqué s'il n'y en a qu'une.
-   - Moins de 900 px : une ligne qui défile horizontalement. Le bord s'estompe du côté où il reste des nuances, et seulement de ce côté. Pas de flèche. Quand la base change, elle est ramenée au centre de la bande.
-   - À partir de 900 px : plusieurs lignes, sans défilement ni estompage.
-
 ## Couleurs associées
 
 - Un groupe par couleur de l'harmonie, avec sa teinte cible en toutes lettres (« orange »), et trois vignettes : Lumière, Base, Ombre.

@@ -8,6 +8,7 @@
   import FicheCouleur from '$lib/components/FicheCouleur.svelte';
   import MesPalettes from '$lib/components/MesPalettes.svelte';
   import Nuancier from '$lib/components/Nuancier.svelte';
+  import Nuances from '$lib/components/Nuances.svelte';
   import Onglets, { type Vue } from '$lib/components/Onglets.svelte';
   import PaletteOuverte from '$lib/components/PaletteOuverte.svelte';
   import Propositions from '$lib/components/Propositions.svelte';
@@ -15,7 +16,7 @@
   import Resultats from '$lib/components/Resultats.svelte';
   import Roue from '$lib/components/Roue.svelte';
   import { couleurDuFeutre } from '$lib/couleur/catalogue';
-  import { composer, libelle } from '$lib/couleur/fiche';
+  import { composer, libelle, nuances } from '$lib/couleur/fiche';
   import type { Harmonie } from '$lib/couleur/harmonies';
   import {
     nomParDefaut,
@@ -134,41 +135,42 @@
         <Nuancier {voirSurLaRoue} />
       </main>
     {:else if vue === 'roue'}
-      <main class="plan">
-        <section
-          bind:this={roue}
-          class="min-w-0 scroll-mt-3 [grid-area:roue]"
-          aria-label="Roue des couleurs"
-        >
-          <Roue {base} marques={fiche.marques} tons={fiche.tons} {choisir} />
-        </section>
-        <div class="flex min-w-0 flex-col gap-1.5 [grid-area:recherche]">
-          <Recherche bind:saisie />
-          {#if saisie.trim()}
-            <Resultats {resultats} {choisir} />
-          {/if}
+      <!-- sur téléphone, la seconde colonne suit la première -->
+      <main
+        class="grid grid-cols-1 items-start gap-3 min-[900px]:grid-cols-[minmax(0,560px)_minmax(0,1fr)] min-[900px]:gap-x-6"
+      >
+        <div class="flex min-w-0 flex-col gap-3">
+          <section bind:this={roue} class="min-w-0 scroll-mt-3" aria-label="Roue des couleurs">
+            <Roue {base} marques={fiche.marques} tons={fiche.tons} {choisir} />
+          </section>
+          <Nuances {base} couleurs={nuances(base)} {choisir} surFond />
+          <div class="flex min-w-0 flex-col gap-1.5">
+            <Recherche bind:saisie />
+            {#if saisie.trim()}
+              <Resultats {resultats} {choisir} />
+            {/if}
+          </div>
         </div>
-        <div class="min-w-0 [grid-area:choix]">
+        <div class="flex min-w-0 flex-col gap-3">
+          <section
+            class="box-border flex min-w-0 flex-col gap-4 rounded-xl bg-white p-4"
+            aria-label="Couleur choisie"
+          >
+            <FicheCouleur {base} tons={fiche.tonsDeBase} {choisir} />
+          </section>
           <ChoixHarmonie bind:harmonie />
+          <section
+            class="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-8 gap-y-[18px] rounded-xl bg-white p-4"
+            aria-label="Couleurs associées"
+          >
+            <Associees groupes={fiche.groupes} gris={fiche.gris} choisir={choisirAssociee} />
+          </section>
+          <p class="text-discret text-sm">
+            Correspondances entre gammes estimées d'après les nuanciers, et d'après une photo pour
+            Crafty Co.
+          </p>
         </div>
-        <section
-          class="box-border flex min-w-0 flex-col gap-4 rounded-xl bg-white p-4 [grid-area:fiche]"
-          aria-label="Couleur choisie"
-        >
-          <FicheCouleur {base} tons={fiche.tonsDeBase} {choisir} />
-        </section>
-        <section
-          class="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-8 gap-y-[18px] rounded-xl bg-white p-4 [grid-area:accords]"
-          aria-label="Couleurs associées"
-        >
-          <Associees groupes={fiche.groupes} gris={fiche.gris} choisir={choisirAssociee} />
-        </section>
       </main>
-
-      <p class="text-discret text-sm">
-        Correspondances entre gammes estimées d'après les nuanciers, et d'après une photo pour
-        Crafty Co.
-      </p>
     {:else}
       <main class="mx-auto flex w-full max-w-[960px] flex-col gap-3">
         {#if ouverte}
@@ -232,19 +234,3 @@
     </Feuille>
   {/if}
 </div>
-
-<style>
-  .plan {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'roue' 'recherche' 'choix' 'fiche' 'accords';
-    gap: 12px 24px;
-  }
-
-  @media (min-width: 900px) {
-    .plan {
-      grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-      grid-template-areas: 'roue fiche' 'recherche fiche' 'choix choix' 'accords accords';
-    }
-  }
-</style>
