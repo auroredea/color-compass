@@ -5,7 +5,12 @@ La référence de calcul est `maquette/logique.js`. Les constantes ci-dessous so
 ## Couleur d'un feutre
 
 - Hex → OKLab : clarté `L`, composantes `A` et `B`, saturation `C`, teinte.
-- **Angle** : position sur la roue **des peintres** (rouge 0°, orange 60°, jaune 120°, vert 180°, bleu 240°, violet 300°), par interpolation linéaire entre les ancres OKLCH → peintre de `logique.js` (`OK` et `PT`). Donc rouge face au vert, bleu face à l'orange. Les degrés ne sont jamais affichés.
+- **Angle** : position sur la roue **des peintres** (rouge 0°, orange 60°, jaune 120°, vert 180°, bleu 240°, violet 300°), par interpolation linéaire entre les ancres du tableau ci-dessous. Donc rouge face au vert, bleu face à l'orange. Les degrés ne sont jamais affichés.
+
+  | Teinte OKLCH | 25 | 40 | 58 | 78 | 102 | 125 | 148 | 195 | 250 | 280 | 305 | 350 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | Angle peintre | 0 | 30 | 60 | 90 | 120 | 150 | 180 | 210 | 240 | 270 | 300 | 330 |
+
 - **Secteur** : angle arrondi au multiple de 30° le plus proche.
 - **Anneau**, du centre au bord : `L` > 0,86 ; > 0,75 ; > 0,64 ; > 0,52 ; le reste.
 - L'**écart** entre deux couleurs est la distance euclidienne dans OKLab.

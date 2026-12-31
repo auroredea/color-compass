@@ -1,6 +1,6 @@
 # Technique
 
-Le socle et les conventions sont dans `CLAUDE.md`.
+Le socle, les contraintes de versions et les conventions sont dans `CLAUDE.md`. Les versions exactes sont dans `package.json` et `mise.toml`.
 
 ## Structure
 
@@ -15,17 +15,20 @@ src/
     couleur/                  logique pure et ses tests
     components/               Roue, FicheCouleur, Associees, Nuances, Recherche…
     components/ui/            composants shadcn-svelte
+public/                       icône (SVG et iOS) et image de partage
 legacy/                       anciennes pages index.html et wheel.html, non déployées
 ```
 
-Les trois catalogues passent de la racine à `src/lib/data/` sans changer de contenu. Les anciennes pages sont déplacées telles quelles.
+Les réglages chiffrés des règles métier sont réunis dans `src/lib/couleur/constantes.ts`.
+
+`public/icone.svg` est la source de l'icône. `apple-touch-icon.png` (180 × 180) et `apercu.png` (1200 × 630) en sont des rendus : les refaire si l'icône ou le nom change.
 
 ## Choix
 
 - **État** : base, harmonie et recherche, en runes dans `App.svelte`. Tout le reste en est dérivé.
 - **Calculs** : la fusion se fait une fois au chargement ; elle doit rester sous 200 ms sur un téléphone courant.
-- **Roue** : géométrie calculée dans un module pur. Un SVG unique est possible, tant que chaque case reste un bouton accessible au clavier.
-- **Composants shadcn-svelte** : `input` et `toggle-group` suffisent a priori.
+- **Roue** : géométrie calculée dans un module pur. Chaque case est un bouton HTML découpé par `clip-path` ; un SVG par-dessus porte contours, points, aiguilles et focus.
+- **Composants shadcn-svelte** : `input` et `toggle-group`, allégés.
 - **Polices** : Barlow (400, 500, 600) et Barlow Condensed (600), embarquées via `@fontsource`, sous-ensemble latin.
 - **Couleurs** : fond gris neutre `#E8EAEB`, panneaux blancs, encre `#15181B`. L'interface n'a aucune couleur d'accent, pour ne pas fausser la lecture des feutres.
 
@@ -35,7 +38,7 @@ Les trois catalogues passent de la racine à `src/lib/data/` sans changer de con
 - Pour toutes les couleurs et les trois harmonies : aucune exception ni valeur `NaN`.
 - Analogues : toujours dans le secteur voisin, jamais plus de 0,05 d'écart de clarté.
 - Neutres : absents de la roue et de la recherche.
-- Composants : choisir une case, changer d'harmonie, rechercher un feutre, vignette « Aucun feutre », gris non cliquables.
+- Composants : choisir une case, changer d'harmonie, rechercher un feutre, vignette « Aucun feutre », gris non cliquables, parcours de la roue aux flèches, annonces aux lecteurs d'écran, remontée vers la roue.
 
 ## Déploiement
 
@@ -46,4 +49,14 @@ Les trois catalogues passent de la racine à `src/lib/data/` sans changer de con
 - sur `main`, ou à la demande : les mêmes étapes, puis publication de `dist/` avec les actions officielles GitHub Pages ;
 - permissions minimales, `pages: write` et `id-token: write` limitées au job de déploiement ; un seul déploiement à la fois.
 
+L'aperçu de partage (Open Graph) exige des adresses complètes : le workflow les fournit au build par la variable `SITE_URL`. Sans elle, en local, ces balises sont omises.
+
+Avec un nom de domaine personnalisé, adapter `SITE_URL` dans le workflow.
+
 À faire une fois, à la main : créer le dépôt GitHub, puis Settings › Pages › Source : « GitHub Actions ».
+
+## Pistes, non engagées
+
+- Tests de bout en bout sur mobile dans un vrai navigateur, avec contrôle d'accessibilité.
+- Retirer du paquet les données de relevé d'Ohuhu que l'application n'utilise pas (`ranges`, `maxDeltaE`).
+- Essais à faire : vrai téléphone, Safari, lecteur d'écran.

@@ -12,6 +12,12 @@ Avant de toucher au comportement ou à l'écran, lire `specs/README.md`. Les rè
 - **Vitest** pour les tests, **ESLint** + **Prettier** pour le style, **svelte-check** pour les types.
 - **mise** installe Node et lance toutes les tâches (`mise.toml`). **npm** ne sert qu'aux dépendances (`package-lock.json` versionné).
 
+À savoir avant de toucher aux dépendances :
+
+- **TypeScript reste en 6.0** : `typescript-eslint` 8 exige une version inférieure à 6.1. Passer à la 7 quand il l'acceptera, sans `--force` ni `--legacy-peer-deps`.
+- **Les composants shadcn-svelte sont allégés à la main** : `cn` se limite à `clsx`, sans `tailwind-merge` ni `tailwind-variants`. Un composant ajouté par la CLI peut les réclamer ; l'adapter plutôt que les réinstaller.
+- `@internationalized/date` n'est là que parce que `bits-ui` l'exige.
+
 L'application doit rester la plus légère possible. Avant d'ajouter une dépendance d'exécution, vérifier que Svelte, le CSS ou le navigateur ne suffisent pas. Budget : 90 Ko de JavaScript compressé (gzip), catalogues compris.
 
 ## Commandes
