@@ -84,6 +84,33 @@ const DECOUPES = TOUTES_LES_CASES.flatMap(({ secteur, anneau }) => {
   return [{ cle, couleurs, style, secteur, anneau, saturee: meilleur(couleurs, (c) => -c.C)! }];
 });
 
+export interface PositionCase {
+  secteur: number;
+  anneau: number;
+}
+
+/** Case remplie suivante : gauche et droite tournent sur l'anneau, haut va vers le bord, bas vers le centre. */
+export function caseSuivante(
+  { secteur, anneau }: PositionCase,
+  touche: string,
+): PositionCase | null {
+  const remplie = (c: PositionCase) => CASES.has(cleCase(c.secteur, c.anneau));
+  if (touche === 'ArrowRight' || touche === 'ArrowLeft') {
+    const sens = touche === 'ArrowRight' ? 1 : 11;
+    for (let i = 1; i < 12; i++) {
+      const suivante = { secteur: (secteur + i * sens) % 12, anneau };
+      if (remplie(suivante)) return suivante;
+    }
+  }
+  if (touche === 'ArrowUp' || touche === 'ArrowDown') {
+    const sens = touche === 'ArrowUp' ? 1 : -1;
+    for (let a = anneau + sens; a >= 0 && a < 5; a += sens) {
+      if (remplie({ secteur, anneau: a })) return { secteur, anneau: a };
+    }
+  }
+  return null;
+}
+
 /** La couleur montrée est la base ou une associée si la case la contient, sinon la plus saturée. */
 export function casesDeLaRoue(marques: readonly Couleur[]) {
   return DECOUPES.map((d) => ({

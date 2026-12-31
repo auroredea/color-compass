@@ -15,7 +15,7 @@ Base : Ohuhu B111. Harmonie : Opposée. Recherche vide.
 
 ## En-tête
 
-Titre « Color Compass » et champ de recherche (« Code ou nom »).
+Icône (roue aux 12 teintes et aiguille de boussole), titre « Color Compass » et champ de recherche (« Code ou nom »).
 
 - La recherche porte sur le début du code, ou sur une partie du nom du feutre ou du nom HTML, sans tenir compte de la casse. Les espaces autour sont ignorés, et le nom HTML se trouve avec ou sans espaces (« steel blue » ou « steelblue »).
 - Sous l'en-tête, au plus 8 résultats : pastille, nom HTML, puis chaque gamme avec son code et son nom.
@@ -54,7 +54,7 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 - Titres : « Opposée » ; « Analogue, un cran avant » et « Analogue, un cran après » ; « Triade, deuxième couleur » et « Triade, troisième couleur ».
 - Un dernier groupe « Gris assorti » (« gris chauds, pour ombrer sans salir » ou « gris froids… »), trois vignettes **en lecture seule**.
 - Chaque vignette liste les gammes où la couleur existe, avec le code. Pas de nom ni d'approchant ici.
-- Toucher une vignette de couleur en fait la base.
+- Toucher une vignette de couleur en fait la base. Si le haut de la roue est sorti de l'écran, la page y remonte en douceur.
 - Vignette sans feutre : cadre en pointillés et « Aucun feutre ».
 
 ## Note de bas de page
@@ -65,6 +65,8 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 
 - Tout ce qui se touche est un vrai bouton, utilisable au clavier, avec un focus visible (y compris sur les cases de la roue, dont la découpe masque le contour natif).
 - Le libellé d'une couleur donne son nom HTML, puis ses gammes, codes et noms.
+- La roue compte pour un seul arrêt de tabulation. Gauche et droite changent de teinte, haut va vers le foncé, bas vers le clair, en sautant les cases vides ; Entrée ou Espace choisit.
+- Le changement de base et le nombre de résultats de recherche sont annoncés aux lecteurs d'écran.
 - Cibles d'au moins 44 px, sauf les cases de la roue (24 px au moins à 390 px de large).
 - Textes au contraste 4,5:1 au moins.
 - Pas de défilement animé si l'utilisateur a demandé moins d'animations.

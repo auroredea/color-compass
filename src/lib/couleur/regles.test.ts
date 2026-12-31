@@ -16,7 +16,7 @@ import { anglePeintre, mesurer } from './mesure';
 import { nomHtml, NOMS_HTML, separerMots } from './noms';
 import { differenceAngle, ecart } from './outils';
 import { rechercher } from './recherche';
-import { casesDeLaRoue } from './roue';
+import { caseSuivante, casesDeLaRoue } from './roue';
 import type { Couleur, Gamme } from './types';
 
 const toutes = Object.keys(HARMONIES) as Harmonie[];
@@ -294,6 +294,22 @@ describe('valeurs de contrôle', () => {
         ['decotime CG4'],
         ['decotime CG9'],
       ]);
+    });
+  });
+});
+
+describe('parcours de la roue au clavier', () => {
+  it('saute la case vide du jaune très foncé et s’arrête aux bords', () => {
+    expect(caseSuivante({ secteur: 3, anneau: 4 }, 'ArrowRight')).toEqual({
+      secteur: 5,
+      anneau: 4,
+    });
+    expect(caseSuivante({ secteur: 5, anneau: 4 }, 'ArrowLeft')).toEqual({ secteur: 3, anneau: 4 });
+    expect(caseSuivante({ secteur: 4, anneau: 3 }, 'ArrowUp')).toBeNull();
+    expect(caseSuivante({ secteur: 0, anneau: 0 }, 'ArrowDown')).toBeNull();
+    expect(caseSuivante({ secteur: 0, anneau: 0 }, 'ArrowLeft')).toEqual({
+      secteur: 11,
+      anneau: 0,
     });
   });
 });

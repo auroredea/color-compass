@@ -3,6 +3,7 @@
   import {
     aiguilles,
     CASES_VIDES,
+    caseSuivante,
     casesDeLaRoue,
     CENTRE,
     contour,
@@ -11,6 +12,7 @@
     pointe,
     points,
     TAILLE,
+    type PositionCase,
   } from '$lib/couleur/roue';
   import type { Couleur } from '$lib/couleur/types';
 
@@ -26,16 +28,48 @@
 
   const cases = $derived(casesDeLaRoue(marques));
   // la découpe masque le contour natif : le focus est dessiné dans le calque du dessus
-  let focus = $state<{ secteur: number; anneau: number } | null>(null);
+  let focus = $state<PositionCase | null>(null);
 
-  function surFocus(bouton: HTMLButtonElement, secteur: number, anneau: number) {
-    focus = bouton.matches(':focus-visible') ? { secteur, anneau } : null;
+  // la roue ne compte que pour un arrêt de tabulation : la case parcourue, sinon celle de la base
+  let parcourue = $state.raw<PositionCase | null>(null);
+  const arret = $derived(parcourue ?? base);
+
+  let cadre: HTMLDivElement;
+
+  function surFocus(bouton: HTMLButtonElement, position: PositionCase) {
+    parcourue = position;
+    focus = bouton.matches(':focus-visible') ? position : null;
   }
+
+  function quitter() {
+    parcourue = null;
+    focus = null;
+  }
+
+  function surTouche(e: KeyboardEvent, position: PositionCase) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const suivante = caseSuivante(position, e.key);
+    if (e.key.startsWith('Arrow')) e.preventDefault();
+    if (!suivante) return;
+    cadre
+      .querySelector<HTMLElement>(`[data-case="${suivante.secteur}-${suivante.anneau}"]`)
+      ?.focus();
+  }
+
   const traceFocus = $derived(focus && contour(focus.secteur, focus.anneau));
   const boite = `0 0 ${TAILLE} ${TAILLE}`;
 </script>
 
-<div class="relative mx-auto aspect-square w-full max-w-[560px]">
+<p id="aide-roue" class="sr-only">
+  Flèches gauche et droite pour changer de teinte, haut pour aller vers le foncé, bas vers le clair.
+</p>
+<div
+  bind:this={cadre}
+  class="relative mx-auto aspect-square w-full max-w-[560px]"
+  role="group"
+  aria-label="Cases de la roue"
+  aria-describedby="aide-roue"
+>
   <svg viewBox={boite} aria-hidden="true" class="absolute inset-0 h-full w-full">
     <circle cx={CENTRE} cy={CENTRE} r="296" fill="#FFFFFF" />
     <path d={GRADUATIONS} stroke="#15181B" stroke-width="1.5" fill="none" />
@@ -51,8 +85,10 @@
       aria-current={c.couleur === base ? 'true' : undefined}
       data-case={c.cle}
       onclick={() => choisir(c.couleur)}
-      onfocus={(e) => surFocus(e.currentTarget, c.secteur, c.anneau)}
-      onblur={() => (focus = null)}
+      tabindex={c.secteur === arret.secteur && c.anneau === arret.anneau ? 0 : -1}
+      onfocus={(e) => surFocus(e.currentTarget, c)}
+      onblur={quitter}
+      onkeydown={(e) => surTouche(e, c)}
     ></button>
   {/each}
   <svg

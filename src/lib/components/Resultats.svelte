@@ -20,6 +20,6 @@
       </span>
     </button>
   {:else}
-    <p role="status">Aucun feutre de couleur ne correspond.</p>
+    <p>Aucun feutre de couleur ne correspond.</p>
   {/each}
 </div>
