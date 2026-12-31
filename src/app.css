@@ -12,6 +12,11 @@
 }
 
 @layer base {
+  /* la largeur ne change pas d’un onglet à l’autre quand l’un défile et pas l’autre */
+  html {
+    scrollbar-gutter: stable;
+  }
+
   body {
     background: var(--color-fond);
     color: var(--color-encre);
