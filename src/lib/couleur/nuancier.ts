@@ -43,8 +43,10 @@ function disposer(feutres: readonly Feutre[]): Position[] {
         const b = places[j];
         let dx = b.x - a.x;
         const dy = b.y - a.y;
-        let d = Math.hypot(dx, dy);
-        if (d >= ECARTEMENT) continue;
+        // le carré d'abord : la plupart des paires sont loin, et Math.hypot est lent
+        const carre = dx * dx + dy * dy;
+        if (carre >= ECARTEMENT * ECARTEMENT) continue;
+        let d = Math.sqrt(carre);
         if (!d) dx = d = 1;
         const k = (ECARTEMENT - d) / d / 2;
         a.x -= dx * k;
