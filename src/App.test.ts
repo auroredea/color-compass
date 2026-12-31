@@ -292,16 +292,18 @@ describe('palettes', () => {
 describe('tous les feutres', () => {
   async function ouvrir() {
     render(App);
-    await fireEvent.click(screen.getByRole('button', { name: 'Réglages' }));
-    await fireEvent.click(screen.getByRole('button', { name: /Tous les feutres/ }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Feutres' }));
     await tick();
   }
 
-  it('s’ouvre depuis les réglages et se quitte par « Retour »', async () => {
+  it('a son onglet, marqué comme actif', async () => {
     await ouvrir();
+    const onglet = (name: string) => screen.getByRole('button', { name });
     expect(screen.getByRole('heading', { name: 'Tous les feutres' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Créer une palette' })).toBeNull();
-    await fireEvent.click(screen.getByRole('button', { name: '‹ Retour' }));
+    expect(onglet('Feutres').getAttribute('aria-current')).toBe('page');
+    expect(onglet('Roue').hasAttribute('aria-current')).toBe(false);
+    await fireEvent.click(onglet('Roue'));
     expect(titreFiche()).toBe('Steel Blue');
   });
 
