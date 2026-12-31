@@ -80,6 +80,8 @@
     if (!g) return;
     gamme = g as Gamme;
     choisi = null;
+    // chaque gamme s'ouvre sur la roue entière
+    zoom = 1;
   }
 
   function toucher(e: MouseEvent & { currentTarget: HTMLElement }) {
@@ -189,26 +191,6 @@
             {/if}
           </svg>
         </div>
-      </div>
-      <div class="mt-2 flex items-center justify-end gap-2 min-[900px]:hidden">
-        <Bouton
-          secondaire
-          class="size-11 min-h-11 !px-0 text-xl"
-          aria-label="Réduire la roue"
-          disabled={zoom === 1}
-          onclick={() => zoomer(zoom / 1.6)}
-        >
-          −
-        </Bouton>
-        <Bouton
-          secondaire
-          class="size-11 min-h-11 !px-0 text-xl"
-          aria-label="Agrandir la roue"
-          disabled={zoom === ZOOM_MAX}
-          onclick={() => zoomer(zoom * 1.6)}
-        >
-          +
-        </Bouton>
       </div>
     </div>
     <Input
