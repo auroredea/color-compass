@@ -326,15 +326,30 @@ describe('tous les feutres', () => {
     expect(screen.queryByRole('button', { name: 'Voir ses accords' })).toBeNull();
   });
 
-  it('agrandit et réduit la roue, dans ses limites', async () => {
+  it('montre la roue entière, puis l’agrandit au pincement', async () => {
     await ouvrir();
-    const bouton = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name });
     const roue = screen.getByRole('application');
-    expect(bouton('Réduire la roue').disabled).toBe(true);
-    for (let i = 0; i < 3; i++) await fireEvent.click(bouton('Agrandir la roue'));
+    const doigts = (ecart: number) => ({
+      touches: [
+        { clientX: 0, clientY: 0 },
+        { clientX: ecart, clientY: 0 },
+      ],
+    });
+    const pincer = async (de: number, a: number) => {
+      await fireEvent.touchStart(roue, doigts(de));
+      await fireEvent.touchMove(roue, doigts(a));
+    };
+
+    expect(roue.style.width).toBe('100%');
+    await pincer(50, 100);
+    expect(roue.style.width).toBe('200%');
+    await pincer(50, 500);
     expect(roue.style.width).toBe('400%');
-    expect(bouton('Agrandir la roue').disabled).toBe(true);
-    await fireEvent.click(bouton('Réduire la roue'));
-    expect(roue.style.width).toBe('250%');
+    await pincer(500, 50);
+    expect(roue.style.width).toBe('100%');
+
+    await pincer(50, 100);
+    await fireEvent.click(screen.getByRole('radio', { name: 'Crafty Co' }));
+    expect(screen.getByRole('application').style.width).toBe('100%');
   });
 });

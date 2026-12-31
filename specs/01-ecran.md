@@ -101,7 +101,7 @@ L'écran « Tous les feutres » remplace l'onglet en cours ; « ‹ Retour » ou
 
 - Choix de la gamme affichée (Ohuhu, Decotime, Crafty Co), comme le choix de l'harmonie.
 - Roue : un point par feutre de couleur, placé par son angle sur la roue des peintres et sa clarté (centre clair, bord foncé), écarté de ses voisins pour ne pas les recouvrir. Toucher la roue choisit le point le plus proche ; les flèches passent d'un feutre à l'autre.
-- Zoom, à moins de 900 px : boutons − et + sous la roue, ou pincement à deux doigts, de 1 à 4 fois. La roue agrandie défile au doigt dans son cadre.
+- La roue s'affiche entière à l'ouverture et à chaque changement de gamme. Sur écran tactile, le pincement à deux doigts l'agrandit jusqu'à 4 fois, sans bouton ; agrandie, elle défile au doigt dans son cadre, et le pincement inverse revient à la vue entière.
 - Champ « Code ou nom » : début du code ou partie du nom du feutre ; les autres s'estompent.
 - « Gris et neutres » : leurs pastilles, du clair au foncé.
 - Feutre choisi : grande pastille, gamme, code, nom (à défaut, nom HTML), hex, mention « teinte relevée sur photo » pour Crafty Co. Pour une couleur, « Voir ses accords » en fait la base et revient à la roue.
