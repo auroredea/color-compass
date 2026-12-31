@@ -1,6 +1,6 @@
 # Écran
 
-Une seule page, à deux onglets : **Roue** et **Palettes (n)**, dans une barre qui reste en bas de l'écran. Les valeurs de style exactes (couleurs, tailles, espacements) sont dans `maquette/ecran.html`.
+Une seule page, à deux onglets : **Roue** et **Palettes (n)**, dans une barre qui reste en bas de l'écran, suivis d'un bouton **Réglages**. Les valeurs de style exactes (couleurs, tailles, espacements) sont dans `maquette/ecran.html`.
 
 ## Disposition
 
@@ -92,6 +92,18 @@ Aucune proposition : on ajoute **n'importe quelle couleur, depuis la roue**, san
 - **Palette ouverte**, après sauvegarde ou en touchant une carte : « ‹ Mes palettes », nom modifiable sur place, une vignette par feutre (couleur, gamme, code, nom, sans rôle), puis « Modifier la palette » et « Supprimer la palette ». Les vignettes ne sont pas cliquables.
 - La suppression est immédiate ; « Palette supprimée » et « Annuler » restent affichés jusqu'à l'action suivante.
 - Si l'appareil refuse d'enregistrer : « Impossible d'enregistrer sur cet appareil. » La palette reste utilisable jusqu'à la fermeture de la page.
+
+## Réglages et « Tous les feutres »
+
+Le bouton Réglages ouvre une feuille modale avec une entrée, **Tous les feutres**, et « Fermer ».
+
+L'écran « Tous les feutres » remplace l'onglet en cours ; « ‹ Retour » ou un onglet le quitte.
+
+- Choix de la gamme affichée (Ohuhu, Decotime, Crafty Co), comme le choix de l'harmonie.
+- Roue : un point par feutre de couleur, placé par son angle sur la roue des peintres et sa clarté (centre clair, bord foncé), écarté de ses voisins pour ne pas les recouvrir. Toucher la roue choisit le point le plus proche ; les flèches passent d'un feutre à l'autre.
+- Champ « Code ou nom » : début du code ou partie du nom du feutre ; les autres s'estompent.
+- « Gris et neutres » : leurs pastilles, du clair au foncé.
+- Feutre choisi : grande pastille, gamme, code, nom (à défaut, nom HTML), hex, mention « teinte relevée sur photo » pour Crafty Co. Pour une couleur, « Voir ses accords » en fait la base et revient à la roue.
 
 ## Note de bas de page
 
