@@ -10,11 +10,10 @@
   import type { Couleur, Feutre, Gamme } from '$lib/couleur/types';
 
   interface Props {
-    retour: () => void;
     voirSurLaRoue: (c: Couleur) => void;
   }
 
-  let { retour, voirSurLaRoue }: Props = $props();
+  let { voirSurLaRoue }: Props = $props();
 
   let gamme = $state<Gamme>('ohuhu');
   let saisie = $state('');
@@ -116,16 +115,7 @@
   }
 </script>
 
-<div class="flex items-center justify-between">
-  <button
-    type="button"
-    class="focus-visible:outline-encre min-h-11 pr-3 font-semibold focus-visible:outline-2"
-    onclick={retour}
-  >
-    ‹ Retour
-  </button>
-</div>
-<h2 class="titre -mt-2 text-[26px]">Tous les feutres</h2>
+<h2 class="titre text-[26px]">Tous les feutres</h2>
 
 <ToggleGroup type="single" aria-label="Gamme" bind:value={() => gamme, changer}>
   {#each GAMMES as g (g)}

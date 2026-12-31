@@ -11,7 +11,6 @@
   import Onglets, { type Vue } from '$lib/components/Onglets.svelte';
   import PaletteOuverte from '$lib/components/PaletteOuverte.svelte';
   import Propositions from '$lib/components/Propositions.svelte';
-  import Reglages from '$lib/components/Reglages.svelte';
   import Recherche from '$lib/components/Recherche.svelte';
   import Resultats from '$lib/components/Resultats.svelte';
   import Roue from '$lib/components/Roue.svelte';
@@ -55,17 +54,6 @@
   });
 
   let roue = $state<HTMLElement>();
-  let reglages = $state(false);
-  /** La vue « Tous les feutres » remplace l'onglet en cours. */
-  let tousLesFeutres = $state(false);
-
-  async function montrerNuancier(montrer: boolean) {
-    reglages = false;
-    tousLesFeutres = montrer;
-    await tick();
-    document.documentElement.scrollTop = 0;
-  }
-
   function voirSurLaRoue(couleur: Couleur) {
     choisir(couleur);
     aller('roue');
@@ -87,7 +75,6 @@
 
   async function aller(destination: Vue) {
     vue = destination;
-    tousLesFeutres = false;
     numeroOuvert = null;
     avantSuppression = null;
     await tick();
@@ -130,7 +117,7 @@
         <img src="./icone.svg" alt="" width="36" height="36" />
         Color Compass
       </h1>
-      {#if vue === 'roue' && !tousLesFeutres}
+      {#if vue === 'roue'}
         <Bouton
           class="min-h-11 flex-none px-3.5"
           onclick={() => (brouillon = nouveauBrouillon(palettes))}
@@ -142,9 +129,9 @@
 
     <p class="sr-only" role="status">{annonce}</p>
 
-    {#if tousLesFeutres}
+    {#if vue === 'feutres'}
       <main class="mx-auto flex w-full max-w-[1100px] flex-col gap-3">
-        <Nuancier retour={() => montrerNuancier(false)} {voirSurLaRoue} />
+        <Nuancier {voirSurLaRoue} />
       </main>
     {:else if vue === 'roue'}
       <main class="plan">
@@ -226,11 +213,7 @@
     </div>
   {/if}
 
-  <Onglets {vue} nombre={palettes.length} {aller} regler={() => (reglages = true)} />
-
-  {#if reglages}
-    <Reglages fermer={() => (reglages = false)} ouvrirNuancier={() => montrerNuancier(true)} />
-  {/if}
+  <Onglets {vue} nombre={palettes.length} {aller} />
 
   {#if brouillon}
     <Feuille
