@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { couleurDuFeutre, GRIS } from './catalogue';
+import { GRIS } from './catalogue';
 import { ECART_APPROCHANT, GAMMES } from './constantes';
 import { approchant } from './harmonies';
 import { ecart } from './outils';
@@ -8,26 +8,15 @@ import {
   ecrirePalettes,
   lirePalettes,
   nouveauBrouillon,
-  propositions,
   sauvegarder,
   type Palette,
 } from './palette';
 
-const base = couleurDuFeutre('ohuhu:B111')!;
 const vide = nouveauBrouillon([]);
 const avec = (...ids: string[]) => ids.reduce(basculer, vide).feutres;
 const six = ['B111', 'B015', 'YR015', 'B09', 'CG24', 'BV28'].map((c) => `ohuhu:${c}`);
 
 describe('palettes', () => {
-  it('propose la couleur, les associées et le gris assorti', () => {
-    expect(propositions(base, 'triade').map((g) => g.titre)).toEqual([
-      'Couleur choisie',
-      'Triade, deuxième couleur',
-      'Triade, troisième couleur',
-      'Gris assorti',
-    ]);
-  });
-
   it('ajoute puis retire un feutre, six au plus, toutes gammes mélangées', () => {
     expect(avec('ohuhu:B111', 'decotime:64')).toEqual(['ohuhu:B111', 'decotime:64']);
     expect(avec('ohuhu:B111', 'ohuhu:B111')).toEqual([]);

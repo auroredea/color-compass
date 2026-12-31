@@ -1,18 +1,21 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import AjoutParCode from '$lib/components/AjoutParCode.svelte';
+  import AjoutParRoue from '$lib/components/AjoutParRoue.svelte';
   import Bouton from '$lib/components/Bouton.svelte';
+  import { ToggleGroup, ToggleGroupItem } from '$lib/components/ui/toggle-group';
   import { FEUTRES_PAR_PALETTE, NOMS_GAMMES } from '$lib/couleur/constantes';
   import { basculer, estPleine, feutre, type Brouillon } from '$lib/couleur/palette';
+  import type { Couleur } from '$lib/couleur/types';
 
   interface Props {
     brouillon: Brouillon;
     sauver: () => void;
     fermer: () => void;
-    /** Les feutres à choisir. */
-    children: Snippet<[ReadonlySet<string>, (id: string) => void]>;
+    /** La couleur de la page, sur laquelle la roue s'ouvre. */
+    depart: Couleur;
   }
 
-  let { brouillon = $bindable(), sauver, fermer, children }: Props = $props();
+  let { brouillon = $bindable(), sauver, fermer, depart }: Props = $props();
 
   const emplacements = $derived(
     Array.from({ length: FEUTRES_PAR_PALETTE }, (_, i) => {
@@ -24,6 +27,16 @@
   const nombre = $derived(brouillon.feutres.length);
 
   let refus = $state(false);
+
+  type Mode = 'roue' | 'code';
+  let mode = $state<Mode>('roue');
+  let zone = $state<HTMLDivElement>();
+
+  function changer(m: string) {
+    if (!m || m === mode) return;
+    mode = m as Mode;
+    if (zone) zone.scrollTop = 0;
+  }
 
   function toucher(id: string) {
     refus = !choisis.has(id) && estPleine(brouillon);
@@ -96,16 +109,31 @@
             </span>
           </button>
         {:else}
-          <span
-            class="box-border block h-11 rounded-lg border-[1.5px] border-dashed border-[#7A8187]"
-          ></span>
+          <button
+            type="button"
+            class="focus-visible:outline-encre text-discret box-border block h-11 self-start rounded-lg border-[1.5px] border-dashed border-[#7A8187] text-xl focus-visible:outline-2"
+            aria-label="Chercher un feutre par numéro ou nom"
+            onclick={() => changer('code')}
+          >
+            +
+          </button>
         {/if}
       {/each}
     </div>
+    <ToggleGroup type="single" aria-label="Manière d’ajouter" bind:value={() => mode, changer}>
+      <ToggleGroupItem value="roue">Roue</ToggleGroupItem>
+      <ToggleGroupItem value="code">Code ou nom</ToggleGroupItem>
+    </ToggleGroup>
   </div>
 
-  <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-3">
-    {@render children(choisis, toucher)}
+  <!-- les deux restent montés : changer d'onglet garde la couleur parcourue et la saisie -->
+  <div bind:this={zone} class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
+    <div class="flex flex-col gap-4" hidden={mode !== 'roue'}>
+      <AjoutParRoue {depart} {choisis} {toucher} />
+    </div>
+    <div class="flex flex-col gap-2" hidden={mode !== 'code'}>
+      <AjoutParCode {choisis} {toucher} />
+    </div>
   </div>
 
   <div class="border-filet flex gap-2 border-t px-4 pt-2.5 pb-3.5">
@@ -129,6 +157,14 @@
     outline: none;
     border-radius: 16px 16px 0 0;
     overflow: hidden;
+  }
+
+  /* écran bas : toute la hauteur, pour laisser voir la roue */
+  @media (max-height: 700px) {
+    .feuille[open] {
+      height: 100dvh;
+      border-radius: 0;
+    }
   }
 
   .feuille::backdrop {

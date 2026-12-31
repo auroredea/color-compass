@@ -1,9 +1,7 @@
 /** Palettes : jusqu'à six feutres, toutes gammes mélangées (specs/02-regles-metier.md). */
 import { FEUTRES } from './catalogue';
 import { FEUTRES_PAR_PALETTE } from './constantes';
-import { composer, type Vignette } from './fiche';
-import type { Harmonie } from './harmonies';
-import type { Couleur, Feutre } from './types';
+import type { Feutre } from './types';
 
 export interface Brouillon {
   /** Absent tant que la palette n'a pas été sauvegardée. */
@@ -26,18 +24,6 @@ const numeroSuivant = (palettes: readonly Palette[]): number =>
 
 export function nouveauBrouillon(palettes: readonly Palette[]): Brouillon {
   return { numero: null, nom: nomParDefaut(numeroSuivant(palettes)), feutres: [] };
-}
-
-/** La couleur choisie, ses couleurs associées et le gris assorti, avec lumière et ombre. */
-export function propositions(base: Couleur, harmonie: Harmonie) {
-  const { tonsDeBase, groupes, gris } = composer(base, harmonie);
-  const [lumiere, ombre] = tonsDeBase;
-  const choisie: Vignette[] = [lumiere, { role: 'Base', couleur: base }, ombre];
-  return [
-    { titre: 'Couleur choisie', note: base.nom, vignettes: choisie },
-    ...groupes.map((g) => ({ titre: g.titre, note: g.teinte as string, vignettes: g.vignettes })),
-    { titre: 'Gris assorti', note: `gris ${gris.temperature}s`, vignettes: gris.vignettes },
-  ];
 }
 
 export const estPleine = ({ feutres }: Brouillon): boolean => feutres.length >= FEUTRES_PAR_PALETTE;

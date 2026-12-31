@@ -15,7 +15,7 @@ import {
 import { anglePeintre, mesurer } from './mesure';
 import { nomHtml, NOMS_HTML, separerMots } from './noms';
 import { differenceAngle, ecart } from './outils';
-import { rechercher } from './recherche';
+import { chercherFeutres, rechercher } from './recherche';
 import { caseSuivante, casesDeLaRoue } from './roue';
 import type { Couleur, Gamme } from './types';
 
@@ -311,5 +311,31 @@ describe('parcours de la roue au clavier', () => {
       secteur: 11,
       anneau: 0,
     });
+  });
+});
+
+describe('recherche d’un feutre à ajouter', () => {
+  const trouver = (saisie: string, gamme: Parameters<typeof chercherFeutres>[1] = null) =>
+    chercherFeutres(saisie, gamme).map((t) => t.feutre.id);
+
+  it('trouve les gris et les neutres, dans toutes les gammes ou une seule', () => {
+    expect(trouver('CG4')).toEqual(expect.arrayContaining(['decotime:CG4', 'crafty:CG4']));
+    expect(trouver('cg4', 'decotime')).toContain('decotime:CG4');
+    expect(trouver('cg4', 'decotime').every((id) => id.startsWith('decotime:'))).toBe(true);
+  });
+
+  it('met les codes exacts en tête', () => {
+    expect(trouver('b11', 'ohuhu').length).toBeGreaterThan(1);
+    expect(trouver('64', 'decotime')[0]).toBe('decotime:64');
+  });
+
+  it('cherche dans le nom du catalogue et dans le nom HTML, avec ou sans espaces', () => {
+    expect(trouver('indian red', 'decotime').length).toBeGreaterThan(0);
+    expect(trouver('steelblue')).toContain('ohuhu:B111');
+    expect(trouver('steel blue')).toEqual(trouver('steelblue'));
+  });
+
+  it('ne rend rien sans saisie', () => {
+    expect(trouver('  ')).toEqual([]);
   });
 });

@@ -28,7 +28,7 @@ Un feutre est neutre si l'une de ces conditions est vraie :
 - son code est `120` ou `BK` exactement (BK1, BK3… de Crafty Co sont des couleurs) ;
 - `C` < 0,028, ou `C` < 0,012 si `L` > 0,85 (les pastels très pâles restent des couleurs).
 
-Les neutres ne sont ni sur la roue, ni dans la recherche, ni choisis comme base. WG (chauds) et CG (froids) servent au gris assorti, et leurs feutres peuvent entrer dans une palette.
+Les neutres ne sont ni sur la roue, ni dans la recherche de la page, ni choisis comme base. WG (chauds) et CG (froids) servent au gris assorti. Tout neutre peut entrer dans une palette, par la recherche d'un feutre.
 
 ## Fusion des gammes
 
@@ -81,9 +81,10 @@ Chaud si l'angle de la base est < 150° ou > 315°, froid sinon. Trois gris de c
 
 - **Six feutres au plus**, toutes gammes mélangées. Une palette incomplète s'enregistre ; il faut au moins un feutre.
 - On choisit des **feutres**, pas des couleurs. Un même feutre n'y entre qu'une fois.
-- **À la création**, les feutres proposés viennent de la base et de l'harmonie : la base avec sa lumière et son ombre, chaque couleur associée avec les siennes, et le gris assorti. Pour chaque couleur : dans chaque gamme, le feutre exact ou l'approchant.
-- **À la modification**, toute couleur de la roue peut être ajoutée, avec les mêmes options par gamme. Les gris, absents de la roue, ne peuvent qu'être retirés.
-- La palette ne garde que les feutres : ni rôle (Lumière, Base, Ombre), ni base, ni harmonie.
+- **À la création comme à la modification**, un feutre s'ajoute de deux façons :
+  - par la **roue** : toute couleur, avec dans chaque gamme le feutre exact ou l'approchant ;
+  - par son **code ou son nom** : tout feutre des catalogues, gris et neutres compris (hors données écartées). Début du code, ou partie du nom du catalogue ou du nom HTML, avec ou sans espaces, sans tenir compte de la casse.
+- La palette ne garde que les feutres : ni base, ni harmonie.
 - Nom proposé à la création, et repris si le nom est vidé : « Palette *n* », où *n* suit le plus grand numéro existant.
 - Les palettes restent sur l'appareil. À la lecture, une donnée illisible ou un feutre disparu des catalogues est ignoré.
 

@@ -6,11 +6,9 @@
     disponibilite: Disponibilite;
     choisis: ReadonlySet<string>;
     toucher: (id: string) => void;
-    /** Ce qui précède le feutre dans le libellé lu, « Base » par exemple. */
-    contexte?: string;
   }
 
-  let { disponibilite, choisis, toucher, contexte = '' }: Props = $props();
+  let { disponibilite, choisis, toucher }: Props = $props();
 
   const gamme = $derived(NOMS_GAMMES[disponibilite.gamme]);
   const feutre = $derived(disponibilite.feutre);
@@ -18,7 +16,6 @@
   const choisi = $derived(feutre !== null && choisis.has(feutre.id));
   const libelle = $derived(
     [
-      contexte,
       feutre ? `${gamme} ${feutre.code} ${feutre.nom}`.trim() : `${gamme}, absente`,
       approchant ? 'approchant' : '',
     ]
