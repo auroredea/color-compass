@@ -288,3 +288,53 @@ describe('palettes', () => {
     refus.mockRestore();
   });
 });
+
+describe('tous les feutres', () => {
+  async function ouvrir() {
+    render(App);
+    await fireEvent.click(screen.getByRole('button', { name: 'Réglages' }));
+    await fireEvent.click(screen.getByRole('button', { name: /Tous les feutres/ }));
+    await tick();
+  }
+
+  it('s’ouvre depuis les réglages et se quitte par « Retour »', async () => {
+    await ouvrir();
+    expect(screen.getByRole('heading', { name: 'Tous les feutres' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Créer une palette' })).toBeNull();
+    await fireEvent.click(screen.getByRole('button', { name: '‹ Retour' }));
+    expect(titreFiche()).toBe('Steel Blue');
+  });
+
+  it('cherche, puis fait d’un feutre la base de la roue', async () => {
+    await ouvrir();
+    await fireEvent.click(screen.getByRole('radio', { name: 'Decotime' }));
+    await fireEvent.input(screen.getByRole('textbox'), { target: { value: 'indian red' } });
+    expect(screen.getByText(/^\d+ sur \d+ feutres$/)).toBeTruthy();
+    await fireEvent.keyDown(screen.getByRole('application'), { key: 'ArrowRight' });
+    const attendue = screen.getByRole('button', { name: 'Voir ses accords' });
+    await fireEvent.click(attendue);
+    await tick();
+    expect(screen.getByRole('region', { name: 'Couleur choisie' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Tous les feutres' })).toBeNull();
+  });
+
+  it('montre un gris sans proposer d’accords', async () => {
+    await ouvrir();
+    const gris = region('Gris et neutres').getAllByRole('button')[0];
+    await fireEvent.click(gris);
+    expect(gris.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('button', { name: 'Voir ses accords' })).toBeNull();
+  });
+
+  it('agrandit et réduit la roue, dans ses limites', async () => {
+    await ouvrir();
+    const bouton = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name });
+    const roue = screen.getByRole('application');
+    expect(bouton('Réduire la roue').disabled).toBe(true);
+    for (let i = 0; i < 3; i++) await fireEvent.click(bouton('Agrandir la roue'));
+    expect(roue.style.width).toBe('400%');
+    expect(bouton('Agrandir la roue').disabled).toBe(true);
+    await fireEvent.click(bouton('Réduire la roue'));
+    expect(roue.style.width).toBe('250%');
+  });
+});

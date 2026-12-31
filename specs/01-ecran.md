@@ -101,6 +101,7 @@ L'écran « Tous les feutres » remplace l'onglet en cours ; « ‹ Retour » ou
 
 - Choix de la gamme affichée (Ohuhu, Decotime, Crafty Co), comme le choix de l'harmonie.
 - Roue : un point par feutre de couleur, placé par son angle sur la roue des peintres et sa clarté (centre clair, bord foncé), écarté de ses voisins pour ne pas les recouvrir. Toucher la roue choisit le point le plus proche ; les flèches passent d'un feutre à l'autre.
+- Zoom, à moins de 900 px : boutons − et + sous la roue, ou pincement à deux doigts, de 1 à 4 fois. La roue agrandie défile au doigt dans son cadre.
 - Champ « Code ou nom » : début du code ou partie du nom du feutre ; les autres s'estompent.
 - « Gris et neutres » : leurs pastilles, du clair au foncé.
 - Feutre choisi : grande pastille, gamme, code, nom (à défaut, nom HTML), hex, mention « teinte relevée sur photo » pour Crafty Co. Pour une couleur, « Voir ses accords » en fait la base et revient à la roue.
@@ -111,10 +112,10 @@ L'écran « Tous les feutres » remplace l'onglet en cours ; « ‹ Retour » ou
 
 ## Accessibilité
 
-- Tout ce qui se touche est un vrai bouton, utilisable au clavier, avec un focus visible (y compris sur les cases de la roue, dont la découpe masque le contour natif).
+- Tout ce qui se touche est un vrai bouton (sauf les points de « Tous les feutres » : la roue entière est une zone parcourue aux flèches), utilisable au clavier, avec un focus visible (y compris sur les cases de la roue, dont la découpe masque le contour natif).
 - Le libellé d'une couleur donne son nom HTML, puis ses gammes, codes et noms.
 - La roue compte pour un seul arrêt de tabulation. Gauche et droite changent de teinte, haut va vers le foncé, bas vers le clair, en sautant les cases vides ; Entrée ou Espace choisit.
 - Le changement de base et le nombre de résultats de recherche sont annoncés aux lecteurs d'écran.
-- Cibles d'au moins 44 px, sauf les cases de la roue (24 px au moins à 390 px de large).
+- Cibles d'au moins 44 px, sauf les cases de la roue (24 px au moins à 390 px de large) et les points de « Tous les feutres » (le toucher prend le plus proche, et le zoom les agrandit).
 - Textes au contraste 4,5:1 au moins.
 - Pas de défilement animé si l'utilisateur a demandé moins d'animations.
