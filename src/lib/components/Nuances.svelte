@@ -6,9 +6,11 @@
     base: Couleur;
     couleurs: Couleur[];
     choisir: (c: Couleur) => void;
+    /** Posée sur le fond gris de la page plutôt que sur du blanc. */
+    surFond?: boolean;
   }
 
-  let { base, couleurs, choisir }: Props = $props();
+  let { base, couleurs, choisir, surFond = false }: Props = $props();
 
   let bande = $state<HTMLDivElement>();
   let avant = $state(false);
@@ -58,13 +60,19 @@
       </div>
       {#if avant}
         <div
-          class="pointer-events-none absolute top-0 left-0 h-[46px] w-16 bg-linear-to-l from-white/0 to-white min-[900px]:hidden"
+          class={[
+            'pointer-events-none absolute top-0 left-0 h-[46px] w-16 bg-linear-to-l min-[900px]:hidden',
+            surFond ? 'from-fond/0 to-fond' : 'from-white/0 to-white',
+          ]}
           data-estompe="avant"
         ></div>
       {/if}
       {#if apres}
         <div
-          class="pointer-events-none absolute top-0 right-0 h-[46px] w-16 bg-linear-to-r from-white/0 to-white min-[900px]:hidden"
+          class={[
+            'pointer-events-none absolute top-0 right-0 h-[46px] w-16 bg-linear-to-r min-[900px]:hidden',
+            surFond ? 'from-fond/0 to-fond' : 'from-white/0 to-white',
+          ]}
           data-estompe="apres"
         ></div>
       {/if}

@@ -1,8 +1,7 @@
 <script lang="ts">
-  import Nuances from '$lib/components/Nuances.svelte';
   import Vignette from '$lib/components/Vignette.svelte';
   import { NOMS_GAMMES } from '$lib/couleur/constantes';
-  import { disponibilites, nuances, type Vignette as TVignette } from '$lib/couleur/fiche';
+  import { disponibilites, type Vignette as TVignette } from '$lib/couleur/fiche';
   import type { Couleur } from '$lib/couleur/types';
 
   interface Props {
@@ -14,7 +13,7 @@
   let { base, tons, choisir }: Props = $props();
 </script>
 
-<div class="flex flex-[1_0_auto] gap-4">
+<div class="flex gap-4">
   <div class="lisere min-h-[132px] flex-[0_0_30%] rounded-lg" style:background={base.hex}></div>
   <div class="min-w-0 flex-1">
     <h2 class="titre mb-1.5">{base.nom}</h2>
@@ -46,5 +45,3 @@
     <Vignette {...vignette} {choisir} />
   {/each}
 </div>
-
-<Nuances {base} couleurs={nuances(base)} {choisir} />
