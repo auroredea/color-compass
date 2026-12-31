@@ -110,7 +110,7 @@
 
 <div class="flex min-h-dvh flex-col">
   <div class="flex flex-1 flex-col gap-3 px-[clamp(12px,3vw,40px)] pt-3 pb-6">
-    <header class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+    <header class="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <h1
         class="font-titre flex flex-none items-center gap-2 text-[26px] leading-none font-semibold"
       >
