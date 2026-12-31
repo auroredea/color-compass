@@ -42,6 +42,7 @@ Les réglages chiffrés des règles métier sont réunis dans `src/lib/couleur/c
 - Analogues : toujours dans le secteur voisin, jamais plus de 0,05 d'écart de clarté.
 - Neutres : absents de la roue et de la recherche.
 - Palettes : limite de six, numérotation, relecture du stockage, gris approchants ; création, renommage, suppression annulée, modification par la roue, refus d'enregistrement.
+- « Tous les feutres » : chaque feutre placé une fois, toucher le plus proche, recherche, accès par les réglages, « Voir ses accords », zoom.
 - Composants : choisir une case, changer d'harmonie, rechercher un feutre, vignette « Aucun feutre », gris non cliquables, parcours de la roue aux flèches, annonces aux lecteurs d'écran, remontée vers la roue.
 
 ## Déploiement

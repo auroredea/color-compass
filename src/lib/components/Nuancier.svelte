@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import Bouton from '$lib/components/Bouton.svelte';
   import { Input } from '$lib/components/ui/input';
   import { ToggleGroup, ToggleGroupItem } from '$lib/components/ui/toggle-group';
@@ -28,6 +29,53 @@
   const position = $derived(vue.couleurs.find((p) => p.feutre === choisi));
   const couleur = $derived(choisi && !choisi.neutre ? couleurDuFeutre(choisi.id) : undefined);
 
+  const ZOOM_MAX = 4;
+  let zoom = $state(1);
+  let fenetre = $state<HTMLDivElement>();
+
+  /** Change le zoom en laissant sur place le point (x, y) de la fenêtre, son centre par défaut. */
+  async function zoomer(voulu: number, x?: number, y?: number) {
+    const nouveau = Math.min(ZOOM_MAX, Math.max(1, voulu));
+    if (!fenetre || nouveau === zoom) return;
+    const cx = x ?? fenetre.clientWidth / 2;
+    const cy = y ?? fenetre.clientHeight / 2;
+    const rapport = nouveau / zoom;
+    const gauche = (fenetre.scrollLeft + cx) * rapport - cx;
+    const haut = (fenetre.scrollTop + cy) * rapport - cy;
+    zoom = nouveau;
+    await tick();
+    fenetre.scrollLeft = gauche;
+    fenetre.scrollTop = haut;
+  }
+
+  /** Pincer à deux doigts ; un seul doigt fait défiler, comme d'habitude. */
+  function pincement(element: HTMLDivElement) {
+    let ecartement = 0;
+    const mesurer = ([a, b]: TouchList) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    const debut = (e: TouchEvent) => {
+      if (e.touches.length === 2) ecartement = mesurer(e.touches);
+    };
+    const geste = (e: TouchEvent) => {
+      if (e.touches.length !== 2 || !ecartement) return;
+      e.preventDefault();
+      const distance = mesurer(e.touches);
+      const [a, b] = e.touches;
+      const cadre = element.getBoundingClientRect();
+      zoomer(
+        (zoom * distance) / ecartement,
+        (a.clientX + b.clientX) / 2 - cadre.left,
+        (a.clientY + b.clientY) / 2 - cadre.top,
+      );
+      ecartement = distance;
+    };
+    element.addEventListener('touchstart', debut);
+    element.addEventListener('touchmove', geste, { passive: false });
+    return () => {
+      element.removeEventListener('touchstart', debut);
+      element.removeEventListener('touchmove', geste);
+    };
+  }
+
   function changer(g: string) {
     if (!g) return;
     gamme = g as Gamme;
@@ -53,6 +101,16 @@
     const liste = vue.couleurs.map((p) => p.feutre).sort((a, b) => a.angle - b.angle);
     const i = choisi ? liste.indexOf(choisi) : -1;
     choisi = liste[i < 0 ? 0 : (i + sens + liste.length) % liste.length];
+    montrer(choisi);
+  }
+
+  /** Agrandie, la roue défile jusqu'au feutre choisi au clavier. */
+  function montrer(f: Feutre) {
+    const p = vue.couleurs.find((q) => q.feutre === f);
+    if (!fenetre || !p || zoom === 1) return;
+    const echelle = (fenetre.clientWidth * zoom) / TAILLE;
+    fenetre.scrollLeft = p.x * echelle - fenetre.clientWidth / 2;
+    fenetre.scrollTop = p.y * echelle - fenetre.clientHeight / 2;
   }
 </script>
 
@@ -75,47 +133,83 @@
 
 <div class="plan">
   <div class="flex min-w-0 flex-col gap-3 [grid-area:roue]">
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-    <div
-      class="focus-visible:outline-encre relative mx-auto aspect-square w-full max-w-[560px] cursor-pointer rounded-full focus-visible:outline-2"
-      role="application"
-      tabindex="0"
-      aria-label="Roue {NOMS_GAMMES[gamme]} : flèches pour passer d’un feutre à l’autre"
-      onclick={toucher}
-      onkeydown={parcourir}
-    >
-      <svg viewBox="0 0 {TAILLE} {TAILLE}" aria-hidden="true" class="h-full w-full">
-        <circle cx="300" cy="300" r="299" fill="#FFFFFF" />
-        <path d={GRADUATIONS} stroke="#15181B" stroke-width="1" fill="none" opacity=".25" />
-        {#each vue.couleurs as p (p.feutre.id)}
-          <circle
-            cx={p.x}
-            cy={p.y}
-            r={RAYON}
-            fill={p.feutre.hex}
-            stroke="rgba(21,24,27,.18)"
-            opacity={visibles.has(p.feutre) ? 1 : 0.1}
-          />
-        {/each}
-        {#if position}
-          <circle
-            cx={position.x}
-            cy={position.y}
-            r="15"
-            fill={position.feutre.hex}
-            stroke="#FFFFFF"
-            stroke-width="7"
-          />
-          <circle
-            cx={position.x}
-            cy={position.y}
-            r="18"
-            fill="none"
-            stroke="#15181B"
-            stroke-width="3"
-          />
-        {/if}
-      </svg>
+    <div class="mx-auto w-full max-w-[560px]">
+      <div
+        bind:this={fenetre}
+        {@attach pincement}
+        class={[
+          'aspect-square touch-pan-x touch-pan-y overflow-auto',
+          zoom > 1 && 'rounded-xl bg-white',
+        ]}
+      >
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+        <div
+          class="focus-visible:outline-encre cursor-pointer rounded-full focus-visible:outline-2"
+          style:width="{zoom * 100}%"
+          role="application"
+          tabindex="0"
+          aria-label="Roue {NOMS_GAMMES[gamme]} : flèches pour passer d’un feutre à l’autre"
+          onclick={toucher}
+          onkeydown={parcourir}
+        >
+          <svg
+            viewBox="0 0 {TAILLE} {TAILLE}"
+            aria-hidden="true"
+            class="block aspect-square w-full"
+          >
+            <circle cx="300" cy="300" r="299" fill="#FFFFFF" />
+            <path d={GRADUATIONS} stroke="#15181B" stroke-width="1" fill="none" opacity=".25" />
+            {#each vue.couleurs as p (p.feutre.id)}
+              <circle
+                cx={p.x}
+                cy={p.y}
+                r={RAYON}
+                fill={p.feutre.hex}
+                stroke="rgba(21,24,27,.18)"
+                opacity={visibles.has(p.feutre) ? 1 : 0.1}
+              />
+            {/each}
+            {#if position}
+              <circle
+                cx={position.x}
+                cy={position.y}
+                r="15"
+                fill={position.feutre.hex}
+                stroke="#FFFFFF"
+                stroke-width="7"
+              />
+              <circle
+                cx={position.x}
+                cy={position.y}
+                r="18"
+                fill="none"
+                stroke="#15181B"
+                stroke-width="3"
+              />
+            {/if}
+          </svg>
+        </div>
+      </div>
+      <div class="mt-2 flex items-center justify-end gap-2 min-[900px]:hidden">
+        <Bouton
+          secondaire
+          class="size-11 min-h-11 !px-0 text-xl"
+          aria-label="Réduire la roue"
+          disabled={zoom === 1}
+          onclick={() => zoomer(zoom / 1.6)}
+        >
+          −
+        </Bouton>
+        <Bouton
+          secondaire
+          class="size-11 min-h-11 !px-0 text-xl"
+          aria-label="Agrandir la roue"
+          disabled={zoom === ZOOM_MAX}
+          onclick={() => zoomer(zoom * 1.6)}
+        >
+          +
+        </Bouton>
+      </div>
     </div>
     <Input
       aria-label="Chercher un feutre de cette gamme par code ou par nom"
