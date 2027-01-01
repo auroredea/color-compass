@@ -353,6 +353,40 @@ describe('palettes', () => {
     expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
   });
 
+  const importer = async (texte: string) => {
+    const fichier = screen.getByLabelText('Fichier de palettes à importer');
+    const files = [new File([texte], 'palettes.json', { type: 'application/json' })];
+    await fireEvent.change(fichier, { target: { files } });
+  };
+
+  it('exporte toutes les palettes dans un fichier JSON', async () => {
+    let fichier: Blob | undefined;
+    URL.createObjectURL = vi.fn((blob: Blob) => ((fichier = blob), 'blob:palettes'));
+    URL.revokeObjectURL = vi.fn();
+    const clic = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    render(App);
+    await creer('Ciel');
+    await fireEvent.click(bouton('Exporter'));
+    expect(clic).toHaveBeenCalledOnce();
+    expect(await fichier!.text()).toBe(localStorage.getItem(CLE));
+    clic.mockRestore();
+  });
+
+  it('importe les palettes d’un fichier, ou dit qu’il est illisible', async () => {
+    render(App);
+    await fireEvent.click(bouton('Palettes (0)'));
+    expect(screen.queryByRole('button', { name: 'Exporter' })).toBeNull();
+
+    await importer('x{');
+    await vi.waitFor(() => expect(screen.getByText(/Aucune palette lisible/)).toBeTruthy());
+
+    const ciel = { numero: 1, nom: 'Ciel', feutres: ['ohuhu:B111'] };
+    await importer(JSON.stringify({ version: 1, palettes: [ciel] }));
+    await vi.waitFor(() => expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy());
+    expect(screen.getByText('1 palette importée.')).toBeTruthy();
+    expect(localStorage.getItem(CLE)).toContain('Ciel');
+  });
+
   it('prévient si l’appareil refuse d’enregistrer', async () => {
     const refus = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota');

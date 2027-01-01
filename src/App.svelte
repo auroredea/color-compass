@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import ActionsPalettes from '$lib/components/ActionsPalettes.svelte';
   import Associees from '$lib/components/Associees.svelte';
   import Bouton from '$lib/components/Bouton.svelte';
   import ChoixHarmonie from '$lib/components/ChoixHarmonie.svelte';
@@ -12,10 +13,12 @@
   import Recherche from '$lib/components/Recherche.svelte';
   import Resultats from '$lib/components/Resultats.svelte';
   import Roue from '$lib/components/Roue.svelte';
+  import { Input } from '$lib/components/ui/input';
   import { couleurDuFeutre } from '$lib/couleur/catalogue';
   import { composer, libelle, nuances } from '$lib/couleur/fiche';
   import { HARMONIES, type Harmonie } from '$lib/couleur/harmonies';
   import {
+    importerPalettes,
     nouveauBrouillon,
     sauvegarder,
     type Brouillon,
@@ -28,6 +31,9 @@
   let base = $state.raw<Couleur>(couleurDuFeutre('ohuhu:B111')!);
   let harmonie = $state<Harmonie>('opposee');
   let saisie = $state('');
+  /** La recherche de l'onglet Feutres. */
+  let saisieFeutres = $state('');
+  let messageImport = $state('');
 
   const fiche = $derived(composer(base, harmonie));
   const resultats = $derived(rechercher(saisie));
@@ -71,6 +77,8 @@
   async function aller(destination: Vue) {
     vue = destination;
     avantSuppression = null;
+    saisieFeutres = '';
+    messageImport = '';
     await tick();
     document.documentElement.scrollTop = 0;
   }
@@ -87,6 +95,16 @@
     enregistrer(sauvegarder(palettes, brouillon!).palettes);
     brouillon = null;
     if (creation) aller('palettes');
+  }
+
+  /** Renvoie le message à montrer sous les boutons. */
+  function importerFichier(texte: string): string {
+    const resultat = importerPalettes(palettes, texte);
+    if (!resultat) return 'Aucune palette lisible dans ce fichier.';
+    const { ajoutees } = resultat;
+    if (ajoutees === 0) return 'Ces palettes sont déjà là.';
+    enregistrer(resultat.palettes);
+    return ajoutees === 1 ? '1 palette importée.' : `${ajoutees} palettes importées.`;
   }
 
   function supprimer(numero: number) {
@@ -108,11 +126,25 @@
     </h1>
     {#if vue === 'roue'}
       <Bouton
-        class="min-h-11 flex-none px-3.5"
+        class="ml-auto min-h-11 flex-none px-3.5"
         onclick={() => (brouillon = nouveauBrouillon(palettes))}
       >
         Créer une palette
       </Bouton>
+    {:else if vue === 'feutres'}
+      <Input
+        class="ml-auto max-w-80 flex-1 basis-40"
+        aria-label="Chercher un feutre de cette gamme par code ou par nom"
+        placeholder="Code ou nom"
+        autocomplete="off"
+        bind:value={saisieFeutres}
+      />
+    {:else}
+      <ActionsPalettes
+        {palettes}
+        importer={importerFichier}
+        annoncer={(message) => (messageImport = message)}
+      />
     {/if}
   </header>
 
@@ -121,7 +153,7 @@
 
     {#if vue === 'feutres'}
       <main class="mx-auto flex w-full max-w-[1100px] flex-col gap-3">
-        <Nuancier {voirSurLaRoue} />
+        <Nuancier {voirSurLaRoue} saisie={saisieFeutres} />
       </main>
     {:else if vue === 'roue'}
       <!-- sur téléphone, la seconde colonne suit la première -->
@@ -171,7 +203,7 @@
             brouillon = palettes.find((p) => p.numero === numero)!;
           }}
           {supprimer}
-          versLaRoue={() => aller('roue')}
+          message={messageImport}
         />
       </main>
     {/if}

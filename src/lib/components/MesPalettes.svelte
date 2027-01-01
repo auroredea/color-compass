@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Bouton from '$lib/components/Bouton.svelte';
   import { FEUTRES_PAR_PALETTE, NOMS_GAMMES } from '$lib/couleur/constantes';
   import { feutre, type Palette } from '$lib/couleur/palette';
 
@@ -7,10 +6,11 @@
     palettes: Palette[];
     ouvrir: (numero: number) => void;
     supprimer: (numero: number) => void;
-    versLaRoue: () => void;
+    /** Le résultat du dernier import. */
+    message: string;
   }
 
-  let { palettes, ouvrir, supprimer, versLaRoue }: Props = $props();
+  let { palettes, ouvrir, supprimer, message }: Props = $props();
 
   const cartes = $derived(
     palettes.map(({ numero, nom, feutres: ids }) => {
@@ -30,12 +30,12 @@
 </script>
 
 <h2 class="titre text-[26px]">Mes palettes</h2>
+<p class="text-discret text-sm empty:sr-only" role="status">{message}</p>
 
 {#if palettes.length === 0}
   <div class="flex flex-col gap-3 rounded-xl bg-white px-4 py-6">
     <strong class="font-semibold">Aucune palette pour l’instant.</strong>
     <span class="text-discret"> Choisir une couleur sur la roue, puis « Créer une palette ». </span>
-    <Bouton onclick={versLaRoue}>Aller à la roue</Bouton>
   </div>
 {:else}
   <div class="grid grid-cols-1 gap-3 min-[900px]:grid-cols-2">

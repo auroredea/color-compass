@@ -15,7 +15,13 @@ Onglet Roue. Base : Ohuhu B111. Harmonie : Complémentaire. Recherche vide. Une 
 
 ## En-tête
 
-Icône (roue aux 12 teintes et aiguille de boussole), titre « Color Compass » et, sur l'onglet Roue, bouton « Créer une palette », dans une bande blanche sur toute la largeur de l'écran, soulignée d'une fine bordure. Sa hauteur et sa largeur sont les mêmes sur les trois onglets : le titre ne bouge pas quand on en change.
+Icône (roue aux 12 teintes et aiguille de boussole) et titre « Color Compass », puis à droite l'action principale de l'onglet, dans une bande blanche sur toute la largeur de l'écran, soulignée d'une fine bordure :
+
+- **Roue** : bouton « Créer une palette ».
+- **Feutres** : champ « Code ou nom » de la recherche parmi les feutres.
+- **Palettes** : deux boutons principaux, de même taille que « Créer une palette » : « Exporter » (absent sans palette) et « Importer ».
+
+Le titre ne bouge pas quand on change d'onglet. Sur un écran étroit, l'action passe à la ligne sous le titre.
 
 ## Nuances
 
@@ -105,8 +111,9 @@ Sous les options, la description de l'harmonie choisie :
 ## Onglet Palettes
 
 - **Liste**, la plus récente en premier : nom, nombre de feutres, bande de six cases (les libres en gris clair), code et gamme de chaque feutre. Deux colonnes à partir de 900 px. Sous la liste : « Palettes enregistrées sur cet appareil seulement. »
-- **Vide** : « Aucune palette pour l'instant. », la marche à suivre et « Aller à la roue ».
+- **Vide** : « Aucune palette pour l'instant. » et la marche à suivre.
 - Sauvegarder une **nouvelle** palette mène à la liste.
+- « Exporter » et « Importer » sont dans l'en-tête. « Exporter » télécharge toutes les palettes dans `color-compass-palettes.json`. « Importer » lit un fichier de ce format, puis dit ce qui s'est passé : « 2 palettes importées. », « Ces palettes sont déjà là. » ou « Aucune palette lisible dans ce fichier. »
 - Toucher une carte ouvre la feuille de palette pour la modifier. À côté du nom, « Supprimer » supprime la palette sans ouvrir la feuille.
 - La suppression est immédiate ; « Palette supprimée » et « Annuler » restent affichés jusqu'à l'action suivante.
 - Si l'appareil refuse d'enregistrer : « Impossible d'enregistrer sur cet appareil. » La palette reste utilisable jusqu'à la fermeture de la page.
@@ -118,7 +125,7 @@ Titre « Tous les feutres ».
 - Choix de la gamme affichée (Ohuhu, Decotime, Crafty Co), comme le choix de l'harmonie.
 - Roue : un point par feutre de couleur, placé par son angle sur la roue des peintres et sa clarté (centre clair, bord foncé), écarté de ses voisins pour ne pas les recouvrir. Toucher la roue choisit le point le plus proche ; les flèches passent d'un feutre à l'autre.
 - La roue s'affiche entière à l'ouverture et à chaque changement de gamme. Sur écran tactile, le pincement à deux doigts l'agrandit jusqu'à 4 fois, sans bouton ; agrandie, elle défile au doigt dans son cadre, et le pincement inverse revient à la vue entière.
-- Champ « Code ou nom » : début du code ou partie du nom du feutre ; les autres s'estompent.
+- Recherche (dans l'en-tête) : début du code ou partie du nom du feutre ; les autres s'estompent.
 - « Gris et neutres » : leurs pastilles, du clair au foncé.
 - Feutre choisi : grande pastille, gamme, code, nom (à défaut, nom HTML), hex, mention « teinte relevée sur photo » pour Crafty Co. Pour une couleur, « Voir ses accords » en fait la base et revient à l'onglet Roue.
 

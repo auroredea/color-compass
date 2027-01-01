@@ -1,7 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import Bouton from '$lib/components/Bouton.svelte';
-  import { Input } from '$lib/components/ui/input';
   import { ToggleGroup, ToggleGroupItem } from '$lib/components/ui/toggle-group';
   import { couleurDuFeutre } from '$lib/couleur/catalogue';
   import { GAMMES, NOMS_GAMMES } from '$lib/couleur/constantes';
@@ -11,12 +10,13 @@
 
   interface Props {
     voirSurLaRoue: (c: Couleur) => void;
+    /** La recherche, saisie dans l'en-tête. */
+    saisie: string;
   }
 
-  let { voirSurLaRoue }: Props = $props();
+  let { voirSurLaRoue, saisie }: Props = $props();
 
   let gamme = $state<Gamme>('ohuhu');
-  let saisie = $state('');
   let choisi = $state.raw<Feutre | null>(null);
 
   const vue = $derived(nuancier(gamme));
@@ -183,12 +183,6 @@
         </div>
       </div>
     </div>
-    <Input
-      aria-label="Chercher un feutre de cette gamme par code ou par nom"
-      placeholder="Code ou nom"
-      autocomplete="off"
-      bind:value={saisie}
-    />
     <p class="text-discret text-sm" role="status">
       {saisie.trim()
         ? `${trouves.length} sur ${total} feutres`
