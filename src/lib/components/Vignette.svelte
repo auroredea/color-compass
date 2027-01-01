@@ -36,7 +36,7 @@
   {:else if choisir}
     <button
       type="button"
-      class="focus-visible:outline-encre block w-full rounded-md text-left outline-offset-2 focus-visible:outline-2"
+      class="focus-visible:outline-accent block w-full rounded-md text-left outline-offset-2 focus-visible:outline-2"
       aria-label={libelle(couleur)}
       onclick={() => choisir(couleur)}
     >

@@ -16,7 +16,7 @@
 
 <button
   type="button"
-  class="focus-visible:outline-encre min-h-11 self-start font-semibold focus-visible:outline-2"
+  class="text-accent focus-visible:outline-accent min-h-11 self-start font-semibold focus-visible:outline-2"
   onclick={retour}
 >
   ‹ Mes palettes

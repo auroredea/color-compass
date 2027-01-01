@@ -136,7 +136,7 @@
       >
         <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
         <div
-          class="focus-visible:outline-encre cursor-pointer rounded-full focus-visible:outline-2"
+          class="focus-visible:outline-accent cursor-pointer rounded-full focus-visible:outline-2"
           style:width="{zoom * 100}%"
           role="application"
           tabindex="0"
@@ -206,7 +206,7 @@
           <button
             type="button"
             class={[
-              'lisere focus-visible:outline-encre h-11 rounded-md outline-offset-2 focus-visible:outline-2',
+              'lisere focus-visible:outline-accent h-11 rounded-md outline-offset-2 focus-visible:outline-2',
               !visibles.has(f) && 'opacity-10',
               choisi === f && 'choisi',
             ]}

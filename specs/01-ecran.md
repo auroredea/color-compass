@@ -1,6 +1,6 @@
 # Écran
 
-Une seule page, à trois onglets : **Roue**, **Feutres** et **Palettes (n)**, dans une barre qui reste en bas de l'écran. L'onglet actif est une pastille sur fond foncé, au texte blanc. Les valeurs de style exactes (couleurs, tailles, espacements) sont dans `maquette/ecran.html`.
+Une seule page, à trois onglets : **Roue**, **Feutres** et **Palettes (n)**, dans une barre qui reste en bas de l'écran. L'onglet actif est une pastille sur fond gris chaud, au texte blanc. Le titre « Color Compass » et les boutons sont du même gris chaud (`#6F655E`), qui prime sur la maquette. Les valeurs de style exactes (couleurs, tailles, espacements) sont dans `maquette/ecran.html`.
 
 ## Disposition
 
@@ -79,14 +79,14 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 
 ### Onglet Roue
 
-- En haut de la zone qui défile, et qui y reste : la couleur montrée (pastille et nom HTML) et ses **options de feutre**, une par gamme : le feutre exact ; l'approchant, en italique avec « ≈ » ; ou « absente », désactivée. On choisit un feutre, pas une couleur. L'option choisie est sur fond foncé.
+- En haut de la zone qui défile, et qui y reste : la couleur montrée (pastille et nom HTML) et ses **options de feutre**, une par gamme : le feutre exact ; l'approchant, en italique avec « ≈ » ; ou « absente », désactivée. On choisit un feutre, pas une couleur. L'option choisie est sur fond gris chaud.
 - Dessous : la roue, puis les nuances de la case, pour atteindre toutes les couleurs.
 - La roue s'ouvre sur la couleur de la page ; la parcourir ne change pas la page.
 
 ### Onglet Code ou nom
 
 - Champ « Numéro ou nom », puis le choix de la gamme cherchée : Toutes, Ohuhu, Decotime, Crafty Co.
-- Un résultat par **feutre**, gris et neutres compris : pastille, code, gamme, nom (à défaut, nom HTML, ou « Gris ou neutre »). Le toucher l'ajoute, le retoucher le retire ; un feutre choisi est sur fond foncé, avec « ✓ ».
+- Un résultat par **feutre**, gris et neutres compris : pastille, code, gamme, nom (à défaut, nom HTML, ou « Gris ou neutre »). Le toucher l'ajoute, le retoucher le retire ; un feutre choisi est sur fond gris chaud, avec « ✓ ».
 - Au plus 20 résultats, avec leur nombre ; les codes exacts en tête.
 
 ## Onglet Palettes

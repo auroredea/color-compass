@@ -112,7 +112,7 @@
     class="border-filet flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b bg-white px-[clamp(12px,3vw,40px)] py-2"
   >
     <h1
-      class="font-titre flex min-h-12 flex-none items-center gap-2 text-[26px] leading-none font-semibold"
+      class="font-titre text-accent flex min-h-12 flex-none items-center gap-2 text-[26px] leading-none font-semibold"
     >
       <img src="./icone.svg" alt="" width="36" height="36" />
       Color Compass
@@ -206,7 +206,7 @@
       {#if avantSuppression}
         <button
           type="button"
-          class="min-h-11 px-3 font-semibold underline"
+          class="focus-visible:outline-accent min-h-11 px-3 font-semibold underline"
           onclick={() => enregistrer(avantSuppression!)}
         >
           Annuler

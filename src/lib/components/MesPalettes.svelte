@@ -41,7 +41,7 @@
     {#each cartes as carte (carte.numero)}
       <button
         type="button"
-        class="focus-visible:outline-encre flex w-full min-w-0 flex-col gap-2 rounded-xl bg-white p-3 text-left text-sm outline-offset-2 focus-visible:outline-2"
+        class="focus-visible:outline-accent flex w-full min-w-0 flex-col gap-2 rounded-xl bg-white p-3 text-left text-sm outline-offset-2 focus-visible:outline-2"
         aria-label={carte.libelle}
         onclick={() => ouvrir(carte.numero)}
       >

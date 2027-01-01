@@ -54,8 +54,8 @@
       <button
         type="button"
         class={[
-          'focus-visible:outline-encre flex min-h-14 w-full items-center gap-3 rounded-lg border-[1.5px] py-1.5 pr-2.5 pl-1.5 text-left leading-tight outline-offset-2 focus-visible:outline-2',
-          choisi ? 'border-encre bg-encre text-white' : 'border-filet bg-white',
+          'focus-visible:outline-accent flex min-h-14 w-full items-center gap-3 rounded-lg border-[1.5px] py-1.5 pr-2.5 pl-1.5 text-left leading-tight outline-offset-2 focus-visible:outline-2',
+          choisi ? 'border-accent bg-accent text-white' : 'border-filet bg-white',
         ]}
         aria-label="{NOMS_GAMMES[feutre.gamme]} {feutre.code}, {nom}"
         aria-pressed={choisi}

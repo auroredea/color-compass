@@ -21,8 +21,8 @@
     <button
       type="button"
       class={[
-        'focus-visible:outline-encre min-h-12 min-w-0 flex-1 rounded-[10px] font-semibold outline-offset-1 focus-visible:outline-2',
-        vue === onglet.vue ? 'bg-encre text-white' : 'text-discret',
+        'focus-visible:outline-accent min-h-12 min-w-0 flex-1 rounded-[10px] font-semibold outline-offset-1 focus-visible:outline-2',
+        vue === onglet.vue ? 'bg-accent text-white' : 'text-discret',
       ]}
       aria-current={vue === onglet.vue ? 'page' : undefined}
       onclick={() => aller(onglet.vue)}

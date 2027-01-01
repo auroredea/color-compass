@@ -85,7 +85,7 @@
         {#if f}
           <button
             type="button"
-            class="focus-visible:outline-encre min-w-0 rounded-lg text-center text-[11px] leading-tight focus-visible:outline-2"
+            class="focus-visible:outline-accent min-w-0 rounded-lg text-center text-[11px] leading-tight focus-visible:outline-2"
             aria-label="Retirer {NOMS_GAMMES[f.gamme]} {f.code}"
             onclick={() => toucher(f.id)}
           >
@@ -111,7 +111,7 @@
         {:else}
           <button
             type="button"
-            class="focus-visible:outline-encre text-discret box-border block h-11 self-start rounded-lg border-[1.5px] border-dashed border-[#7A8187] text-xl focus-visible:outline-2"
+            class="focus-visible:outline-accent text-discret box-border block h-11 self-start rounded-lg border-[1.5px] border-dashed border-[#7A8187] text-xl focus-visible:outline-2"
             aria-label="Chercher un feutre par numéro ou nom"
             onclick={() => changer('code')}
           >

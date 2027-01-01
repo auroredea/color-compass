@@ -27,8 +27,8 @@
 <button
   type="button"
   class={[
-    'focus-visible:outline-encre flex min-h-12 w-full items-center gap-1.5 rounded-lg border-[1.5px] p-1 text-left text-xs leading-tight outline-offset-2 focus-visible:outline-2',
-    choisi ? 'border-encre bg-encre text-white' : 'border-filet bg-white',
+    'focus-visible:outline-accent flex min-h-12 w-full items-center gap-1.5 rounded-lg border-[1.5px] p-1 text-left text-xs leading-tight outline-offset-2 focus-visible:outline-2',
+    choisi ? 'border-accent bg-accent text-white' : 'border-filet bg-white',
     disponibilite.etat !== 'presente' && 'italic',
     !feutre && 'text-estompe cursor-default',
   ]}
