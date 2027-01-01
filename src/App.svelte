@@ -221,6 +221,7 @@
     <Feuille
       bind:brouillon={() => brouillon!, (b) => (brouillon = b)}
       depart={base}
+      {harmonie}
       {sauver}
       fermer={() => (brouillon = null)}
     />

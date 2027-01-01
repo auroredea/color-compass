@@ -72,7 +72,7 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 - **En haut, toujours visibles** : titre (« Nouvelle palette » ou « Modifier la palette »), champ « Nom de la palette », compte (« 3 sur 6 feutres ») et six emplacements. Un emplacement rempli montre la couleur, le code, la gamme et une croix dans un rond ; le toucher retire le feutre.
 - À la création, le champ contient déjà « Palette *N* » ; le toucher sélectionne le texte.
 - Toucher un emplacement vide ouvre l'onglet « Code ou nom ».
-- Sous les emplacements, toujours visibles : deux façons d'ajouter, **Roue** (à l'ouverture) et **Code ou nom**, comme le choix de l'harmonie. La création et la modification se font de la même manière ; la feuille ne propose pas d'accords. Passer d'un onglet à l'autre garde la couleur parcourue et la saisie.
+- Sous les emplacements, toujours visibles : deux façons d'ajouter, **Roue** (à l'ouverture d'une modification) et **Code ou nom**, comme le choix de l'harmonie. À la création seulement, une troisième façon : **Harmonie**, choisie à l'ouverture. La modification ne propose pas d'accords. Passer d'un onglet à l'autre garde la couleur parcourue et la saisie.
 - Palette pleine : un septième feutre est refusé, avec « Palette pleine : retirer un feutre pour en ajouter un autre. »
 - **En bas** : « Fermer » (secondaire) et « Sauvegarder » (principal), de même largeur. « Sauvegarder » est désactivé sans feutre. « Fermer » et la touche Échap abandonnent les changements.
 - À l'ouverture, le focus va à la feuille et non au champ du nom, pour ne pas faire surgir le clavier.
@@ -88,6 +88,12 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 - Champ « Numéro ou nom », puis le choix de la gamme cherchée : Toutes, Ohuhu, Decotime, Crafty Co.
 - Un résultat par **feutre**, gris et neutres compris : pastille, code, gamme, nom (à défaut, nom HTML, ou « Gris ou neutre »). Le toucher l'ajoute, le retoucher le retire ; un feutre choisi est sur fond gris chaud, avec « ✓ ».
 - Au plus 20 résultats, avec leur nombre ; les codes exacts en tête.
+
+### Onglet Harmonie (création seulement)
+
+- La couleur de la page et l'harmonie choisie sur la page : « Couleur choisie », les couleurs de l'harmonie, puis « Gris assorti ».
+- Pour chacun, Lumière, Base et Ombre : pastille, rôle, nom HTML, puis les mêmes options de feutre que sur l'onglet Roue. Sans couleur : « Aucun feutre ».
+- Toucher un feutre l'ajoute, le retoucher le retire. Rien n'est ajouté d'office.
 
 ## Onglet Palettes
 

@@ -81,7 +81,7 @@ Chaud si l'angle de la base est < 150° ou > 315°, froid sinon. Trois gris de c
 
 - **Six feutres au plus**, toutes gammes mélangées. Une palette incomplète s'enregistre ; il faut au moins un feutre.
 - On choisit des **feutres**, pas des couleurs. Un même feutre n'y entre qu'une fois.
-- **À la création comme à la modification**, un feutre s'ajoute de deux façons :
+- **À la création comme à la modification**, un feutre s'ajoute de deux façons (la création en a une troisième, par l'**harmonie** de la page : ses couleurs, leurs lumières et ombres et les gris assortis) :
   - par la **roue** : toute couleur, avec dans chaque gamme le feutre exact ou l'approchant ;
   - par son **code ou son nom** : tout feutre des catalogues, gris et neutres compris (hors données écartées). Début du code, ou partie du nom du catalogue ou du nom HTML, avec ou sans espaces, sans tenir compte de la casse.
 - La palette ne garde que les feutres : ni base, ni harmonie.

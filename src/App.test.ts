@@ -164,9 +164,12 @@ describe('palettes', () => {
 
   beforeEach(() => localStorage.clear());
 
+  const parRoue = () => fireEvent.click(feuille().getByRole('radio', { name: 'Roue' }));
+
   async function creer(saisi = '') {
     await fireEvent.click(bouton('Créer une palette'));
     if (saisi) await fireEvent.input(nom(), { target: { value: saisi } });
+    await parRoue();
     await choisirFeutre('Ohuhu B111 Pool Blue');
     await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
   }
@@ -175,18 +178,66 @@ describe('palettes', () => {
     render(App);
     await fireEvent.click(bouton('Créer une palette'));
     expect(feuille().getByRole('button', { name: 'Sauvegarder' })).toHaveProperty('disabled', true);
+    await parRoue();
     await choisirFeutre('Ohuhu B111 Pool Blue');
     await fireEvent.click(feuille().getByRole('button', { name: 'Fermer' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(bouton('Palettes (0)')).toBeTruthy();
   });
 
-  it('s’ouvre sur la roue, à la couleur de la page, sans accords', async () => {
+  it('ajoute et retire un feutre de l’harmonie de la page', async () => {
+    render(App);
+    await fireEvent.click(screen.getByRole('radio', { name: 'Triade' }));
+    await fireEvent.click(bouton('Créer une palette'));
+    for (const name of [
+      'Couleur choisie',
+      'Triade, deuxième couleur',
+      'Triade, troisième couleur',
+      'Gris assorti',
+    ]) {
+      const groupe = within(feuille().getByRole('group', { name }));
+      for (const role of ['Lumière', 'Base', 'Ombre']) {
+        expect(groupe.getByRole('group', { name: role })).toBeTruthy();
+      }
+    }
+    const base = within(
+      within(feuille().getByRole('group', { name: 'Couleur choisie' })).getByRole('group', {
+        name: 'Base',
+      }),
+    );
+    const option = base.getByRole('button', { name: 'Ohuhu B111 Pool Blue' });
+    await fireEvent.click(option);
+    expect(option.getAttribute('aria-pressed')).toBe('true');
+    expect(feuille().getByRole('button', { name: 'Retirer Ohuhu B111' })).toBeTruthy();
+    await fireEvent.click(option);
+    expect(option.getAttribute('aria-pressed')).toBe('false');
+    expect(feuille().queryByRole('button', { name: 'Retirer Ohuhu B111' })).toBeNull();
+  });
+
+  it('ne propose pas l’onglet « Harmonie » à la modification', async () => {
+    render(App);
+    await creer('Ciel');
+    await fireEvent.click(bouton('Modifier la palette'));
+    expect(feuille().queryByRole('radio', { name: 'Harmonie' })).toBeNull();
+  });
+
+  it('s’ouvre sur « Harmonie » à la création, sur la roue à la modification', async () => {
+    render(App);
+    const coche = (name: string) =>
+      feuille().getByRole('radio', { name }).getAttribute('aria-checked');
+    await fireEvent.click(bouton('Créer une palette'));
+    expect(coche('Harmonie')).toBe('true');
+    await parRoue();
+    await choisirFeutre('Ohuhu B111 Pool Blue');
+    await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
+    await fireEvent.click(bouton('Modifier la palette'));
+    expect(coche('Roue')).toBe('true');
+  });
+
+  it('montre à la roue la couleur de la page, sans accords', async () => {
     render(App);
     await fireEvent.click(bouton('Créer une palette'));
-    expect(feuille().getByRole('radio', { name: 'Roue' }).getAttribute('aria-checked')).toBe(
-      'true',
-    );
+    await parRoue();
     expect(options().getByRole('button', { name: /^Crafty Co 63 .*, approchant$/ })).toBeTruthy();
     expect(feuille().queryByRole('group', { name: 'Opposée' })).toBeNull();
     expect(feuille().queryByRole('group', { name: 'Gris assorti' })).toBeNull();

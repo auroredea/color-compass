@@ -1,9 +1,12 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import AjoutParCode from '$lib/components/AjoutParCode.svelte';
+  import AjoutParHarmonie from '$lib/components/AjoutParHarmonie.svelte';
   import AjoutParRoue from '$lib/components/AjoutParRoue.svelte';
   import Bouton from '$lib/components/Bouton.svelte';
   import { ToggleGroup, ToggleGroupItem } from '$lib/components/ui/toggle-group';
   import { FEUTRES_PAR_PALETTE, NOMS_GAMMES } from '$lib/couleur/constantes';
+  import type { Harmonie } from '$lib/couleur/harmonies';
   import { basculer, estPleine, feutre, type Brouillon } from '$lib/couleur/palette';
   import type { Couleur } from '$lib/couleur/types';
 
@@ -13,9 +16,11 @@
     fermer: () => void;
     /** La couleur de la page, sur laquelle la roue s'ouvre. */
     depart: Couleur;
+    /** L'harmonie choisie sur la page. */
+    harmonie: Harmonie;
   }
 
-  let { brouillon = $bindable(), sauver, fermer, depart }: Props = $props();
+  let { brouillon = $bindable(), sauver, fermer, depart, harmonie }: Props = $props();
 
   const emplacements = $derived(
     Array.from({ length: FEUTRES_PAR_PALETTE }, (_, i) => {
@@ -25,11 +30,12 @@
   );
   const choisis = $derived(new Set(brouillon.feutres));
   const nombre = $derived(brouillon.feutres.length);
+  const creation = $derived(brouillon.numero === null);
 
   let refus = $state(false);
 
-  type Mode = 'roue' | 'code';
-  let mode = $state<Mode>('roue');
+  type Mode = 'roue' | 'code' | 'harmonie';
+  let mode = $state<Mode>(untrack(() => (creation ? 'harmonie' : 'roue')));
   let zone = $state<HTMLDivElement>();
 
   function changer(m: string) {
@@ -64,7 +70,7 @@
 >
   <div class="border-filet flex flex-col gap-2 border-b px-4 pt-3.5 pb-2.5">
     <h2 id="titre-feuille" class="titre text-2xl">
-      {brouillon.numero === null ? 'Nouvelle palette' : 'Modifier la palette'}
+      {creation ? 'Nouvelle palette' : 'Modifier la palette'}
     </h2>
     <input
       class="border-encre placeholder:text-discret focus-visible:outline-encre h-11 w-full rounded-lg border-[1.5px] px-3 text-base focus-visible:outline-2"
@@ -123,10 +129,13 @@
     <ToggleGroup type="single" aria-label="Manière d’ajouter" bind:value={() => mode, changer}>
       <ToggleGroupItem value="roue">Roue</ToggleGroupItem>
       <ToggleGroupItem value="code">Code ou nom</ToggleGroupItem>
+      {#if creation}
+        <ToggleGroupItem value="harmonie">Harmonie</ToggleGroupItem>
+      {/if}
     </ToggleGroup>
   </div>
 
-  <!-- les deux restent montés : changer d'onglet garde la couleur parcourue et la saisie -->
+  <!-- tous restent montés : changer d'onglet garde la couleur parcourue et la saisie -->
   <div bind:this={zone} class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
     <div class="flex flex-col gap-4" hidden={mode !== 'roue'}>
       <AjoutParRoue {depart} {choisis} {toucher} />
@@ -134,6 +143,11 @@
     <div class="flex flex-col gap-2" hidden={mode !== 'code'}>
       <AjoutParCode {choisis} {toucher} />
     </div>
+    {#if creation}
+      <div class="flex flex-col gap-5" hidden={mode !== 'harmonie'}>
+        <AjoutParHarmonie base={depart} {harmonie} {choisis} {toucher} />
+      </div>
+    {/if}
   </div>
 
   <div class="border-filet flex gap-2 border-t px-4 pt-2.5 pb-3.5">
