@@ -14,7 +14,7 @@ src/
     data/                     ohuhu.json, decotime.json, crafty.json
     couleur/                  logique pure et ses tests
     stockage.ts               palettes dans localStorage
-    components/               Roue, FicheCouleur, Associees, Feuille, MesPalettes…
+    components/               Roue, Loupe, Rang, Feuille, MesPalettes…
     components/ui/            composants shadcn-svelte
 public/                       icône (SVG et iOS) et image de partage
 legacy/                       anciennes pages index.html et wheel.html, non déployées

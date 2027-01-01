@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import Bouton from '$lib/components/Bouton.svelte';
+  import Loupe from '$lib/components/Loupe.svelte';
   import { ToggleGroup, ToggleGroupItem } from '$lib/components/ui/toggle-group';
   import { couleurDuFeutre } from '$lib/couleur/catalogue';
   import { GAMMES, NOMS_GAMMES } from '$lib/couleur/constantes';
@@ -10,11 +11,11 @@
 
   interface Props {
     voirSurLaRoue: (c: Couleur) => void;
-    /** La recherche, saisie dans l'en-tête. */
-    saisie: string;
   }
 
-  let { voirSurLaRoue, saisie }: Props = $props();
+  let { voirSurLaRoue }: Props = $props();
+
+  let saisie = $state('');
 
   let gamme = $state<Gamme>('ohuhu');
   let choisi = $state.raw<Feutre | null>(null);
@@ -125,64 +126,66 @@
 
 <div class="plan">
   <div class="flex min-w-0 flex-col gap-3 [grid-area:roue]">
-    <div class="mx-auto w-full max-w-[560px]">
-      <div
-        bind:this={fenetre}
-        {@attach pincement}
-        class={[
-          'aspect-square touch-pan-x touch-pan-y overflow-auto',
-          zoom > 1 && 'rounded-xl bg-white',
-        ]}
-      >
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+    <Loupe bind:saisie libelle="Chercher un feutre de cette gamme par code ou par nom">
+      <div class="mx-auto w-full max-w-[560px]">
         <div
-          class="focus-visible:outline-accent cursor-pointer rounded-full focus-visible:outline-2"
-          style:width="{zoom * 100}%"
-          role="application"
-          tabindex="0"
-          aria-label="Roue {NOMS_GAMMES[gamme]} : flèches pour passer d’un feutre à l’autre"
-          onclick={toucher}
-          onkeydown={parcourir}
+          bind:this={fenetre}
+          {@attach pincement}
+          class={[
+            'aspect-square touch-pan-x touch-pan-y overflow-auto',
+            zoom > 1 && 'rounded-xl bg-white',
+          ]}
         >
-          <svg
-            viewBox="0 0 {TAILLE} {TAILLE}"
-            aria-hidden="true"
-            class="block aspect-square w-full"
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+          <div
+            class="focus-visible:outline-accent cursor-pointer rounded-full focus-visible:outline-2"
+            style:width="{zoom * 100}%"
+            role="application"
+            tabindex="0"
+            aria-label="Roue {NOMS_GAMMES[gamme]} : flèches pour passer d’un feutre à l’autre"
+            onclick={toucher}
+            onkeydown={parcourir}
           >
-            <circle cx="300" cy="300" r="299" fill="#FFFFFF" />
-            <path d={GRADUATIONS} stroke="#15181B" stroke-width="1" fill="none" opacity=".25" />
-            {#each vue.couleurs as p (p.feutre.id)}
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r={RAYON}
-                fill={p.feutre.hex}
-                stroke="rgba(21,24,27,.18)"
-                opacity={visibles.has(p.feutre) ? 1 : 0.1}
-              />
-            {/each}
-            {#if position}
-              <circle
-                cx={position.x}
-                cy={position.y}
-                r="15"
-                fill={position.feutre.hex}
-                stroke="#FFFFFF"
-                stroke-width="7"
-              />
-              <circle
-                cx={position.x}
-                cy={position.y}
-                r="18"
-                fill="none"
-                stroke="#15181B"
-                stroke-width="3"
-              />
-            {/if}
-          </svg>
+            <svg
+              viewBox="0 0 {TAILLE} {TAILLE}"
+              aria-hidden="true"
+              class="block aspect-square w-full"
+            >
+              <circle cx="300" cy="300" r="299" fill="#FFFFFF" />
+              <path d={GRADUATIONS} stroke="#15181B" stroke-width="1" fill="none" opacity=".25" />
+              {#each vue.couleurs as p (p.feutre.id)}
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r={RAYON}
+                  fill={p.feutre.hex}
+                  stroke="rgba(21,24,27,.18)"
+                  opacity={visibles.has(p.feutre) ? 1 : 0.1}
+                />
+              {/each}
+              {#if position}
+                <circle
+                  cx={position.x}
+                  cy={position.y}
+                  r="15"
+                  fill={position.feutre.hex}
+                  stroke="#FFFFFF"
+                  stroke-width="7"
+                />
+                <circle
+                  cx={position.x}
+                  cy={position.y}
+                  r="18"
+                  fill="none"
+                  stroke="#15181B"
+                  stroke-width="3"
+                />
+              {/if}
+            </svg>
+          </div>
         </div>
       </div>
-    </div>
+    </Loupe>
     <p class="text-discret text-sm" role="status">
       {saisie.trim()
         ? `${trouves.length} sur ${total} feutres`
@@ -255,6 +258,7 @@
   .fiche {
     position: sticky;
     bottom: 68px;
+    z-index: 10;
   }
 
   .choisi {

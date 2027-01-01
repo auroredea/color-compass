@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { libelle, refs } from '$lib/couleur/fiche';
+  import { NOMS_GAMMES } from '$lib/couleur/constantes';
+  import { libelle } from '$lib/couleur/fiche';
   import type { Couleur } from '$lib/couleur/types';
 
   let { resultats, choisir }: { resultats: Couleur[]; choisir: (c: Couleur) => void } = $props();
@@ -16,10 +17,12 @@
       <span class="lisere h-10 flex-[0_0_40px] rounded" style:background={couleur.hex}></span>
       <span>
         {couleur.nom}
-        <span class="block text-sm font-normal">{refs(couleur).join(' · ')}</span>
+        <span class="block text-sm font-normal">
+          {couleur.feutres.map((f) => `${NOMS_GAMMES[f.gamme]} ${f.code}`).join(' · ')}
+        </span>
       </span>
     </button>
   {:else}
-    <p>Aucun feutre de couleur ne correspond.</p>
+    <p class="p-2">Aucun feutre de couleur ne correspond.</p>
   {/each}
 </div>

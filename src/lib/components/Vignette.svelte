@@ -1,6 +1,5 @@
 <script lang="ts">
   import Pastille from '$lib/components/Pastille.svelte';
-  import { NOMS_GAMMES } from '$lib/couleur/constantes';
   import { libelle, type Vignette } from '$lib/couleur/fiche';
   import type { Couleur } from '$lib/couleur/types';
 
@@ -10,39 +9,36 @@
   }
 
   let { role, couleur, choisir }: Props = $props();
+
+  const cadre = 'lisere box-border flex h-[52px] w-full flex-col items-start rounded-lg p-1';
 </script>
 
-{#snippet contenu(c: Couleur)}
-  <span class="lisere mb-[5px] box-border block h-14 rounded-md p-1" style:background={c.hex}>
-    <Pastille {role} />
-  </span>
-  {#each c.feutres as f (f.id)}
-    <span class="block">
-      {NOMS_GAMMES[f.gamme]} <strong class="font-semibold">{f.code}</strong>
-    </span>
-  {/each}
-{/snippet}
-
-<div class="min-w-0 text-sm" data-role={role}>
+<div class="min-w-0" data-role={role}>
   {#if !couleur}
-    <div class="text-discret">
-      <div
-        class="mb-[5px] box-border h-14 rounded-md border-[1.5px] border-dashed border-[#7A8187] p-[3px]"
-      >
-        <Pastille {role} />
-      </div>
-      Aucun feutre
+    <div
+      class="text-discret box-border h-[52px] rounded-lg border-[1.5px] border-dashed border-[#7A8187] p-[3px] text-xs"
+    >
+      <Pastille {role} />
+      <span class="block">Aucun feutre</span>
     </div>
   {:else if choisir}
     <button
       type="button"
-      class="focus-visible:outline-accent block w-full rounded-md text-left outline-offset-2 focus-visible:outline-2"
+      class="{cadre} focus-visible:outline-accent outline-offset-2 focus-visible:outline-2"
+      style:background={couleur.hex}
       aria-label={libelle(couleur)}
       onclick={() => choisir(couleur)}
     >
-      {@render contenu(couleur)}
+      <Pastille {role} />
     </button>
   {:else}
-    <div>{@render contenu(couleur)}</div>
+    <div
+      class={cadre}
+      style:background={couleur.hex}
+      role="img"
+      aria-label="{role}, {libelle(couleur)}"
+    >
+      <Pastille {role} />
+    </div>
   {/if}
 </div>

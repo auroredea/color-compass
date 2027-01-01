@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Pastille from '$lib/components/Pastille.svelte';
   import OptionFeutre from '$lib/components/OptionFeutre.svelte';
   import { composer, disponibilites, type Vignette } from '$lib/couleur/fiche';
   import type { Harmonie } from '$lib/couleur/harmonies';
@@ -26,29 +27,30 @@
 </script>
 
 {#each groupes as groupe (groupe.titre)}
-  <div class="flex flex-col gap-2" role="group" aria-label={groupe.titre}>
-    <h3 class="titre">{groupe.titre}</h3>
-    {#each groupe.vignettes as { role, couleur } (role)}
-      <div class="flex flex-col gap-1" role="group" aria-label={role}>
-        <div class="flex items-center gap-2 text-sm">
-          <span
+  <div class="flex flex-col gap-1.5" role="group" aria-label={groupe.titre}>
+    <h3 class="titre text-[19px]">{groupe.titre}</h3>
+    <div class="grid grid-cols-3 gap-2">
+      {#each groupe.vignettes as { role, couleur } (role)}
+        <div class="flex min-w-0 flex-col gap-1" role="group" aria-label={role}>
+          <div
             class={[
-              'size-6 flex-none rounded',
-              couleur ? 'lisere' : 'border-[1.5px] border-dashed border-[#7A8187]',
+              'box-border h-24 rounded-lg p-[5px]',
+              couleur ? 'lisere' : 'text-discret border-[1.5px] border-dashed border-[#7A8187]',
             ]}
             style:background={couleur?.hex}
-          ></span>
-          <span class="font-semibold">{role}</span>
-          <span class="text-discret min-w-0">{couleur?.nom ?? 'Aucun feutre'}</span>
-        </div>
-        {#if couleur}
-          <div class="grid grid-cols-3 gap-2">
+            role={couleur ? 'img' : undefined}
+            aria-label={couleur?.nom}
+          >
+            <Pastille {role} />
+            {#if !couleur}<span class="block text-xs">Aucun feutre</span>{/if}
+          </div>
+          {#if couleur}
             {#each disponibilites(couleur) as disponibilite (disponibilite.gamme)}
               <OptionFeutre {disponibilite} {choisis} {toucher} />
             {/each}
-          </div>
-        {/if}
-      </div>
-    {/each}
+          {/if}
+        </div>
+      {/each}
+    </div>
   </div>
 {/each}

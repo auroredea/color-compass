@@ -7,7 +7,7 @@
 | [03-technique.md](03-technique.md) | Architecture, tests, déploiement |
 | [maquette/](maquette/) | Source de la maquette validée ([Claude Design](https://claude.ai/artifact/21cZYmqfwUPmwVFkVvkJeh)) : `ecran.html` (gabarit et styles) et `logique.js` (calculs) |
 
-La disposition de la page et la feuille de palette ont ensuite été revues dans une [seconde maquette](https://claude.ai/artifact/E9BAcrZiH1YVAvtcjniXQu).
+La disposition de la page et la feuille de palette ont ensuite été revues dans une [seconde maquette](https://claude.ai/artifact/E9BAcrZiH1YVAvtcjniXQu), puis épurées dans une [troisième](https://claude.ai/artifact/GG6u2Q3RryX66MvKuBpmxj).
 
 En cas de contradiction, les specs l'emportent sur la maquette. `maquette/` est une référence de lecture : elle utilise un moteur de gabarit propre à l'outil de maquettage et n'est ni compilée ni importée.
 

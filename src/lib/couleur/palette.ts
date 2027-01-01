@@ -36,6 +36,15 @@ export function basculer(brouillon: Brouillon, id: string): Brouillon {
   return { ...brouillon, feutres: [...brouillon.feutres, id] };
 }
 
+/** Glisse un feutre à la place d'un autre ; rien ne va sur un emplacement libre. */
+export function deplacer(brouillon: Brouillon, de: number, vers: number): Brouillon {
+  const existe = (i: number) => i >= 0 && i < brouillon.feutres.length;
+  if (de === vers || !existe(de) || !existe(vers)) return brouillon;
+  const feutres = [...brouillon.feutres];
+  feutres.splice(vers, 0, ...feutres.splice(de, 1));
+  return { ...brouillon, feutres };
+}
+
 /** La nouvelle palette passe en tête ; une palette modifiée garde sa place. */
 export function sauvegarder(
   palettes: readonly Palette[],

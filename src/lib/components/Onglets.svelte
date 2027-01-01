@@ -16,7 +16,10 @@
   ] as const);
 </script>
 
-<nav class="border-filet sticky bottom-0 flex gap-1 border-t bg-white p-1.5" aria-label="Onglets">
+<nav
+  class="border-filet sticky bottom-0 z-10 flex gap-1 border-t bg-white p-1.5"
+  aria-label="Onglets"
+>
   {#each onglets as onglet (onglet.vue)}
     <button
       type="button"

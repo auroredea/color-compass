@@ -5,18 +5,17 @@
   import Bouton from '$lib/components/Bouton.svelte';
   import ChoixHarmonie from '$lib/components/ChoixHarmonie.svelte';
   import Feuille from '$lib/components/Feuille.svelte';
-  import FicheCouleur from '$lib/components/FicheCouleur.svelte';
+  import Loupe from '$lib/components/Loupe.svelte';
   import MesPalettes from '$lib/components/MesPalettes.svelte';
   import Nuancier from '$lib/components/Nuancier.svelte';
   import Nuances from '$lib/components/Nuances.svelte';
   import Onglets, { type Vue } from '$lib/components/Onglets.svelte';
-  import Recherche from '$lib/components/Recherche.svelte';
+  import Rang from '$lib/components/Rang.svelte';
   import Resultats from '$lib/components/Resultats.svelte';
   import Roue from '$lib/components/Roue.svelte';
-  import { Input } from '$lib/components/ui/input';
   import { couleurDuFeutre } from '$lib/couleur/catalogue';
   import { composer, libelle, nuances } from '$lib/couleur/fiche';
-  import { HARMONIES, type Harmonie } from '$lib/couleur/harmonies';
+  import type { Harmonie } from '$lib/couleur/harmonies';
   import {
     importerPalettes,
     nouveauBrouillon,
@@ -31,12 +30,11 @@
   let base = $state.raw<Couleur>(couleurDuFeutre('ohuhu:B111')!);
   let harmonie = $state<Harmonie>('opposee');
   let saisie = $state('');
-  /** La recherche de l'onglet Feutres. */
-  let saisieFeutres = $state('');
+  let loupe = $state(false);
   let messageImport = $state('');
 
   const fiche = $derived(composer(base, harmonie));
-  const resultats = $derived(rechercher(saisie));
+  const trouves = $derived(rechercher(saisie));
 
   let vue = $state<Vue>('roue');
   let palettes = $state.raw<Palette[]>(charger());
@@ -50,7 +48,7 @@
   /** Lu par les lecteurs d'écran, qui ne voient pas la fiche ou les résultats changer. */
   const annonce = $derived.by(() => {
     if (!saisie.trim()) return annonceDuChoix;
-    const n = resultats.length;
+    const n = trouves.length;
     return n === 0 ? 'Aucun résultat' : n === 1 ? '1 résultat affiché' : `${n} résultats affichés`;
   });
 
@@ -63,6 +61,7 @@
   function choisir(couleur: Couleur) {
     base = couleur;
     saisie = '';
+    loupe = false;
     annonceDuChoix = `Couleur choisie : ${libelle(couleur)}`;
   }
 
@@ -77,7 +76,8 @@
   async function aller(destination: Vue) {
     vue = destination;
     avantSuppression = null;
-    saisieFeutres = '';
+    saisie = '';
+    loupe = false;
     messageImport = '';
     await tick();
     document.documentElement.scrollTop = 0;
@@ -132,15 +132,7 @@
       >
         Créer une palette
       </Bouton>
-    {:else if vue === 'feutres'}
-      <Input
-        class="ml-auto max-w-80 flex-1 basis-40"
-        aria-label="Chercher un feutre de cette gamme par code ou par nom"
-        placeholder="Code ou nom"
-        autocomplete="off"
-        bind:value={saisieFeutres}
-      />
-    {:else}
+    {:else if vue === 'palettes'}
       <ActionsPalettes
         {palettes}
         importer={importerFichier}
@@ -154,7 +146,7 @@
 
     {#if vue === 'feutres'}
       <main class="mx-auto flex w-full max-w-[1100px] flex-col gap-3">
-        <Nuancier {voirSurLaRoue} saisie={saisieFeutres} />
+        <Nuancier {voirSurLaRoue} />
       </main>
     {:else if vue === 'roue'}
       <!-- sur téléphone, la seconde colonne suit la première -->
@@ -162,37 +154,40 @@
         class="grid grid-cols-1 items-start gap-3 min-[900px]:grid-cols-[minmax(0,560px)_minmax(0,1fr)] min-[900px]:gap-x-6"
       >
         <div class="flex min-w-0 flex-col gap-3">
-          <section bind:this={roue} class="min-w-0 scroll-mt-3" aria-label="Roue des couleurs">
-            <Roue {base} marques={fiche.marques} tons={fiche.tons} {choisir} />
-          </section>
+          <Loupe bind:saisie bind:ouverte={loupe} libelle="Chercher un feutre par code ou par nom">
+            <section
+              bind:this={roue}
+              class="mx-auto w-full max-w-[290px] min-w-0 scroll-mt-3 min-[900px]:max-w-[560px]"
+              aria-label="Roue des couleurs"
+            >
+              <Roue {base} marques={fiche.marques} tons={fiche.tons} {choisir} />
+            </section>
+            {#snippet resultats()}
+              <Resultats resultats={trouves} {choisir} />
+            {/snippet}
+          </Loupe>
           <Nuances {base} couleurs={nuances(base)} {choisir} surFond />
-          <div class="flex min-w-0 flex-col gap-1.5">
-            <Recherche bind:saisie />
-            {#if saisie.trim()}
-              <Resultats {resultats} {choisir} />
-            {/if}
-          </div>
         </div>
         <div class="flex min-w-0 flex-col gap-3">
-          <section
-            class="box-border flex min-w-0 flex-col gap-4 rounded-xl bg-white p-4"
-            aria-label="Couleur choisie"
-          >
-            <FicheCouleur {base} tons={fiche.tonsDeBase} {choisir} />
-          </section>
-          <div class="flex flex-col gap-1.5">
-            <ChoixHarmonie bind:harmonie />
-            <p class="text-discret text-sm">{HARMONIES[harmonie].description}</p>
+          <ChoixHarmonie bind:harmonie />
+          <div class="flex min-w-0 flex-col gap-2.5 rounded-xl bg-white p-3">
+            <section aria-label="Couleur choisie">
+              <Rang
+                titre={base.nom}
+                sous="choisie"
+                vignettes={[
+                  fiche.tonsDeBase[0],
+                  { role: 'Base', couleur: base },
+                  fiche.tonsDeBase[1],
+                ]}
+                {base}
+                {choisir}
+              />
+            </section>
+            <section class="flex min-w-0 flex-col gap-2.5" aria-label="Couleurs associées">
+              <Associees groupes={fiche.groupes} gris={fiche.gris} choisir={choisirAssociee} />
+            </section>
           </div>
-          <section
-            class="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-8 gap-y-[18px] rounded-xl bg-white p-4"
-            aria-label="Couleurs associées"
-          >
-            <Associees groupes={fiche.groupes} gris={fiche.gris} choisir={choisirAssociee} />
-          </section>
-          <p class="text-discret text-sm">
-            Correspondances entre gammes estimées d'après des nuanciers, plus d'infos dans Feutres.
-          </p>
         </div>
       </main>
     {:else}
@@ -212,7 +207,7 @@
 
   {#if echec || avantSuppression}
     <div
-      class="bg-encre sticky bottom-[68px] mx-3 mb-2 flex min-h-11 items-center justify-between gap-3 rounded-[10px] py-1 pr-1.5 pl-3.5 text-white"
+      class="bg-encre sticky bottom-[68px] z-10 mx-3 mb-2 flex min-h-11 items-center justify-between gap-3 rounded-[10px] py-1 pr-1.5 pl-3.5 text-white"
       role="status"
     >
       <span>

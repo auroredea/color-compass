@@ -5,6 +5,7 @@ import { approchant } from './harmonies';
 import { ecart } from './outils';
 import {
   basculer,
+  deplacer,
   ecrirePalettes,
   importerPalettes,
   lirePalettes,
@@ -18,6 +19,15 @@ const avec = (...ids: string[]) => ids.reduce(basculer, vide).feutres;
 const six = ['B111', 'B015', 'YR015', 'B09', 'CG24', 'BV28'].map((c) => `ohuhu:${c}`);
 
 describe('palettes', () => {
+  it('déplace un feutre, les autres se décalent, jamais sur un emplacement libre', () => {
+    const b = { ...vide, feutres: ['a', 'b', 'c'] };
+    expect(deplacer(b, 0, 2).feutres).toEqual(['b', 'c', 'a']);
+    expect(deplacer(b, 2, 0).feutres).toEqual(['c', 'a', 'b']);
+    expect(deplacer(b, 0, 3)).toBe(b);
+    expect(deplacer(b, 3, 0)).toBe(b);
+    expect(deplacer(b, 0, -1)).toBe(b);
+  });
+
   it('ajoute puis retire un feutre, six au plus, toutes gammes mélangées', () => {
     expect(avec('ohuhu:B111', 'decotime:64')).toEqual(['ohuhu:B111', 'decotime:64']);
     expect(avec('ohuhu:B111', 'ohuhu:B111')).toEqual([]);

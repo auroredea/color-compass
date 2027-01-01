@@ -1,7 +1,7 @@
 import { COULEURS, FEUTRES } from './catalogue';
 import { RESULTATS_MAX } from './constantes';
 import { correspond } from './nuancier';
-import type { Couleur, Feutre, Gamme } from './types';
+import type { Couleur, Feutre } from './types';
 
 const sansEspaces = (texte: string): string => texte.replace(/ /g, '');
 
@@ -36,11 +36,10 @@ export interface FeutreTrouve {
  * Les feutres à ajouter à une palette, gris et neutres compris : début du code, ou partie du nom.
  * Les codes exacts passent en tête.
  */
-export function chercherFeutres(saisie: string, gamme: Gamme | null): FeutreTrouve[] {
+export function chercherFeutres(saisie: string): FeutreTrouve[] {
   const q = saisie.trim().toLowerCase();
   if (!q) return [];
-  return FEUTRES.filter((f) => !gamme || f.gamme === gamme)
-    .filter((f) => correspond(f, q) || dansNomHtml(NOMS_HTML.get(f.id) ?? '', q))
+  return FEUTRES.filter((f) => correspond(f, q) || dansNomHtml(NOMS_HTML.get(f.id) ?? '', q))
     .sort((a, b) => Number(b.code.toLowerCase() === q) - Number(a.code.toLowerCase() === q))
     .map((feutre) => ({
       feutre,

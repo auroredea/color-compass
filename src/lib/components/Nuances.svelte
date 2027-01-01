@@ -8,9 +8,11 @@
     choisir: (c: Couleur) => void;
     /** Posée sur le fond gris de la page plutôt que sur du blanc. */
     surFond?: boolean;
+    /** Rectangles plus hauts, dans la feuille de palette. */
+    hautes?: boolean;
   }
 
-  let { base, couleurs, choisir, surFond = false }: Props = $props();
+  let { base, couleurs, choisir, surFond = false, hautes = false }: Props = $props();
 
   let bande = $state<HTMLDivElement>();
   let avant = $state(false);
@@ -37,10 +39,11 @@
 <svelte:window onresize={mesurer} />
 
 {#if couleurs.length > 1}
-  <div class="min-w-0">
-    <div class="text-discret mb-1.5 text-sm">
-      {couleurs.length} nuances dans cette zone de la roue
-    </div>
+  <div
+    class="min-w-0"
+    role="group"
+    aria-label="{couleurs.length} nuances dans cette zone de la roue"
+  >
     <div class="relative">
       <div
         class="bande relative flex gap-1.5 overflow-x-auto min-[900px]:flex-wrap min-[900px]:overflow-visible"
@@ -50,7 +53,10 @@
         {#each couleurs as couleur (couleur.id)}
           <button
             type="button"
-            class="nuance h-[46px] flex-[0_0_46px] rounded-md"
+            class={[
+              'nuance rounded-lg',
+              hautes ? 'h-[88px] flex-[0_0_46px]' : 'h-11 flex-[0_0_40px]',
+            ]}
             style:background={couleur.hex}
             aria-label={libelle(couleur)}
             aria-pressed={couleur === base}
@@ -61,7 +67,7 @@
       {#if avant}
         <div
           class={[
-            'pointer-events-none absolute top-0 left-0 h-[46px] w-16 bg-linear-to-l min-[900px]:hidden',
+            'pointer-events-none absolute inset-y-0 left-0 w-16 bg-linear-to-l min-[900px]:hidden',
             surFond ? 'from-fond/0 to-fond' : 'from-white/0 to-white',
           ]}
           data-estompe="avant"
@@ -70,7 +76,7 @@
       {#if apres}
         <div
           class={[
-            'pointer-events-none absolute top-0 right-0 h-[46px] w-16 bg-linear-to-r min-[900px]:hidden',
+            'pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-r min-[900px]:hidden',
             surFond ? 'from-fond/0 to-fond' : 'from-white/0 to-white',
           ]}
           data-estompe="apres"
