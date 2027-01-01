@@ -175,8 +175,8 @@ describe('palettes', () => {
     await choisirFeutre('Ohuhu B111 Pool Blue');
     await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
     await tick();
-    await fireEvent.click(bouton(/, 1 feutre, Ohuhu B111$/));
   }
+  const ouvrir = () => fireEvent.click(bouton(/, 1 feutre, Ohuhu B111$/));
 
   it('arrive sur la liste des palettes après la sauvegarde d’une création', async () => {
     render(App);
@@ -227,7 +227,7 @@ describe('palettes', () => {
   it('ne propose pas l’onglet « Harmonie » à la modification', async () => {
     render(App);
     await creer('Ciel');
-    await fireEvent.click(bouton('Modifier la palette'));
+    await ouvrir();
     expect(feuille().queryByRole('radio', { name: 'Harmonie' })).toBeNull();
   });
 
@@ -241,8 +241,7 @@ describe('palettes', () => {
     await choisirFeutre('Ohuhu B111 Pool Blue');
     await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
     await tick();
-    await fireEvent.click(bouton(/, 1 feutre, Ohuhu B111$/));
-    await fireEvent.click(bouton('Modifier la palette'));
+    await ouvrir();
     expect(coche('Roue')).toBe('true');
   });
 
@@ -290,39 +289,33 @@ describe('palettes', () => {
     expect(compte()).toContain('5 sur 6 feutres');
   });
 
-  it('sauvegarde, ouvre et retrouve la palette au rechargement', async () => {
+  it('retrouve la palette au rechargement et l’ouvre dans la feuille', async () => {
     const premiere = render(App);
     await creer('Ciel');
-    expect(screen.getByRole('textbox', { name: 'Nom de la palette' })).toHaveProperty(
-      'value',
-      'Ciel',
-    );
-    const feutres = screen.getByRole('list', { name: 'Feutres de la palette' });
-    expect(feutres.textContent).toContain('B111');
-    expect(within(feutres).queryAllByRole('button')).toEqual([]);
     premiere.unmount();
 
     render(App);
     await fireEvent.click(bouton('Palettes (1)'));
-    expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
+    await fireEvent.click(bouton('Ciel, 1 feutre, Ohuhu B111'));
+    expect(feuille().getByRole('heading', { name: 'Modifier la palette' })).toBeTruthy();
+    expect(nom()).toHaveProperty('value', 'Ciel');
+    expect(feuille().getByRole('button', { name: 'Retirer Ohuhu B111' })).toBeTruthy();
   });
 
   it('renomme, et rend le nom par défaut à un nom vidé', async () => {
     render(App);
-    await creer();
-    const champ = screen.getByRole('textbox', { name: 'Nom de la palette' });
-    expect(champ).toHaveProperty('value', 'Palette 1');
-    await fireEvent.change(champ, { target: { value: '  ' } });
-    expect(champ).toHaveProperty('value', 'Palette 1');
-    await fireEvent.change(champ, { target: { value: 'Ciel' } });
-    await fireEvent.click(bouton('‹ Mes palettes'));
-    expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
+    await creer('Ciel');
+    await ouvrir();
+    await fireEvent.input(nom(), { target: { value: '  ' } });
+    await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
+    expect(bouton('Palette 1, 1 feutre, Ohuhu B111')).toBeTruthy();
   });
 
   it('supprime, puis annule', async () => {
     render(App);
     await creer('Ciel');
-    await fireEvent.click(bouton('Supprimer la palette'));
+    await fireEvent.click(bouton('Supprimer la palette Ciel'));
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByText('Aucune palette pour l’instant.')).toBeTruthy();
     await fireEvent.click(bouton('Annuler'));
     expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
@@ -338,7 +331,7 @@ describe('palettes', () => {
   it('modifie en ajoutant n’importe quelle couleur de la roue', async () => {
     render(App);
     await creer('Ciel');
-    await fireEvent.click(bouton('Modifier la palette'));
+    await ouvrir();
     const roue = within(feuille().getByRole('region', { name: 'Roue des couleurs' }));
     const autre = roue.getAllByRole('button').find((c) => !c.hasAttribute('aria-current'))!;
     await fireEvent.click(autre);
@@ -348,18 +341,15 @@ describe('palettes', () => {
       .find((b) => !(b as HTMLButtonElement).disabled)!;
     await fireEvent.click(libre);
     await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
-    const liste = screen.getByRole('list', { name: 'Feutres de la palette' });
-    expect(within(liste).getAllByRole('listitem')).toHaveLength(2);
-    expect(liste.textContent).not.toMatch(/Base|Lumière|Ombre/);
+    expect(bouton(/^Ciel, 2 feutres, /)).toBeTruthy();
   });
 
   it('« Fermer » laisse la palette modifiée telle qu’elle était', async () => {
     render(App);
     await creer('Ciel');
-    await fireEvent.click(bouton('Modifier la palette'));
+    await ouvrir();
     await fireEvent.input(nom(), { target: { value: 'Mer' } });
     await fireEvent.click(feuille().getByRole('button', { name: 'Fermer' }));
-    await fireEvent.click(bouton('‹ Mes palettes'));
     expect(bouton('Ciel, 1 feutre, Ohuhu B111')).toBeTruthy();
   });
 

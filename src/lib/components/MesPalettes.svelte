@@ -6,10 +6,11 @@
   interface Props {
     palettes: Palette[];
     ouvrir: (numero: number) => void;
+    supprimer: (numero: number) => void;
     versLaRoue: () => void;
   }
 
-  let { palettes, ouvrir, versLaRoue }: Props = $props();
+  let { palettes, ouvrir, supprimer, versLaRoue }: Props = $props();
 
   const cartes = $derived(
     palettes.map(({ numero, nom, feutres: ids }) => {
@@ -39,17 +40,27 @@
 {:else}
   <div class="grid grid-cols-1 gap-3 min-[900px]:grid-cols-2">
     {#each cartes as carte (carte.numero)}
-      <button
-        type="button"
-        class="focus-visible:outline-accent flex w-full min-w-0 flex-col gap-2 rounded-xl bg-white p-3 text-left text-sm outline-offset-2 focus-visible:outline-2"
-        aria-label={carte.libelle}
-        onclick={() => ouvrir(carte.numero)}
-      >
-        <span class="flex items-baseline justify-between gap-2">
+      <!-- le bouton d'ouverture couvre la carte ; « Supprimer » passe par-dessus -->
+      <div class="relative flex min-w-0 flex-col gap-2 rounded-xl bg-white p-3 text-sm">
+        <button
+          type="button"
+          class="focus-visible:outline-accent absolute inset-0 rounded-xl outline-offset-2 focus-visible:outline-2"
+          aria-label={carte.libelle}
+          onclick={() => ouvrir(carte.numero)}
+        ></button>
+        <div class="flex items-center gap-3">
           <span class="titre min-w-0 break-words">{carte.nom}</span>
-          <span class="text-discret flex-none">{carte.compte}</span>
-        </span>
-        <span class="grid h-16 grid-cols-6 overflow-hidden rounded-lg">
+          <button
+            type="button"
+            class="text-accent focus-visible:outline-accent relative -my-2.5 min-h-11 flex-none font-semibold underline focus-visible:outline-2"
+            aria-label="Supprimer la palette {carte.nom}"
+            onclick={() => supprimer(carte.numero)}
+          >
+            Supprimer
+          </button>
+          <span class="text-discret ml-auto flex-none">{carte.compte}</span>
+        </div>
+        <span class="pointer-events-none relative grid h-16 grid-cols-6 overflow-hidden rounded-lg">
           {#each carte.cases as f, i (i)}
             <span
               class={f ? '' : 'bg-[#F1F2F3] shadow-[inset_0_0_0_1px_#C9CDD0]'}
@@ -57,7 +68,7 @@
             ></span>
           {/each}
         </span>
-        <span class="grid grid-cols-6 text-center text-[11px]">
+        <span class="pointer-events-none relative grid grid-cols-6 text-center text-[11px]">
           {#each carte.cases as f, i (i)}
             <span class="min-w-0 overflow-hidden whitespace-nowrap">
               {#if f}
@@ -67,7 +78,7 @@
             </span>
           {/each}
         </span>
-      </button>
+      </div>
     {/each}
   </div>
   <p class="text-discret text-sm">Palettes enregistrées sur cet appareil seulement.</p>

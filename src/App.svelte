@@ -9,7 +9,6 @@
   import Nuancier from '$lib/components/Nuancier.svelte';
   import Nuances from '$lib/components/Nuances.svelte';
   import Onglets, { type Vue } from '$lib/components/Onglets.svelte';
-  import PaletteOuverte from '$lib/components/PaletteOuverte.svelte';
   import Recherche from '$lib/components/Recherche.svelte';
   import Resultats from '$lib/components/Resultats.svelte';
   import Roue from '$lib/components/Roue.svelte';
@@ -17,7 +16,6 @@
   import { composer, libelle, nuances } from '$lib/couleur/fiche';
   import { HARMONIES, type Harmonie } from '$lib/couleur/harmonies';
   import {
-    nomParDefaut,
     nouveauBrouillon,
     sauvegarder,
     type Brouillon,
@@ -36,8 +34,6 @@
 
   let vue = $state<Vue>('roue');
   let palettes = $state.raw<Palette[]>(charger());
-  let numeroOuvert = $state<number | null>(null);
-  const ouverte = $derived(palettes.find((p) => p.numero === numeroOuvert));
   /** La palette affichée dans la feuille. */
   let brouillon = $state.raw<Brouillon | null>(null);
   /** Les palettes d'avant la dernière suppression, tant qu'elle peut être annulée. */
@@ -74,7 +70,6 @@
 
   async function aller(destination: Vue) {
     vue = destination;
-    numeroOuvert = null;
     avantSuppression = null;
     await tick();
     document.documentElement.scrollTop = 0;
@@ -86,26 +81,18 @@
     echec = !garder(nouvelles);
   }
 
-  /** Une création mène à la liste, une modification revient à la palette. */
+  /** Une création mène à la liste, où une modification se trouve déjà. */
   function sauver() {
     const creation = brouillon!.numero === null;
-    const { palettes: nouvelles, numero } = sauvegarder(palettes, brouillon!);
-    enregistrer(nouvelles);
+    enregistrer(sauvegarder(palettes, brouillon!).palettes);
     brouillon = null;
     if (creation) aller('palettes');
-    else numeroOuvert = numero;
   }
 
-  function renommer(palette: Palette, nom: string) {
-    const renommee = { ...palette, nom: nom.trim() || nomParDefaut(palette.numero) };
-    enregistrer(palettes.map((p) => (p === palette ? renommee : p)));
-  }
-
-  function supprimer(palette: Palette) {
+  function supprimer(numero: number) {
     const avant = palettes;
-    enregistrer(palettes.filter((p) => p !== palette));
+    enregistrer(palettes.filter((p) => p.numero !== numero));
     avantSuppression = avant;
-    numeroOuvert = null;
   }
 </script>
 
@@ -177,24 +164,15 @@
       </main>
     {:else}
       <main class="mx-auto flex w-full max-w-[960px] flex-col gap-3">
-        {#if ouverte}
-          <PaletteOuverte
-            palette={ouverte}
-            retour={() => (numeroOuvert = null)}
-            renommer={(nom) => renommer(ouverte, nom)}
-            modifier={() => (brouillon = ouverte)}
-            supprimer={() => supprimer(ouverte)}
-          />
-        {:else}
-          <MesPalettes
-            {palettes}
-            ouvrir={(numero) => {
-              avantSuppression = null;
-              numeroOuvert = numero;
-            }}
-            versLaRoue={() => aller('roue')}
-          />
-        {/if}
+        <MesPalettes
+          {palettes}
+          ouvrir={(numero) => {
+            avantSuppression = null;
+            brouillon = palettes.find((p) => p.numero === numero)!;
+          }}
+          {supprimer}
+          versLaRoue={() => aller('roue')}
+        />
       </main>
     {/if}
   </div>

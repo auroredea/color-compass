@@ -17,7 +17,7 @@ const PAR_ID = new Map(FEUTRES.map((f) => [f.id, f]));
 
 export const feutre = (id: string): Feutre => PAR_ID.get(id)!;
 
-export const nomParDefaut = (numero: number): string => `Palette ${numero}`;
+const nomParDefaut = (numero: number): string => `Palette ${numero}`;
 
 const numeroSuivant = (palettes: readonly Palette[]): number =>
   Math.max(0, ...palettes.map((p) => p.numero)) + 1;

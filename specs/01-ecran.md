@@ -74,7 +74,7 @@ Sous les options, la description de l'harmonie choisie :
 
 ## Feuille de palette
 
-« Créer une palette » et « Modifier la palette » ouvrent une feuille modale : en bas sur téléphone, à droite (440 px) à partir de 900 px. La page reste visible derrière un voile léger ; sur un écran de moins de 700 px de haut, la feuille prend toute la hauteur. Elle n'a pas de croix.
+« Créer une palette » et le toucher d'une carte de l'onglet Palettes ouvrent une feuille modale : en bas sur téléphone, à droite (440 px) à partir de 900 px. La page reste visible derrière un voile léger ; sur un écran de moins de 700 px de haut, la feuille prend toute la hauteur. Elle n'a pas de croix.
 
 - **En haut, toujours visibles** : titre (« Nouvelle palette » ou « Modifier la palette »), champ « Nom de la palette », compte (« 3 sur 6 feutres ») et six emplacements. Un emplacement rempli montre la couleur, le code, la gamme et une croix dans un rond ; le toucher retire le feutre.
 - À la création, le champ contient déjà « Palette *N* » ; le toucher sélectionne le texte.
@@ -107,7 +107,7 @@ Sous les options, la description de l'harmonie choisie :
 - **Liste**, la plus récente en premier : nom, nombre de feutres, bande de six cases (les libres en gris clair), code et gamme de chaque feutre. Deux colonnes à partir de 900 px. Sous la liste : « Palettes enregistrées sur cet appareil seulement. »
 - **Vide** : « Aucune palette pour l'instant. », la marche à suivre et « Aller à la roue ».
 - Sauvegarder une **nouvelle** palette mène à la liste.
-- **Palette ouverte**, en touchant une carte ou après la sauvegarde d'une modification : « ‹ Mes palettes », nom modifiable sur place, une vignette par feutre (couleur, gamme, code, nom, sans rôle), puis « Modifier la palette » et « Supprimer la palette ». Les vignettes ne sont pas cliquables.
+- Toucher une carte ouvre la feuille de palette pour la modifier. À côté du nom, « Supprimer » supprime la palette sans ouvrir la feuille.
 - La suppression est immédiate ; « Palette supprimée » et « Annuler » restent affichés jusqu'à l'action suivante.
 - Si l'appareil refuse d'enregistrer : « Impossible d'enregistrer sur cet appareil. » La palette reste utilisable jusqu'à la fermeture de la page.
 
