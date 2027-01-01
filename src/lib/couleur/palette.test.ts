@@ -6,6 +6,7 @@ import { ecart } from './outils';
 import {
   basculer,
   ecrirePalettes,
+  importerPalettes,
   lirePalettes,
   nouveauBrouillon,
   sauvegarder,
@@ -49,6 +50,23 @@ describe('palettes', () => {
     }
     const abime = { ...palette, feutres: ['ohuhu:B111', 'ohuhu:ZZZ'] };
     expect(lirePalettes(ecrirePalettes([abime]))).toEqual([palette]);
+  });
+
+  it('importe en ajoutant, sans effacer ni doubler', () => {
+    const ciel: Palette = { numero: 1, nom: 'Ciel', feutres: ['ohuhu:B111'] };
+    const mer: Palette = { numero: 1, nom: 'Mer', feutres: ['ohuhu:B015', 'ohuhu:B015'] };
+    const vide: Palette = { numero: 2, nom: 'Vide', feutres: ['ohuhu:ZZZ'] };
+
+    const { palettes, ajoutees } = importerPalettes([ciel], ecrirePalettes([mer, ciel, vide]))!;
+    expect(ajoutees).toBe(1);
+    expect(palettes).toEqual([{ numero: 2, nom: 'Mer', feutres: ['ohuhu:B015'] }, ciel]);
+    expect(importerPalettes(palettes, ecrirePalettes([mer]))!.ajoutees).toBe(0);
+  });
+
+  it('refuse un fichier sans aucune palette lisible', () => {
+    for (const texte of ['', 'x{', '{}', '{"palettes":[]}']) {
+      expect(importerPalettes([], texte)).toBeNull();
+    }
   });
 
   it('ne remplace un gris que par un gris de même température', () => {

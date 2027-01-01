@@ -55,6 +55,36 @@ export function sauvegarder(
 export const ecrirePalettes = (palettes: readonly Palette[]): string =>
   JSON.stringify({ version: 1, palettes });
 
+/**
+ * Ajoute les palettes d'un fichier en tête, renumérotées. Celles qui existent déjà
+ * (même nom, mêmes feutres) sont ignorées. Renvoie `null` si rien n'est lisible.
+ */
+export function importerPalettes(
+  palettes: readonly Palette[],
+  texte: string,
+): { palettes: Palette[]; ajoutees: number } | null {
+  const lues = lirePalettes(texte)
+    .map(({ nom, feutres }) => ({ nom, feutres: [...new Set(feutres)] }))
+    .filter((p) => p.feutres.length > 0);
+  if (lues.length === 0) return null;
+
+  const signature = ({ nom, feutres }: { nom: string; feutres: string[] }) =>
+    JSON.stringify([nom, feutres]);
+  const connues = new Set(palettes.map(signature));
+  const nouvelles = lues.filter((p) => {
+    const cle = signature(p);
+    if (connues.has(cle)) return false;
+    connues.add(cle);
+    return true;
+  });
+  // la première de la liste prend le plus grand numéro, comme une palette récente
+  const dernier = numeroSuivant(palettes) + nouvelles.length - 1;
+  return {
+    ajoutees: nouvelles.length,
+    palettes: [...nouvelles.map((p, i) => ({ numero: dernier - i, ...p })), ...palettes],
+  };
+}
+
 function estObjet(x: unknown): x is Record<string, unknown> {
   return typeof x === 'object' && x !== null;
 }

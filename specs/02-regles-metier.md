@@ -87,6 +87,7 @@ Chaud si l'angle de la base est < 150° ou > 315°, froid sinon. Trois gris de c
   - par son **code ou son nom** : tout feutre des catalogues, gris et neutres compris (hors données écartées). Début du code, ou partie du nom du catalogue ou du nom HTML, avec ou sans espaces, sans tenir compte de la casse.
 - La palette ne garde que les feutres : ni base, ni harmonie.
 - Nom proposé à la création, et repris si le nom est vidé : « Palette *n* », où *n* suit le plus grand numéro existant.
+- L'export reprend toutes les palettes au format d'enregistrement (`{ "version": 1, "palettes": [...] }`). L'import **ajoute** en tête celles du fichier, renumérotées, sans effacer ni remplacer. Une palette de même nom et mêmes feutres est ignorée, comme une palette sans aucun feutre connu.
 - Les palettes restent sur l'appareil. À la lecture, une donnée illisible ou un feutre disparu des catalogues est ignoré.
 
 ## Valeurs de contrôle

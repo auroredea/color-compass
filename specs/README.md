@@ -31,4 +31,4 @@ Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : com
 
 ## Hors périmètre
 
-Choix d'une gamme pour les accords (y compris par palette), neutres comme base, affichage des degrés, thème sombre, favoris, synchronisation ou export des palettes, partage par URL, mode hors ligne.
+Choix d'une gamme pour les accords (y compris par palette), neutres comme base, affichage des degrés, thème sombre, favoris, synchronisation des palettes, partage par URL, mode hors ligne.
