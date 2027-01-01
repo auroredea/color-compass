@@ -45,7 +45,7 @@ Champ « Code ou nom », sous les nuances.
 
 ## Choix de l'harmonie
 
-Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option choisie est un carré blanc aux bords arrondis avec une ombre légère, les autres restent grises. Changer d'harmonie garde la base.
+Quatre options exclusives : Opposée, Fractionné, Analogues, Triade, chacune large selon son libellé. Fond gris ; l'option choisie est un carré blanc aux bords arrondis avec une ombre légère, les autres restent grises. Changer d'harmonie garde la base.
 
 ## Fiche de la couleur
 
@@ -59,7 +59,7 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 
 - Un groupe par couleur de l'harmonie, avec sa teinte cible en toutes lettres (« orange »), et trois vignettes : Lumière, Base, Ombre.
 - Partout où une couleur a un rôle (Lumière, Base, Ombre), il s'écrit dans une **pastille** posée sur le cadre de couleur : police condensée, petite, fond gris très clair.
-- Titres : « Opposée » ; « Analogue, un cran avant » et « Analogue, un cran après » ; « Triade, deuxième couleur » et « Triade, troisième couleur ».
+- Titres : « Opposée » ; « Analogue, un cran avant » et « Analogue, un cran après » ; « Triade, deuxième couleur » et « Triade, troisième couleur » ; « Fractionné, un cran avant l’opposée » et « Fractionné, un cran après l’opposée ».
 - Un dernier groupe « Gris assorti » (« gris chauds, pour ombrer sans salir » ou « gris froids… »), trois vignettes **en lecture seule**.
 - Chaque vignette liste les gammes où la couleur existe, avec le code. Pas de nom ni d'approchant ici.
 - Toucher une vignette de couleur en fait la base. Si le haut de la roue est sorti de l'écran, la page y remonte en douceur.

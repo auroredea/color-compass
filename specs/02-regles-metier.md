@@ -58,8 +58,9 @@ Pour un gris assorti, l'approchant est cherché parmi les seuls gris de la même
 | Opposée | 180° |
 | Analogues | −30° et +30° |
 | Triade | +120° et +240° |
+| Fractionné | +150° et +210° (les deux voisines de l'opposée) |
 
-**Opposée et triade** : la couleur qui minimise (Δangle / 12)² + (ΔL / 0,12)² + 1,5 × (ΔC / 0,07)² par rapport à l'angle visé et à la clarté et la saturation de la base.
+**Opposée, triade et fractionné** : la couleur qui minimise (Δangle / 12)² + (ΔL / 0,12)² + 1,5 × (ΔC / 0,07)² par rapport à l'angle visé et à la clarté et la saturation de la base.
 
 **Analogues** : une analogue est la vraie voisine sur la roue, **jamais une plus claire ou plus foncée**.
 

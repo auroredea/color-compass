@@ -180,9 +180,10 @@ describe('harmonies', () => {
     }
   });
 
-  it('vise 180° pour l’opposée, ±30° pour les analogues, 120° et 240° pour la triade', () => {
+  it('vise 180° pour l’opposée, ±30° pour les analogues, 120° et 240° pour la triade, 150° et 210° pour le fractionné', () => {
     expect(toutes.map((h) => HARMONIES[h].groupes.map((g) => g.decalage))).toEqual([
       [180],
+      [150, 210],
       [-30, 30],
       [120, 240],
     ]);

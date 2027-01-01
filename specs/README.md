@@ -13,7 +13,7 @@ En cas de contradiction, les specs l'emportent sur la maquette. `maquette/` est 
 
 ## But
 
-Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : opposée, analogues ou triade, chacune avec sa lumière et son ombre, et un gris assorti. Garder les feutres retenus dans des palettes.
+Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : opposée, analogues, triade ou fractionné, chacune avec sa lumière et son ombre, et un gris assorti. Garder les feutres retenus dans des palettes.
 
 ## Glossaire
 

@@ -44,7 +44,7 @@ export const ECART_FUSION = 0.035;
 export const ECART_APPROCHANT = 0.1;
 export const SATURATION_MIN_NOM = 0.012;
 
-/** Échelles du score de l'opposée, de la triade, de la lumière et de l'ombre. */
+/** Échelles du score de l'opposée, de la triade, du fractionné, de la lumière et de l'ombre. */
 export const SCORE = { angle: 12, clarte: 0.12, saturation: 0.07, poidsSaturation: 1.5 };
 
 export const ANALOGUE = {

@@ -3,13 +3,20 @@ import { ANALOGUE, ECART_APPROCHANT, SCORE, TON } from './constantes';
 import { differenceAngle, ecart, meilleur } from './outils';
 import type { Couleur, Feutre, Gamme } from './types';
 
-export type Harmonie = 'opposee' | 'analogues' | 'triade';
+export type Harmonie = 'opposee' | 'analogues' | 'triade' | 'fractionne';
 
 export const HARMONIES: Record<
   Harmonie,
   { nom: string; groupes: { titre: string; decalage: number }[] }
 > = {
   opposee: { nom: 'Opposée', groupes: [{ titre: 'Opposée', decalage: 180 }] },
+  fractionne: {
+    nom: 'Fractionné',
+    groupes: [
+      { titre: 'Fractionné, un cran avant l’opposée', decalage: 150 },
+      { titre: 'Fractionné, un cran après l’opposée', decalage: 210 },
+    ],
+  },
   analogues: {
     nom: 'Analogues',
     groupes: [
