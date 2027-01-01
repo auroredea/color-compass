@@ -15,7 +15,7 @@
   import Roue from '$lib/components/Roue.svelte';
   import { couleurDuFeutre } from '$lib/couleur/catalogue';
   import { composer, libelle, nuances } from '$lib/couleur/fiche';
-  import type { Harmonie } from '$lib/couleur/harmonies';
+  import { HARMONIES, type Harmonie } from '$lib/couleur/harmonies';
   import {
     nomParDefaut,
     nouveauBrouillon,
@@ -160,7 +160,10 @@
           >
             <FicheCouleur {base} tons={fiche.tonsDeBase} {choisir} />
           </section>
-          <ChoixHarmonie bind:harmonie />
+          <div class="flex flex-col gap-1.5">
+            <ChoixHarmonie bind:harmonie />
+            <p class="text-discret text-sm">{HARMONIES[harmonie].description}</p>
+          </div>
           <section
             class="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-8 gap-y-[18px] rounded-xl bg-white p-4"
             aria-label="Couleurs associées"

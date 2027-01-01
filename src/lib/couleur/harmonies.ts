@@ -7,11 +7,16 @@ export type Harmonie = 'opposee' | 'analogues' | 'triade' | 'fractionne';
 
 export const HARMONIES: Record<
   Harmonie,
-  { nom: string; groupes: { titre: string; decalage: number }[] }
+  { nom: string; description: string; groupes: { titre: string; decalage: number }[] }
 > = {
-  opposee: { nom: 'Complémentaire', groupes: [{ titre: 'Complémentaire', decalage: 180 }] },
+  opposee: {
+    nom: 'Complémentaire',
+    description: 'Rajoute une touche harmonieuse en ajoutant peu de l’accent.',
+    groupes: [{ titre: 'Accent', decalage: 180 }],
+  },
   fractionne: {
     nom: 'Fractionné',
+    description: 'Rajoute une touche harmonieuse, avec autant de présence des deux accents.',
     groupes: [
       { titre: 'Accent 1', decalage: 150 },
       { titre: 'Accent 2', decalage: 210 },
@@ -19,6 +24,8 @@ export const HARMONIES: Record<
   },
   analogues: {
     nom: 'Analogue',
+    description:
+      'Rajoute plus de douceur : bien varier la lumière et l’ombre de chacun pour donner de la profondeur.',
     groupes: [
       { titre: 'Accent 1', decalage: -30 },
       { titre: 'Accent 2', decalage: 30 },
@@ -26,6 +33,8 @@ export const HARMONIES: Record<
   },
   triade: {
     nom: 'Triade',
+    description:
+      'Rajoute autant de couleur de l’accent et peu du support, pour une touche harmonieuse et vive.',
     groupes: [
       { titre: 'Accent', decalage: 120 },
       { titre: 'Support', decalage: 240 },

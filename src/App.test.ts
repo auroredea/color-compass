@@ -44,9 +44,11 @@ describe('application', () => {
 
   it('change d’harmonie en gardant la base', async () => {
     render(App);
+    expect(screen.getByText(/en ajoutant peu de l’accent/)).toBeTruthy();
     await fireEvent.click(screen.getByRole('radio', { name: 'Triade' }));
     expect(screen.getByRole('group', { name: 'Accent' })).toBeTruthy();
-    expect(screen.queryByRole('group', { name: 'Complémentaire' })).toBeNull();
+    expect(screen.getByRole('group', { name: 'Support' })).toBeTruthy();
+    expect(screen.getByText(/peu du support/)).toBeTruthy();
     expect(titreFiche()).toBe('Steel Blue');
 
     // retoucher l'option choisie ne la désélectionne pas
@@ -249,7 +251,7 @@ describe('palettes', () => {
     await fireEvent.click(bouton('Créer une palette'));
     await parRoue();
     expect(options().getByRole('button', { name: /^Crafty Co 63 .*, approchant$/ })).toBeTruthy();
-    expect(feuille().queryByRole('group', { name: 'Complémentaire' })).toBeNull();
+    expect(feuille().queryByRole('group', { name: 'Accent' })).toBeNull();
     expect(feuille().queryByRole('group', { name: 'Gris assorti' })).toBeNull();
   });
 
