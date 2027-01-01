@@ -172,7 +172,20 @@ describe('palettes', () => {
     await parRoue();
     await choisirFeutre('Ohuhu B111 Pool Blue');
     await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
+    await tick();
+    await fireEvent.click(bouton(/, 1 feutre, Ohuhu B111$/));
   }
+
+  it('arrive sur la liste des palettes après la sauvegarde d’une création', async () => {
+    render(App);
+    await fireEvent.click(bouton('Créer une palette'));
+    await parRoue();
+    await choisirFeutre('Ohuhu B111 Pool Blue');
+    await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
+    await tick();
+    expect(screen.getByRole('heading', { name: 'Mes palettes' })).toBeTruthy();
+    expect(bouton('Palette 1, 1 feutre, Ohuhu B111')).toBeTruthy();
+  });
 
   it('ne sauvegarde pas une palette sans feutre, et « Fermer » l’abandonne', async () => {
     render(App);
@@ -230,6 +243,8 @@ describe('palettes', () => {
     await parRoue();
     await choisirFeutre('Ohuhu B111 Pool Blue');
     await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
+    await tick();
+    await fireEvent.click(bouton(/, 1 feutre, Ohuhu B111$/));
     await fireEvent.click(bouton('Modifier la palette'));
     expect(coche('Roue')).toBe('true');
   });

@@ -86,12 +86,14 @@
     echec = !garder(nouvelles);
   }
 
+  /** Une création mène à la liste, une modification revient à la palette. */
   function sauver() {
+    const creation = brouillon!.numero === null;
     const { palettes: nouvelles, numero } = sauvegarder(palettes, brouillon!);
     enregistrer(nouvelles);
     brouillon = null;
-    vue = 'palettes';
-    numeroOuvert = numero;
+    if (creation) aller('palettes');
+    else numeroOuvert = numero;
   }
 
   function renommer(palette: Palette, nom: string) {

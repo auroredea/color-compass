@@ -99,7 +99,8 @@ Trois options exclusives : Opposée, Analogues, Triade. Fond gris ; l'option cho
 
 - **Liste**, la plus récente en premier : nom, nombre de feutres, bande de six cases (les libres en gris clair), code et gamme de chaque feutre. Deux colonnes à partir de 900 px. Sous la liste : « Palettes enregistrées sur cet appareil seulement. »
 - **Vide** : « Aucune palette pour l'instant. », la marche à suivre et « Aller à la roue ».
-- **Palette ouverte**, après sauvegarde ou en touchant une carte : « ‹ Mes palettes », nom modifiable sur place, une vignette par feutre (couleur, gamme, code, nom, sans rôle), puis « Modifier la palette » et « Supprimer la palette ». Les vignettes ne sont pas cliquables.
+- Sauvegarder une **nouvelle** palette mène à la liste.
+- **Palette ouverte**, en touchant une carte ou après la sauvegarde d'une modification : « ‹ Mes palettes », nom modifiable sur place, une vignette par feutre (couleur, gamme, code, nom, sans rôle), puis « Modifier la palette » et « Supprimer la palette ». Les vignettes ne sont pas cliquables.
 - La suppression est immédiate ; « Palette supprimée » et « Annuler » restent affichés jusqu'à l'action suivante.
 - Si l'appareil refuse d'enregistrer : « Impossible d'enregistrer sur cet appareil. » La palette reste utilisable jusqu'à la fermeture de la page.
 
