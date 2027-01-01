@@ -15,7 +15,7 @@ Onglet Roue. Base : Ohuhu B111. Harmonie : Opposée. Recherche vide. Une couleur
 
 ## En-tête
 
-Icône (roue aux 12 teintes et aiguille de boussole), titre « Color Compass » et, sur l'onglet Roue, bouton « Créer une palette ». Sa hauteur et sa largeur sont les mêmes sur les trois onglets : le titre ne bouge pas quand on en change.
+Icône (roue aux 12 teintes et aiguille de boussole), titre « Color Compass » et, sur l'onglet Roue, bouton « Créer une palette », dans une bande blanche sur toute la largeur de l'écran, soulignée d'une fine bordure. Sa hauteur et sa largeur sont les mêmes sur les trois onglets : le titre ne bouge pas quand on en change.
 
 ## Nuances
 

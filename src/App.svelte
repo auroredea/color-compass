@@ -108,24 +108,26 @@
 </script>
 
 <div class="flex min-h-dvh flex-col">
-  <div class="flex flex-1 flex-col gap-3 px-[clamp(12px,3vw,40px)] pt-3 pb-6">
-    <header class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <h1
-        class="font-titre flex min-h-12 flex-none items-center gap-2 text-[26px] leading-none font-semibold"
+  <header
+    class="border-filet flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b bg-white px-[clamp(12px,3vw,40px)] py-2"
+  >
+    <h1
+      class="font-titre flex min-h-12 flex-none items-center gap-2 text-[26px] leading-none font-semibold"
+    >
+      <img src="./icone.svg" alt="" width="36" height="36" />
+      Color Compass
+    </h1>
+    {#if vue === 'roue'}
+      <Bouton
+        class="min-h-11 flex-none px-3.5"
+        onclick={() => (brouillon = nouveauBrouillon(palettes))}
       >
-        <img src="./icone.svg" alt="" width="36" height="36" />
-        Color Compass
-      </h1>
-      {#if vue === 'roue'}
-        <Bouton
-          class="min-h-11 flex-none px-3.5"
-          onclick={() => (brouillon = nouveauBrouillon(palettes))}
-        >
-          Créer une palette
-        </Bouton>
-      {/if}
-    </header>
+        Créer une palette
+      </Bouton>
+    {/if}
+  </header>
 
+  <div class="flex flex-1 flex-col gap-3 px-[clamp(12px,3vw,40px)] pt-3 pb-6">
     <p class="sr-only" role="status">{annonce}</p>
 
     {#if vue === 'feutres'}
