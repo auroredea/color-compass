@@ -43,7 +43,7 @@ La teinte de la couleur est celle de son premier feutre, dans l'ordre Ohuhu, Dec
 ## Nom
 
 - Titre : le nom de couleur CSS le plus proche, écrit en mots séparés (`SteelBlue` → « Steel Blue », `LightGoldenrodYellow` → « Light Goldenrod Yellow »). Plusieurs couleurs peuvent le partager. Les noms dont la saturation est ≤ 0,012 (Gray, Silver, White…) sont exclus.
-- Le nom du feutre vient du catalogue. Ohuhu n'en a que pour les codes relevés dans le coffret Honolulu ; les autres restent sans nom. Ne jamais attribuer à un feutre celui d'une autre marque.
+- Le nom du feutre vient du catalogue. Ne jamais attribuer à un feutre celui d'une autre marque, ni celui d'un code voisin (R012 n'est pas R12).
 
 ## Approchant
 

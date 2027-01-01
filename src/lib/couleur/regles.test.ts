@@ -136,12 +136,11 @@ describe('noms', () => {
     expect(nomHtml(mesurer('#808080'))).not.toBe('Gray');
   });
 
-  it('nomme les seuls feutres Ohuhu relevés dans le coffret Honolulu', () => {
+  it('nomme chaque feutre Ohuhu d’après son propre code', () => {
     const noms = new Map(FEUTRES.filter((f) => f.gamme === 'ohuhu').map((f) => [f.code, f.nom]));
     expect(noms.get('B111')).toBe('Pool Blue');
-    expect(noms.get('R012')).toBe('Pale Coral Pink');
-    expect(noms.get('B010')).toBe('');
-    expect([...noms.values()].filter(Boolean)).toHaveLength(314);
+    expect(noms.get('R012')).toBe('Fruit Punch');
+    expect([...noms.values()].every(Boolean)).toBe(true);
   });
 });
 
