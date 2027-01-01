@@ -27,7 +27,9 @@
       >
         <span class="flex-none not-italic">{NOMS_GAMMES[d.gamme]}</span>
         <span class="min-w-0 text-right">
-          {#if d.etat === 'approchant'}<span class="text-sm">approchant</span>{/if}
+          {#if d.etat === 'approchant'}<span aria-hidden="true">≈</span><span class="sr-only">
+              approchant
+            </span>{/if}
           <span
             class={['font-titre leading-tight font-semibold', d.feutre ? 'text-2xl' : 'text-base']}
           >

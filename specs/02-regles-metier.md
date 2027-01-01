@@ -55,14 +55,14 @@ Pour un gris assorti, l'approchant est cherché parmi les seuls gris de la même
 
 | Harmonie | Décalages |
 |---|---|
-| Opposée | 180° |
-| Analogues | −30° et +30° |
+| Complémentaire | 180° |
+| Analogue | −30° et +30° |
 | Triade | +120° et +240° |
-| Fractionné | +150° et +210° (les deux voisines de l'opposée) |
+| Fractionné | +150° et +210° (les deux voisines de la complémentaire) |
 
-**Opposée, triade et fractionné** : la couleur qui minimise (Δangle / 12)² + (ΔL / 0,12)² + 1,5 × (ΔC / 0,07)² par rapport à l'angle visé et à la clarté et la saturation de la base.
+**Complémentaire, triade et fractionné** : la couleur qui minimise (Δangle / 12)² + (ΔL / 0,12)² + 1,5 × (ΔC / 0,07)² par rapport à l'angle visé et à la clarté et la saturation de la base.
 
-**Analogues** : une analogue est la vraie voisine sur la roue, **jamais une plus claire ou plus foncée**.
+**Analogue** : une analogue est la vraie voisine sur la roue, **jamais une plus claire ou plus foncée**.
 
 1. Elle est toujours dans le secteur immédiatement voisin.
 2. Parmi les candidates, minimiser (ΔL / 0,025)² + (Δangle / 15)² + (ΔC / 0,08)².
@@ -72,7 +72,7 @@ Pour un gris assorti, l'approchant est cherché parmi les seuls gris de la même
 
 ## Lumière et ombre
 
-Même teinte (|Δangle| < 20°), clarté décalée d'au moins 0,05. Viser `L` ± 0,14 et 0,85 × `C`, avec la formule de l'opposée. Sans candidate : « Aucun feutre ».
+Même teinte (|Δangle| < 20°), clarté décalée d'au moins 0,05. Viser `L` ± 0,14 et 0,85 × `C`, avec la formule de la complémentaire. Sans candidate : « Aucun feutre ».
 
 ## Gris assorti
 
@@ -104,8 +104,8 @@ Obtenues avec les catalogues actuels ; à reprendre dans les tests.
 
 Pour Ohuhu B111 :
 
-- titre « Steel Blue » ; Decotime 64 « Indian Blue » ; Crafty Co *approchant 63 « Cerulean Blue »* ; 18 nuances ;
+- titre « Steel Blue » ; Decotime 64 « Indian Blue » ; Crafty Co *≈ 63 « Cerulean Blue »* ; 18 nuances ;
 - lumière Decotime 144 / Crafty Co 76 ; ombre Ohuhu B015 ;
-- opposée Ohuhu YR015 / Decotime 103 / Crafty Co BK42 ;
+- complémentaire Ohuhu YR015 / Decotime 103 / Crafty Co BK42 ;
 - analogues Decotime 60 / Crafty Co 55, et Ohuhu BV28 / Decotime 274 ;
 - gris froids : Ohuhu CG24 / Crafty Co CG2, Decotime CG4, Decotime CG9.

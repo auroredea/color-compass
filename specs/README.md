@@ -13,7 +13,7 @@ En cas de contradiction, les specs l'emportent sur la maquette. `maquette/` est 
 
 ## But
 
-Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : opposée, analogues, triade ou fractionné, chacune avec sa lumière et son ombre, et un gris assorti. Garder les feutres retenus dans des palettes.
+Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : complémentaire, fractionné, analogue ou triade, chacune avec sa lumière et son ombre, et un gris assorti. Garder les feutres retenus dans des palettes.
 
 ## Glossaire
 
@@ -27,7 +27,7 @@ Choisir une couleur parmi ses feutres et voir aussitôt lesquels vont avec : opp
 - **Palette** : jusqu'à six feutres nommés ensemble, gardés sur l'appareil.
 - **Rôle** : Lumière, Base ou Ombre. Il situe les vignettes des couleurs associées ; la palette ne le connaît pas.
 - **Lumière / Ombre** : même teinte que la couleur, plus claire / plus foncée.
-- **Approchant** : dans une gamme où la couleur n'existe pas, le feutre le plus proche.
+- **Approchant** (à l'écran « ≈ ») : dans une gamme où la couleur n'existe pas, le feutre le plus proche.
 
 ## Hors périmètre
 

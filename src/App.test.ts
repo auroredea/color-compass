@@ -21,10 +21,10 @@ beforeAll(() => {
 });
 
 describe('application', () => {
-  it('part de Ohuhu B111, en opposée, recherche vide', () => {
+  it('part de Ohuhu B111, en complémentaire, recherche vide', () => {
     render(App);
     expect(titreFiche()).toBe('Steel Blue');
-    expect(screen.getByRole('radio', { name: 'Opposée' }).getAttribute('aria-checked')).toBe(
+    expect(screen.getByRole('radio', { name: 'Complémentaire' }).getAttribute('aria-checked')).toBe(
       'true',
     );
     expect(screen.getByRole('textbox')).toHaveProperty('value', '');
@@ -45,8 +45,8 @@ describe('application', () => {
   it('change d’harmonie en gardant la base', async () => {
     render(App);
     await fireEvent.click(screen.getByRole('radio', { name: 'Triade' }));
-    expect(screen.getByRole('group', { name: 'Triade, deuxième couleur' })).toBeTruthy();
-    expect(screen.queryByRole('group', { name: 'Opposée' })).toBeNull();
+    expect(screen.getByRole('group', { name: 'Accent' })).toBeTruthy();
+    expect(screen.queryByRole('group', { name: 'Complémentaire' })).toBeNull();
     expect(titreFiche()).toBe('Steel Blue');
 
     // retoucher l'option choisie ne la désélectionne pas
@@ -81,7 +81,7 @@ describe('application', () => {
     await fireEvent.click(
       region('Résultats de la recherche').getByRole('button', { name: libelle(sansVoisine) }),
     );
-    await fireEvent.click(screen.getByRole('radio', { name: 'Analogues' }));
+    await fireEvent.click(screen.getByRole('radio', { name: 'Analogue' }));
     const vides = region('Couleurs associées').getAllByText(/Aucun feutre/);
     expect(vides.length).toBeGreaterThanOrEqual(3);
     expect(vides.every((v) => v.closest('button') === null)).toBe(true);
@@ -99,7 +99,7 @@ describe('application', () => {
     const { container } = render(App);
     const ligne = container.querySelector('[data-gamme="crafty"]')!;
     expect(ligne.classList.contains('italic')).toBe(true);
-    expect(ligne.textContent!.replace(/\s+/g, ' ')).toContain('approchant 63 Cerulean Blue');
+    expect(ligne.textContent!.replace(/\s+/g, ' ')).toContain('≈approchant 63 Cerulean Blue');
   });
 
   it('ne compte la roue que pour un arrêt de tabulation, parcouru aux flèches', async () => {
@@ -202,12 +202,7 @@ describe('palettes', () => {
     render(App);
     await fireEvent.click(screen.getByRole('radio', { name: 'Triade' }));
     await fireEvent.click(bouton('Créer une palette'));
-    for (const name of [
-      'Couleur choisie',
-      'Triade, deuxième couleur',
-      'Triade, troisième couleur',
-      'Gris assorti',
-    ]) {
+    for (const name of ['Couleur choisie', 'Accent', 'Support', 'Gris assorti']) {
       const groupe = within(feuille().getByRole('group', { name }));
       for (const role of ['Lumière', 'Base', 'Ombre']) {
         expect(groupe.getByRole('group', { name: role })).toBeTruthy();
@@ -254,7 +249,7 @@ describe('palettes', () => {
     await fireEvent.click(bouton('Créer une palette'));
     await parRoue();
     expect(options().getByRole('button', { name: /^Crafty Co 63 .*, approchant$/ })).toBeTruthy();
-    expect(feuille().queryByRole('group', { name: 'Opposée' })).toBeNull();
+    expect(feuille().queryByRole('group', { name: 'Complémentaire' })).toBeNull();
     expect(feuille().queryByRole('group', { name: 'Gris assorti' })).toBeNull();
   });
 

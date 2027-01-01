@@ -9,26 +9,26 @@ export const HARMONIES: Record<
   Harmonie,
   { nom: string; groupes: { titre: string; decalage: number }[] }
 > = {
-  opposee: { nom: 'Opposée', groupes: [{ titre: 'Opposée', decalage: 180 }] },
+  opposee: { nom: 'Complémentaire', groupes: [{ titre: 'Complémentaire', decalage: 180 }] },
   fractionne: {
     nom: 'Fractionné',
     groupes: [
-      { titre: 'Fractionné, un cran avant l’opposée', decalage: 150 },
-      { titre: 'Fractionné, un cran après l’opposée', decalage: 210 },
+      { titre: 'Accent 1', decalage: 150 },
+      { titre: 'Accent 2', decalage: 210 },
     ],
   },
   analogues: {
-    nom: 'Analogues',
+    nom: 'Analogue',
     groupes: [
-      { titre: 'Analogue, un cran avant', decalage: -30 },
-      { titre: 'Analogue, un cran après', decalage: 30 },
+      { titre: 'Accent 1', decalage: -30 },
+      { titre: 'Accent 2', decalage: 30 },
     ],
   },
   triade: {
     nom: 'Triade',
     groupes: [
-      { titre: 'Triade, deuxième couleur', decalage: 120 },
-      { titre: 'Triade, troisième couleur', decalage: 240 },
+      { titre: 'Accent', decalage: 120 },
+      { titre: 'Support', decalage: 240 },
     ],
   },
 };

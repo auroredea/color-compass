@@ -14,6 +14,8 @@
   bind:value={() => harmonie, (v: string) => v && (harmonie = v as Harmonie)}
 >
   {#each options as [valeur, { nom }] (valeur)}
-    <ToggleGroupItem value={valeur} class="basis-auto">{nom}</ToggleGroupItem>
+    <ToggleGroupItem value={valeur} class="basis-auto max-[399px]:text-[13px]">
+      {nom}
+    </ToggleGroupItem>
   {/each}
 </ToggleGroup>

@@ -168,8 +168,7 @@
             <Associees groupes={fiche.groupes} gris={fiche.gris} choisir={choisirAssociee} />
           </section>
           <p class="text-discret text-sm">
-            Correspondances entre gammes estimées d'après les nuanciers, et d'après une photo pour
-            Crafty Co.
+            Correspondances entre gammes estimées d'après des nuanciers, plus d'infos dans Feutres.
           </p>
         </div>
       </main>

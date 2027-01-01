@@ -11,7 +11,7 @@ Aucun défilement horizontal de la page à partir de 320 px de large.
 
 ## État initial
 
-Onglet Roue. Base : Ohuhu B111. Harmonie : Opposée. Recherche vide. Une couleur est donc toujours choisie.
+Onglet Roue. Base : Ohuhu B111. Harmonie : Complémentaire. Recherche vide. Une couleur est donc toujours choisie.
 
 ## En-tête
 
@@ -45,21 +45,21 @@ Champ « Code ou nom », sous les nuances.
 
 ## Choix de l'harmonie
 
-Quatre options exclusives : Opposée, Fractionné, Analogues, Triade, chacune large selon son libellé. Fond gris ; l'option choisie est un carré blanc aux bords arrondis avec une ombre légère, les autres restent grises. Changer d'harmonie garde la base.
+Quatre options exclusives : Complémentaire, Fractionné, Analogue, Triade, chacune large selon son libellé (texte réduit sous 400 px). Fond gris ; l'option choisie est un carré blanc aux bords arrondis avec une ombre légère, les autres restent grises. Changer d'harmonie garde la base.
 
 ## Fiche de la couleur
 
 1. Grande pastille et **nom HTML** en titre.
 2. Une ligne par gamme, toujours dans l'ordre Ohuhu, Decotime, Crafty Co :
    - la couleur existe : code, puis nom du feutre dessous s'il existe ;
-   - sinon : *approchant*, code et nom du feutre le plus proche, **en italique** ;
+   - sinon : « ≈ », code et nom du feutre le plus proche, **en italique** ;
    - sinon, si même le plus proche est trop éloigné : *absente*, en italique.
 3. Lumière et Ombre de la base.
 ## Couleurs associées
 
 - Un groupe par couleur de l'harmonie, avec sa teinte cible en toutes lettres (« orange »), et trois vignettes : Lumière, Base, Ombre.
 - Partout où une couleur a un rôle (Lumière, Base, Ombre), il s'écrit dans une **pastille** posée sur le cadre de couleur : police condensée, petite, fond gris très clair.
-- Titres : « Opposée » ; « Analogue, un cran avant » et « Analogue, un cran après » ; « Triade, deuxième couleur » et « Triade, troisième couleur » ; « Fractionné, un cran avant l’opposée » et « Fractionné, un cran après l’opposée ».
+- Titres : « Complémentaire » ; « Accent 1 » et « Accent 2 » (fractionné comme analogue) ; « Accent » et « Support » (triade).
 - Un dernier groupe « Gris assorti » (« gris chauds, pour ombrer sans salir » ou « gris froids… »), trois vignettes **en lecture seule**.
 - Chaque vignette liste les gammes où la couleur existe, avec le code. Pas de nom ni d'approchant ici.
 - Toucher une vignette de couleur en fait la base. Si le haut de la roue est sorti de l'écran, la page y remonte en douceur.
@@ -117,7 +117,7 @@ Titre « Tous les feutres ».
 
 ## Note de bas de page
 
-« Correspondances entre gammes estimées d'après les nuanciers, et d'après une photo pour Crafty Co. »
+« Correspondances entre gammes estimées d'après des nuanciers, plus d'infos dans Feutres. »
 
 ## Accessibilité
 
