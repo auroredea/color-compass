@@ -136,8 +136,12 @@ describe('noms', () => {
     expect(nomHtml(mesurer('#808080'))).not.toBe('Gray');
   });
 
-  it('n’attribue aucun nom aux feutres Ohuhu', () => {
-    expect(FEUTRES.filter((f) => f.gamme === 'ohuhu').every((f) => f.nom === '')).toBe(true);
+  it('nomme les seuls feutres Ohuhu relevés dans le coffret Honolulu', () => {
+    const noms = new Map(FEUTRES.filter((f) => f.gamme === 'ohuhu').map((f) => [f.code, f.nom]));
+    expect(noms.get('B111')).toBe('Pool Blue');
+    expect(noms.get('R012')).toBe('Pale Coral Pink');
+    expect(noms.get('B010')).toBe('');
+    expect([...noms.values()].filter(Boolean)).toHaveLength(314);
   });
 });
 
@@ -261,7 +265,7 @@ describe('valeurs de contrôle', () => {
       expect(
         disponibilites(base).map((d) => [d.gamme, d.etat, d.feutre?.code, d.feutre?.nom]),
       ).toEqual([
-        ['ohuhu', 'presente', 'B111', ''],
+        ['ohuhu', 'presente', 'B111', 'Pool Blue'],
         ['decotime', 'presente', '64', 'Indian Blue'],
         ['crafty', 'approchant', '63', 'Cerulean Blue'],
       ]);

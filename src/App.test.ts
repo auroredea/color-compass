@@ -167,7 +167,7 @@ describe('palettes', () => {
   async function creer(saisi = '') {
     await fireEvent.click(bouton('Créer une palette'));
     if (saisi) await fireEvent.input(nom(), { target: { value: saisi } });
-    await choisirFeutre('Ohuhu B111');
+    await choisirFeutre('Ohuhu B111 Pool Blue');
     await fireEvent.click(feuille().getByRole('button', { name: 'Sauvegarder' }));
   }
 
@@ -175,7 +175,7 @@ describe('palettes', () => {
     render(App);
     await fireEvent.click(bouton('Créer une palette'));
     expect(feuille().getByRole('button', { name: 'Sauvegarder' })).toHaveProperty('disabled', true);
-    await choisirFeutre('Ohuhu B111');
+    await choisirFeutre('Ohuhu B111 Pool Blue');
     await fireEvent.click(feuille().getByRole('button', { name: 'Fermer' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(bouton('Palettes (0)')).toBeTruthy();
