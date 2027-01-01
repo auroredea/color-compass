@@ -19,7 +19,9 @@ Icône (roue aux 12 teintes et aiguille de boussole) et titre « Color Compass �
 
 - **Roue** : bouton « Créer une palette ».
 - **Feutres** : champ « Code ou nom » de la recherche parmi les feutres.
-- **Palettes** : deux boutons principaux, de même taille que « Créer une palette » : « Exporter » (absent sans palette) et « Importer ».
+- **Palettes** : deux boutons principaux, de même style que « Créer une palette » : « Exporter » (absent sans palette) et « Importer ».
+
+Les boutons de l'en-tête sont plus petits que les autres (36 px de haut, texte réduit), avec une zone à toucher de 44 px. À 393 px de large (iPhone 15), « Exporter » et « Importer » tiennent à côté du titre.
 
 Le titre ne bouge pas quand on change d'onglet. Sur un écran étroit, l'action passe à la ligne sous le titre.
 

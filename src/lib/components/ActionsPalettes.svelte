@@ -35,11 +35,11 @@
   }
 </script>
 
-<div class="ml-auto flex gap-2">
+<div class="ml-auto flex gap-1.5">
   {#if palettes.length > 0}
-    <Bouton class="min-h-11 px-3.5" onclick={exporter}>Exporter</Bouton>
+    <Bouton petit onclick={exporter}>Exporter</Bouton>
   {/if}
-  <Bouton class="min-h-11 px-3.5" onclick={() => champ!.click()}>Importer</Bouton>
+  <Bouton petit onclick={() => champ!.click()}>Importer</Bouton>
   <input
     bind:this={champ}
     type="file"

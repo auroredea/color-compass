@@ -126,7 +126,8 @@
     </h1>
     {#if vue === 'roue'}
       <Bouton
-        class="ml-auto min-h-11 flex-none px-3.5"
+        petit
+        class="ml-auto flex-none"
         onclick={() => (brouillon = nouveauBrouillon(palettes))}
       >
         Créer une palette
